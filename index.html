@@ -2768,36 +2768,12 @@ html:not(.px-on) .mm-mark { display: none; }
 .plan .price .amt.amt-text { font-size: clamp(34px, 4vw, 44px); white-space: nowrap; letter-spacing: -0.03em; }
 .final-cta.finale .cta-note { font-family: "Funnel Display", system-ui, sans-serif; text-transform: none; letter-spacing: 0; font-size: 14px; }
 
-/* Hero "What you can do" card: a longer list, higher up so it stays on the window. */
-.fc-fix { top: 34%; }
-.fc-fix .fl-inner { width: 268px; }
-.fc-fix .fl-list { gap: 10px; margin-top: 14px; font-size: 13.5px; }
-.fc-fix .fl-list li { gap: 10px; }
-.fc-fix .fl-list svg { width: 19px; height: 19px; }
-.fc-fix .fl-list li span { flex: 1; }
-.fc-fix .fl-list em {
-  font-style: normal; font-size: 10.5px; font-weight: 700; color: #fff; background: var(--brand);
-  padding: 1px 6px; border-radius: 6px;
-}
-@media (max-width: 1400px) { .fc-fix { top: 30%; } }
-.fc-fix { top: 30%; left: -4%; }
-.fc-fix .fl-inner { width: 300px; }
 .fc-rate { left: auto; right: -2%; top: 1%; transform: rotate(-2deg); }
-@media (max-width: 1400px) { .fc-fix { top: 26%; left: -8%; } .fc-rate { right: -4%; top: 0; } }
-@media (max-width: 1100px) { .fc-fix { left: 0; } .fc-rate { right: 0; } }
-@media (max-width: 760px) {
-  .hero-visual { display: block; }
-  .float-card.fc-fix { display: block; position: static; transform: none; scale: 1; margin: 22px auto 0; }
-  .fc-fix .fl-inner { width: auto; animation: none; }
-}
-@media (max-width: 760px) {
-  .float-card.fc-fix { position: relative; z-index: 4; margin-top: 34px; }
-  .fc-fix .fl-title { display: block; }
-}
+@media (max-width: 1400px) { .fc-rate { right: -4%; top: 0; } }
+@media (max-width: 1100px) { .fc-rate { right: 0; } }
 @media (max-width: 760px) {
   .hero-right { align-self: auto; }
-  .hero-visual { height: auto; min-height: 0; padding-bottom: 8px; }
-  .float-card.fc-fix { margin-top: 26px; }
+  .hero-visual { display: block; height: auto; min-height: 0; padding-bottom: 8px; }
 }
 
 /* Hero: the desktop app behind, the terminal UI in front. */
@@ -3303,7 +3279,7 @@ html:not(.px-on) .mm-mark { display: none; }
         <li>Copy-on-write clones on macOS and Secrets checks</li>
         <li>Up to 5 of your computers</li>
         <li>Use it at home and at work</li>
-        <li>12 months of updates. Then it keeps working.</li>
+        <li>12 months of updates. Keep using it after that.</li>
       </ul>
       <a class="plan-cta" data-cfg-link="buyPersonal" href="#download">Buy Pro</a>
     </article>
@@ -3317,12 +3293,12 @@ html:not(.px-on) .mm-mark { display: none; }
         <li>One key for all computers</li>
         <li>Invoice and purchase order</li>
         <li><a class="plan-mail" href="mailto:sales@arbordisk.com">sales@arbordisk.com</a></li>
-        <li>12 months of updates. Then it keeps working.</li>
+        <li>12 months of updates. Keep using it after that.</li>
       </ul>
       <a class="plan-cta" href="mailto:sales@arbordisk.com?subject=ArborDisk%20site%20license">Contact sales</a>
     </article>
   </div>
-  <p class="pricing-foot">Teams: buy Pro seats in one order. 15% off from 10 seats, 25% off from 25. Prices in USD. The checkout adds tax.</p>
+  <p class="pricing-foot">Teams: buy Pro seats in one order. 15% off from 10 seats, 25% off from 25. Prices in USD. Tax is added at checkout.</p>
 </section>
 
 <section class="section faq" id="faq" data-section="faq">
@@ -3347,7 +3323,7 @@ html:not(.px-on) .mm-mark { display: none; }
       </details>
       <details class="faq-item">
         <summary>Is Pro a subscription?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>No. You pay one time and get 12 months of updates. After that, your version keeps working. Buy another year of updates when you want them.</p>
+        <p>No. You pay one time and get 12 months of updates. After that, you can keep using your version. Buy another year of updates when you want them.</p>
       </details>
       <details class="faq-item">
         <summary>Do companies pay more?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
