@@ -3088,7 +3088,8 @@ body { overflow-x: clip; }
     a.textContent = text;
     a.href = href;
     a.className = main ? "up-btn" : "up-btn up-second";
-    (box.querySelector(".up-links") || add("p", "", "up-links")).appendChild(a);
+    var rows = box.querySelectorAll(".up-links");
+    (rows[rows.length - 1] || add("p", "", "up-links")).appendChild(a);
   }
   function download(v, main) { link("Download version " + v, RELEASES + "/tag/v" + v, main); }
 
@@ -3099,6 +3100,14 @@ body { overflow-x: clip; }
       return;
     }
     var newest = all[0];
+    var mine = all.filter(function (r) { return r.version === me.version; })[0];
+    if (me.until && mine && mine.day > me.until) {
+      add("h2", "Your Pro updates ended on " + me.until);
+      add("p", "Your version, " + me.version + ", was released on " + mine.day +
+        ". Renew to use Pro in it. The free features work without a renewal.");
+      renew(all, me);
+      return;
+    }
     if (me.version && compare(me.version, newest.version) >= 0) {
       add("h2", "You have the newest version");
       add("p", "Your version is " + me.version + ".");
@@ -3113,18 +3122,19 @@ body { overflow-x: clip; }
     }
     add("p", "Your Pro updates ended on " + me.until + ". Renew to use Pro in version " +
       newest.version + ". The free features work without a renewal.");
+    renew(all, me, newest.version);
+  }
+  /* The choices when the updates ended: renew, or the last version with Pro. */
+  function renew(all, me, newest) {
     link("Renew", "https://license.arbordisk.com/renew", true);
-    download(newest.version, false);
-    var covered = all.filter(function (r) { return r.day <= me.until; })[0];
-    if (covered && me.version && compare(covered.version, me.version) > 0) {
-      add("p", "You can also use Pro in version " + covered.version + " without a renewal.");
-      var row = add("p", "", "up-links"), a = document.createElement("a");
-      a.className = "up-btn up-second";
-      a.textContent = "Download version " + covered.version;
-      a.href = RELEASES + "/tag/v" + covered.version;
-      row.appendChild(a);
-    } else if (me.version) {
+    if (newest) download(newest, false);
+    var last = all.filter(function (r) { return r.day <= me.until; })[0];
+    if (last && last.version === me.version) {
       add("p", "You can keep using Pro in your version.");
+    } else if (last) {
+      add("p", "You can use Pro in version " + last.version + " without a renewal.");
+      add("p", "", "up-links");
+      download(last.version, false);
     }
     var again = add("p", "Did you renew already? Get a new certificate on ");
     var page = document.createElement("a");
