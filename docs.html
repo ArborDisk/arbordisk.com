@@ -3211,7 +3211,7 @@ body { overflow-x: clip; }
 <!-- ============================================================ -->
 <section class="doc-section" id="get-started">
   <h2>Get started</h2>
-  <p>Use ArborDisk to see what fills your disk and to get space back. Get the desktop app for macOS and Windows. Get the terminal UI and the command line for macOS, Windows and Linux. You can work offline, and you need no account.</p>
+  <p>Use ArborDisk to see what fills your disk and to get space back. Get the desktop app for macOS and Windows. Get the terminal UI and the command line for macOS, Windows and Linux. On a Linux computer with a desktop, you can also run <code>arbor</code> to open the same window. You can work offline, and you need no account.</p>
 
   <h3 id="find-help">Find help for a task</h3>
   <table class="doc-table">
@@ -3242,7 +3242,7 @@ body { overflow-x: clip; }
     <li>Click <b>Choose Folder…</b> or <b>Go to Folder…</b> to pick another folder.</li>
     <li>Wait for the scan card to finish. The map and the table fill in while the scan runs.</li>
   </ol>
-  <p>Nothing is scanned until you choose. To open the start screen again, press <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>O</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> on Windows), or click the ArborDisk icon.</p>
+  <p>Nothing is scanned until you choose. To open the start screen again, press <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>O</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> on Windows and Linux), or click the ArborDisk icon.</p>
   <p>To scan the same folder each time you open ArborDisk, turn on <b>Always scan the folder I choose at launch</b> on the start screen. To open a folder from a terminal, type <code>arbor ~/src</code>. With a path, you skip the start screen.</p>
   <figure class="doc-shot"><img src="assets/docs/g-start.webp" width="1760" height="890" alt="ArborDisk start screen with a list of drives and their free space, a list of folders, recent folders, and the Choose Folder and Go to Folder buttons" loading="lazy" /><figcaption>Pick a drive or folder on the start screen.</figcaption></figure>
 
@@ -3278,7 +3278,7 @@ body { overflow-x: clip; }
   </ul>
   <p>Right-click any file or folder for more: Open, Copy Path, Copy Name, Zoom Into, Scan This Folder, Show Enclosing Folder, Add to Cleanup Basket and Move to Trash….</p>
   <p>When you see the <b>Live</b> label in the navigation bar, the folder is being watched. The view is updated when files change.</p>
-  <p class="note">On Windows, use <kbd>Ctrl</kbd> in place of <kbd>Cmd</kbd> for every shortcut on this page.</p>
+  <p class="note">On Windows and Linux, use <kbd>Ctrl</kbd> in place of <kbd>Cmd</kbd> for every shortcut on this page.</p>
 
   <h3 id="map">Read the map</h3>
   <p>In the treemap, each tile is a file. A large tile is a large file. Files in the same folder are next to each other. Click a tile to select it and open the tile inspector. There you see the size on disk, the share of the view, the file count and the last change. You can also use <b>Zoom to Folder</b>, <b>Up</b>, <b>Fit on Map</b>, <b>Add to Basket</b> and <b>Trash…</b>.</p>
@@ -3314,7 +3314,7 @@ body { overflow-x: clip; }
     <li>Zoom in with <kbd>Cmd</kbd>+<kbd>=</kbd>, the scroll wheel or a pinch. Zoom goes from 100% to 6400%.</li>
     <li>Zoom out with <kbd>Cmd</kbd>+<kbd>-</kbd>.</li>
     <li>See the whole map again with <kbd>Cmd</kbd>+<kbd>0</kbd>.</li>
-    <li>Fit the selected item with <kbd>Cmd</kbd>+<kbd>9</kbd>, or Option-double-click a tile (Alt-double-click on Windows).</li>
+    <li>Fit the selected item with <kbd>Cmd</kbd>+<kbd>9</kbd>, or Option-double-click a tile (Alt-double-click on Windows and Linux).</li>
     <li>Pan with <kbd>Option</kbd>+arrow keys (<kbd>Alt</kbd>+arrow keys), or hold <kbd>Space</kbd> and drag.</li>
     <li>Click or drag in the minimap to move the zoomed view. Click the minimap button to show it only while zoomed, always, or never.</li>
   </ul>
@@ -3415,7 +3415,7 @@ body { overflow-x: clip; }
   </table>
   <p>Each banner has <b>Show</b>, <b>Snooze 1 h</b>, <b>Settings</b> and <b>Dismiss</b>. Use <b>Snooze 1 h</b> to stop all disk alerts for one hour. Change the levels in Settings, Alerts &amp; Activity. Click a value to change it.</p>
   <p>Turn on <b>Keep watching</b> to get alerts after you close the window. Open the window again from the tray icon or the menu bar item. Quit from there.</p>
-  <p><b>Notifications on this computer:</b> on macOS, turn on <b>System notifications</b> in Settings and give permission when macOS asks. Use <code>ArborDisk.app</code> for this. On Windows, you get notifications from the tray icon.</p>
+  <p><b>Notifications on this computer:</b> on macOS, turn on <b>System notifications</b> in Settings and give permission when macOS asks. Use <code>ArborDisk.app</code> for this. On Windows, you get notifications from the tray icon. On Linux, you see the banner in the window only. The tray icon and menu bar item are on macOS and Windows.</p>
   <p class="note">Phone alerts are not sent from the desktop window. To get them, keep <code>arbor watch</code> or the terminal UI running. See <a href="#webhook">Get alerts on your phone</a>.</p>
 
   <h3 id="also-watch">Watch more folders</h3>
@@ -3454,7 +3454,7 @@ body { overflow-x: clip; }
   <figure class="doc-shot"><img src="assets/docs/g-prefs.webp" width="2000" height="1250" alt="Settings window with a sidebar of sections and the rows of the General section" loading="lazy" /><figcaption>Click a value in Settings to change it.</figcaption></figure>
 
   <h3 id="themes">Choose colors and appearance</h3>
-  <p>Open <b>View</b> (or <b>Settings</b> on Windows), then <b>Color Theme</b>:</p>
+  <p>Open <b>View</b> (or <b>Settings</b> on Windows and Linux), then <b>Color Theme</b>:</p>
   <ul>
     <li><b>ArborDisk:</b> soft colors by file category.</li>
     <li><b>Classic:</b> a bright color per file type, shaded tiles, gray window.</li>
@@ -3468,7 +3468,7 @@ body { overflow-x: clip; }
   <h3 id="shortcuts">Use keyboard shortcuts</h3>
   <p>Use single-letter keys when you are not typing in a text field.</p>
   <table class="doc-table">
-    <thead><tr><th>Action</th><th>macOS</th><th>Windows</th></tr></thead>
+    <thead><tr><th>Action</th><th>macOS</th><th>Windows and Linux</th></tr></thead>
     <tbody>
       <tr><td>Open Folder</td><td><kbd>Cmd</kbd>+<kbd>O</kbd></td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td></tr>
       <tr><td>Start screen (Choose Location)</td><td><kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>O</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td></tr>
@@ -3820,7 +3820,7 @@ arbor -t /data</code></pre>
 
   <h3 id="auto-pause">Stop an agent before the disk fills</h3>
   <p>You can have an agent paused for you when the disk is almost full. This is the emergency brake, and it is off until you turn it on. Turn it on with <code>--auto-pause</code>, or press <kbd>A</kbd> in the terminal UI.</p>
-  <p>With the brake on, the agent that writes the most is paused when the disk would be full within 5 minutes, or when less than 1 GB is free and the disk still fills. An agent is paused only if it causes at least half of the fill rate, or writes 2 GB/min or more. You get a critical alert with the name of the agent and how to resume it.</p>
+  <p>With the brake on, the agent that writes the most is paused when the disk would be full within 5 minutes, or when less than 1 GB is free and the disk still fills. An agent is paused only if it causes at least half of the fill rate, or writes faster than the runaway rate (2 GB/min until you change it). You get a critical alert with the name of the agent and how to resume it.</p>
   <p>ArborDisk itself and the programs that started it are never paused. An agent that you resumed is not paused again. A paused agent stays paused until you do one of these:</p>
   <ul>
     <li>Press <kbd>u</kbd> in the terminal UI.</li>
@@ -3839,7 +3839,7 @@ arbor -t /data</code></pre>
 
   <h4>Set it up with Gotify</h4>
   <ol>
-    <li>In Gotify, open <b>Apps</b> and create an application. Copy its token.</li>
+    <li>In Gotify, open <b>Apps</b> and create an application. Copy its token now, because you may see it only once.</li>
     <li>Save the address and the token on the computer you want to watch:
       <pre class="doc-code"><code>arbor alerts webhook "https://gotify.example.lan/message?token=&lt;app token&gt;"</code></pre></li>
     <li>Send a test alert: <code>arbor alerts test</code>.</li>
@@ -3848,7 +3848,7 @@ arbor -t /data</code></pre>
 
   <h4>Set it up with Home Assistant</h4>
   <ol>
-    <li>In Home Assistant, create an automation and edit it as YAML. Use your own webhook ID and the name of your phone:
+    <li>In Home Assistant, create an automation and edit it as YAML. Use your own webhook ID and the name of your phone. You need Home Assistant 2024.10 or newer for this example:
       <pre class="doc-code"><code>alias: ArborDisk alerts
 triggers:
   - trigger: webhook
@@ -3865,7 +3865,7 @@ actions:
     <li>Send a test alert: <code>arbor alerts test</code>.</li>
     <li>Check your phone. Then start <code>arbor watch</code> and leave it running.</li>
   </ol>
-  <p class="note">Anyone who knows the webhook ID can use it. Choose one that is hard to guess.</p>
+  <p class="note">Anyone who knows the webhook ID can use it. Choose one that is hard to guess. With <code>local_only: true</code>, alerts are accepted only from your own network. To send alerts from a server somewhere else, set it to <code>false</code> and use an <code>https://</code> address.</p>
 
   <h4>Check, change or stop phone alerts</h4>
   <pre class="doc-code"><code>arbor alerts                     # on or off, host and port, level
@@ -4144,7 +4144,7 @@ arbor ci report build1.json build2.json</code></pre>
 <!-- ============================================================ -->
 <section class="doc-section" id="cli">
   <h2>Command line reference</h2>
-  <p>Run <code>arbor --help</code> to see every command. To open the desktop window on macOS or Windows, run <code>arbor</code>. To open the terminal UI, run <code>arbor --tui</code>. Over SSH, you get the terminal UI with <code>arbor</code> too.</p>
+  <p>Run <code>arbor --help</code> to see every command. To open the desktop window, run <code>arbor</code>. To open the terminal UI, run <code>arbor --tui</code>. Over SSH, you get the terminal UI with <code>arbor</code> too.</p>
   <figure class="doc-shot"><img src="assets/docs/c-help.webp" width="1694" height="1868" alt="Terminal output of arbor --help listing options and subcommands in groups" loading="lazy" /><figcaption>See every command with arbor --help.</figcaption></figure>
 
   <h3 id="cli-scan">Scan and export from a terminal</h3>
