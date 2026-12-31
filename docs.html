@@ -3066,9 +3066,9 @@ body { overflow-x: clip; }
         <li><a href="#license-status">Check or remove your license</a></li>
         <li><a href="#lost-key">Find a lost license key</a></li>
         <li><a href="#license-computers">Move your license to a new computer</a></li>
-        <li><a href="#renew">Renew your updates</a></li>
+        <li><a href="#renew">Renew to get new Pro features</a></li>
         <li><a href="#license-lookup">Choose where your license is stored</a></li>
-        <li><a href="#license-terms">Know your updates and computers</a></li>
+        <li><a href="#license-terms">Know what your license includes</a></li>
       </ul>
     </li>
     <li><a href="#privacy">Privacy</a>
@@ -3202,9 +3202,9 @@ body { overflow-x: clip; }
         <li><a href="#license-status">Check or remove your license</a></li>
         <li><a href="#lost-key">Find a lost license key</a></li>
         <li><a href="#license-computers">Move your license to a new computer</a></li>
-        <li><a href="#renew">Renew your updates</a></li>
+        <li><a href="#renew">Renew to get new Pro features</a></li>
         <li><a href="#license-lookup">Choose where your license is stored</a></li>
-        <li><a href="#license-terms">Know your updates and computers</a></li>
+        <li><a href="#license-terms">Know what your license includes</a></li>
       </ul>
     </li>
     <li><a href="#privacy">Privacy</a>
@@ -3244,7 +3244,7 @@ body { overflow-x: clip; }
   <p class="note">macOS: give the app, or your terminal, Full Disk Access in System Settings, Privacy &amp; Security. Without it, you cannot see the size of folders such as Mail and Messages.</p>
 
   <h3 id="updates">Check for updates</h3>
-  <p>ArborDisk does not look for new versions by itself. In the Help menu on macOS, or the About menu on Windows and Linux, choose <b>Check for Updates...</b>. The <a href="update.html">update page</a> opens in your browser and compares your version with the newest one.</p>
+  <p>ArborDisk does not look for new versions by itself. In the Help menu on macOS, or the About menu on Windows and Linux, choose <b>Check for Updates...</b>. The <a href="update.html">update page</a> opens in your browser and compares your version with the newest one. Updates are free for everyone, with and without Pro. Your Pro features keep working in every new version.</p>
   <p>You get a reminder when your version is 3 months old. Click <b>Later</b> to see it again after 30 days. To stop the reminders, turn off <b>Update reminder</b> in Settings, General. For the terminal UI on a computer without a desktop, set <code>ARBOR_UPDATE_REMINDER=0</code>.</p>
 
   <h3 id="first-scan">Run your first scan</h3>
@@ -4325,7 +4325,7 @@ arbor license deactivate [--json]</code></pre>
 arbor license activate ARCERT-eyJ...
 arbor license activate ~/Downloads/license.arcert
 arbor --activate ARCERT-eyJ...       # the same</code></pre>
-  <p>You then see your name, the plan, the Pro features, the date your updates end and the computer. The certificate is saved as <code>license.arcert</code> next to your settings. You cannot use a certificate that is damaged, was changed, or is for another computer.</p>
+  <p>You then see your name, the plan, the Pro features, the last day for new Pro features and the computer. The certificate is saved as <code>license.arcert</code> next to your settings. You cannot use a certificate that is damaged, was changed, or is for another computer.</p>
   <figure class="doc-shot"><img src="assets/docs/g-license.webp" width="1088" height="576" alt="ArborDisk Pro License window with the Get Certificate and Copy Computer Code buttons, a field for the certificate, and the Paste, Choose File and Activate buttons" loading="lazy" /><figcaption>Get a certificate, then paste it or choose the file.</figcaption></figure>
 
   <h3 id="license-status">Check or remove your license</h3>
@@ -4341,15 +4341,14 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
   <h3 id="license-computers">Move your license to a new computer</h3>
   <p>Open <a href="https://license.arbordisk.com/computers">Your computers</a> and enter your license key. Remove the old computer, then activate the new one. You can remove up to 5 computers for each seat in 12 months.</p>
 
-  <h3 id="renew">Renew your updates</h3>
-  <p>Your updates end after 12 months. You can keep using Pro in every version released before that date, or renew for 12 more months. A renewal costs $19 for each seat, with the same team discounts, and $950 for a site license. You pay one time, and it does not repeat.</p>
+  <h3 id="renew">Renew to get new Pro features</h3>
+  <p>You do not need a renewal to keep Pro or to update ArborDisk. Renew when you want a Pro feature that we added after your 12 months. A renewal costs $19 for each seat, with the same team discounts, and $950 for a site license. You pay one time, and it does not repeat.</p>
   <ol>
     <li>Open the <a href="https://license.arbordisk.com/renew">renewal page</a> and enter your license key. You keep the same key.</li>
     <li>On <a href="https://license.arbordisk.com/computers">Your computers</a>, click <b>New certificate</b> for each computer.</li>
     <li>Paste the certificate in Settings, License, <b>Enter License…</b>.</li>
   </ol>
-  <p>If you renew early, the 12 months start when your current updates end. If you renew late, they start on the day you pay. You get an email 30 days before your updates end and one when they ended.</p>
-  <p>If you install a version from after that date without a renewal, Pro is locked and the free features work as before. Click <b>Renew</b>, or click <b>Earlier Versions</b> to download the last version you can use with Pro.</p>
+  <p>You get all Pro features we added so far, and the ones we add in the next 12 months. You keep them for good. If you renew early, the 12 months start at the end of your current 12 months. You get one email 30 days before your 12 months end and one after.</p>
 
   <h3 id="license-lookup">Choose where your license is stored</h3>
   <p>Your license is read from the first of these that you have set:</p>
@@ -4360,8 +4359,19 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
   </ol>
   <p>If the first one is not valid, the next one is not tried. Run <code>arbor license status</code> to see the problem. You activate once for the desktop app, the terminal UI and the command line.</p>
 
-  <h3 id="license-terms">Know your updates and computers</h3>
-  <p>Your license does not expire. You get 12 months of updates. After that, you can keep using every version released before that date. You then see "updates ended" in <code>arbor license status</code>. See <a href="#renew">Renew your updates</a>.</p>
+  <h3 id="license-terms">Know what your license includes</h3>
+  <p>Your license does not expire, and you can use it in every version of ArborDisk.</p>
+  <table class="doc-table">
+    <thead><tr><th>What</th><th>Included</th></tr></thead>
+    <tbody>
+      <tr><td>All Pro features on the day you buy</td><td>For good</td></tr>
+      <tr><td>App updates and security fixes</td><td>For good</td></tr>
+      <tr><td>New Pro features we add in the next 12 months</td><td>For good</td></tr>
+      <tr><td>New Pro features we add later</td><td>When you <a href="#renew">renew</a></td></tr>
+    </tbody>
+  </table>
+  <p>Each new Pro feature has a date. If the date is after your 12 months, only that feature is locked. You see its date on the locked tab, and you can keep using all your other Pro features. You do not have to stop Homebrew, Scoop or winget from updating ArborDisk.</p>
+  <p>To see your date, open Settings, License, or run <code>arbor license status</code>.</p>
   <p>You can use one Pro license on up to 5 of your computers. You need one certificate for each computer.</p>
   <p>For a team, choose the number of seats when you buy. Each seat costs 15% less from 10 seats and 25% less from 25. All seats use one license key.</p>
   <p>For a site license, write to <a href="mailto:sales@arbordisk.com">sales@arbordisk.com</a>.</p>
@@ -4378,7 +4388,7 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
     <li><b>GitHub pull requests:</b> only when you set <code>ARBOR_WORKTREE_GH=1</code>. <code>gh pr list</code> is then run with your signed-in GitHub CLI.</li>
     <li><b>git ls-remote:</b> only when you set <code>ARBOR_WORKTREE_NETWORK=1</code>.</li>
     <li><b>Engine and tool commands:</b> cleanups of container engines and AI tools are run only after you confirm them. On build servers, they are run without asking with <code>arbor ci watch --auto-clean</code>. This is off until you turn it on.</li>
-    <li><b>Help:</b> when you choose an item in the Help menu, the ArborDisk website opens in your browser. For <b>Check for Updates</b>, the address holds your version and the date your updates end. They stay in the browser. The page gets the list of versions from GitHub.</li>
+    <li><b>Help:</b> when you choose an item in the Help menu, the ArborDisk website opens in your browser. For <b>Check for Updates</b>, the address holds your version. It stays in the browser. The page gets the list of versions from GitHub.</li>
   </ul>
   <p>The transcript secret scan is off until you turn it on. Session files are then read on this computer. Only paths, line numbers, kinds and counts are kept, and only in memory.</p>
 </section>
