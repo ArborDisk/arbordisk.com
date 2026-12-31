@@ -2750,8 +2750,9 @@ html:not(.px-on) .mm-mark { display: none; }
   padding: 28px; border-radius: 32px; background: linear-gradient(170deg, #1d2333 0%, #0b0e16 100%); color: #e8ecf6;
   box-shadow: 0 30px 70px -30px rgba(20,40,100,0.55); }
 .pro-shot { box-shadow: 0 0 0 6px rgba(90,143,245,0.25), 0 30px 60px -30px rgba(0,0,0,0.6); border-color: rgba(90,143,245,0.5); }
-.pro-stat b { display: block; font-size: clamp(40px, 5vw, 60px); font-weight: 800; letter-spacing: -0.04em; color: #fff; line-height: 1; }
-.pro-stat span { display: block; margin-top: 8px; font-size: 15px; color: #aab3c8; }
+.pro-shot-wrap { min-width: 0; }
+.pro-cap { margin-top: 18px; font-size: 14px; line-height: 1.5; color: #aab3c8; text-align: center; }
+.pro-head { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.035em; color: #fff; line-height: 1.1; }
 .pro-list { list-style: none; margin: 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .pro-list li { position: relative; padding-left: 20px; font-size: 14.5px; line-height: 1.4; color: #dfe4f0; }
 .pro-list li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 9px; height: 9px; border-radius: 3px; background: var(--brand); }
@@ -2806,6 +2807,14 @@ html:not(.px-on) .mm-mark { display: none; }
   .agents-shot .app-win { aspect-ratio: 3 / 2; }
   .agents-shot .app-win img { width: 260%; max-width: none; aspect-ratio: auto; }
 }
+
+/* Links from each claim to its help section. */
+.tile p a, .why-strip a, .faq-item p a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
+.tile.t-dark p a { color: #9dbcff; }
+.tile.t-yellow p, .tile.t-yellow p a { color: #fff; }
+.pro-list a { color: inherit; text-decoration: underline; text-decoration-color: rgba(157, 188, 255, 0.5); text-underline-offset: 3px; }
+.pro-list a:hover { color: #fff; text-decoration-color: currentColor; }
+.bento .t-full { grid-column: 1 / -1; }
 </style>
 </head>
 <body>
@@ -2918,7 +2927,7 @@ html:not(.px-on) .mm-mark { display: none; }
       <div class="float-card fc-rate" aria-hidden="true">
         <div class="fl-inner">
           <span class="fl-label">Example alert</span>
-          <div class="fl-row"><b class="fl-big">Full in 14 min</b></div>
+          <div class="fl-row"><b class="fl-big">Disk full in 14 min</b></div>
           <span class="fl-down">Filling at 2.1 GB/min</span>
           <svg class="fl-spark" viewBox="0 0 150 54" fill="none"><path d="M3 8 C 18 10, 30 12, 42 16 S 64 22, 78 28 S 102 36, 116 42 S 134 48, 146 50" /><circle cx="146" cy="50" r="4.5" /></svg>
         </div>
@@ -2938,7 +2947,7 @@ html:not(.px-on) .mm-mark { display: none; }
 
   <div class="feature-cards">
     <article class="feature-card framed fc-rose">
-      <div class="fc-top"><span class="fc-chip"><span class="px">guard</span></span></div>
+      <div class="fc-top"><span class="fc-chip"><span class="px">get warned</span></span></div>
       <div class="fc-visual v-alerts" aria-hidden="true">
         <div class="al al-warn"><b>Warning</b><span>4.2 GB free on /data.</span></div>
         <div class="al al-crit"><b>Critical</b><span>Disk full in 9 min.</span></div>
@@ -2949,7 +2958,7 @@ html:not(.px-on) .mm-mark { display: none; }
     </article>
 
     <article class="feature-card framed fc-amber">
-      <div class="fc-top"><span class="fc-chip"><span class="px">find</span></span></div>
+      <div class="fc-top"><span class="fc-chip"><span class="px">find space</span></span></div>
       <div class="fc-visual v-map" aria-hidden="true">
         <div class="mini-map">
           <i class="mm-a"><span>Docker.raw</span><b>38 GB</b></i>
@@ -2965,7 +2974,7 @@ html:not(.px-on) .mm-mark { display: none; }
     </article>
 
     <article class="feature-card framed fc-lilac">
-      <div class="fc-top"><span class="fc-chip"><span class="px">ssh</span></span></div>
+      <div class="fc-top"><span class="fc-chip"><span class="px">app or terminal</span></span></div>
       <div class="fc-visual v-tui" aria-hidden="true">
         <div class="tui-mini">
           <span class="t-dim">$ ssh devbox arbor --tui</span>
@@ -2978,9 +2987,9 @@ html:not(.px-on) .mm-mark { display: none; }
   </div>
 
   <ul class="why-strip">
-    <li><b>Work offline</b><span>No account, no tracking.</span></li>
-    <li><b>Get alerts on your phone</b><span>Through your own server.</span></li>
-    <li><b>Let your agents check free space</b><span>With the read-only MCP server.</span></li>
+    <li><b>Work offline</b><span>No account, no tracking. <a href="docs.html#privacy">Privacy</a></span></li>
+    <li><b>Get alerts on your phone</b><span>Through your own server. <a href="docs.html#webhook">Set it up</a></span></li>
+    <li><b>Let your agents check free space</b><span>They can only look. <a href="docs.html#connect">Connect them</a></span></li>
     <li><b>Use it on any system</b><span>macOS, Windows and Linux.</span></li>
   </ul>
 </section>
@@ -3044,20 +3053,21 @@ html:not(.px-on) .mm-mark { display: none; }
   </figure>
 
   <div class="bento">
-    <article class="tile t-big framed">
+    <article class="tile t-wide framed">
       <span class="tile-kicker">Live watch</span>
       <h3>Know how much time you have.</h3>
-      <p>See how fast the disk fills and when it will be full. Check every 10 seconds. On Linux, see which agent writes the most. Turn on auto-pause to pause that agent when the disk is minutes from full.</p>
+      <p>See how fast the disk fills and when it will be full. Check every 10 seconds. On Linux, see which agent writes the most. Turn on auto-pause to pause that agent when the disk is minutes from full. <a href="docs.html#watch">How to watch your disk</a></p>
       <div class="tile-visual">
         <div class="toast"><span class="toast-dot"></span><span><strong>Disk full in 14 min</strong><small>/data fills at 2.1 GB/min. Largest writer: claude in ~/src/app</small></span></div>
-        <div class="toast"><span class="toast-dot warn"></span><span><strong>Low disk space on /data</strong><small>4.2 GB free. The warning level is 5 GB.</small></span></div>
-        <div class="status-line"><span>tmux</span>disk 4.2G low -2.1G/m, full 14m [critical]</div>
+        <div class="toast"><span class="toast-dot warn"></span><span><strong>Low disk space on /home</strong><small>4.2 GB free. The warning level is 5 GB.</small></span></div>
+        <div class="status-line"><span>tmux</span> disk 29G -2.1G/m, full 14m [critical]</div>
       </div>
     </article>
 
     <article class="tile framed">
       <span class="tile-kicker">Pause</span>
       <h3>Pause an agent before it fills your disk.</h3>
+      <p>Freeze the agent, make some room, then let it continue. <a href="docs.html#pause-cli">How to pause an agent</a></p>
       <div class="tile-visual">
 <div class="code code-light"><span class="c"># stop the agents in a folder</span>
 <span class="k">arbor</span> pause ~/src/app
@@ -3069,6 +3079,7 @@ html:not(.px-on) .mm-mark { display: none; }
     <article class="tile t-dark framed">
       <span class="tile-kicker">Hooks</span>
       <h3>Block big builds when space is low.</h3>
+      <p>Your agent is told to free some space before it builds, installs or downloads. <a href="docs.html#hooks">How the hooks work</a></p>
       <div class="tile-visual">
 <div class="code"><span class="c"># one command adds the hooks</span>
 <span class="k">arbor</span> connect claude codex
@@ -3081,10 +3092,11 @@ html:not(.px-on) .mm-mark { display: none; }
     <article class="tile t-yellow framed">
       <span class="tile-kicker">Phone alerts</span>
       <h3>Get alerts on your phone.</h3>
+      <p>Know about a full disk when you are away from your desk. You need your own Gotify or Home Assistant server. <a href="docs.html#webhook">How to set it up</a></p>
       <div class="tile-visual">
         <div class="int-grid">
           <span class="int"><i></i>Gotify</span><span class="int"><i></i>Home Assistant</span>
-          <span class="int"><i></i>Your own endpoint</span><span class="int more">JSON over HTTPS</span>
+          <span class="int"><i></i>Your own webhook</span>
         </div>
       </div>
     </article>
@@ -3092,6 +3104,7 @@ html:not(.px-on) .mm-mark { display: none; }
     <article class="tile framed">
       <span class="tile-kicker">MCP server</span>
       <h3>Let your agents check free space.</h3>
+      <p>Your agent can look up free space and large folders before it starts a build. <a href="docs.html#mcp-tools">What agents can ask</a></p>
       <div class="tile-visual">
         <div class="int-grid mono">
           <span class="int"><i></i>disk_free</span><span class="int"><i></i>check_space</span>
@@ -3104,7 +3117,7 @@ html:not(.px-on) .mm-mark { display: none; }
     <article class="tile framed">
       <span class="tile-kicker">Worktree limits</span>
       <h3>Set a limit on agent worktrees.</h3>
-      <p>The limit is 10 for each repository until you change it. At the limit, agents are told to remove an old worktree first.</p>
+      <p>The limit is 10 for each repository until you change it. At the limit, agents are told to remove an old worktree first. <a href="docs.html#worktree-limits">How to set a limit</a></p>
       <div class="tile-visual">
 <div class="code code-light"><span class="k">arbor</span> worktrees --limit <span class="s">5</span>
 <span class="k">arbor</span> worktrees --prune</div>
@@ -3114,17 +3127,17 @@ html:not(.px-on) .mm-mark { display: none; }
     <article class="tile framed">
       <span class="tile-kicker">Cleanup reminder</span>
       <h3>Ask your agents to clean up.</h3>
-      <p>Turn this on, and an agent is asked to remove its own builds, worktrees and Docker images before it stops, if free space fell by more than 2 GB.</p>
+      <p>Turn this on, and an agent is asked to remove its own builds, worktrees and Docker images before it stops, if free space fell by more than 2 GB. <a href="docs.html#cleanup-reminder">How to turn it on</a></p>
       <div class="tile-visual">
 <div class="code code-light"><span class="k">arbor</span> connect claude \
   --stop-hook</div>
       </div>
     </article>
 
-    <article class="tile t-wide t-dark framed">
-      <span class="tile-kicker">Run marks</span>
+    <article class="tile t-full t-dark framed">
+      <span class="tile-kicker">Before and after</span>
       <h3>See what an agent changed on your disk.</h3>
-      <p>Mark the start and the end of a run. Then see which folders grew and what was left behind: caches, temp folders, worktrees and Docker images.</p>
+      <p>Mark the start and the end of a run. Then see which folders grew and what was left behind: caches, temp folders, worktrees and Docker images. <a href="docs.html#cli-mark">How to record a run</a></p>
       <div class="tile-visual">
 <div class="code"><span class="k">arbor</span> mark start --name <span class="s">refactor</span>
 <span class="c"># let the agent work, then</span>
@@ -3199,7 +3212,7 @@ html:not(.px-on) .mm-mark { display: none; }
         <li>See each agent worktree, its git state and its build output.</li>
         <li>Remove clean worktrees. Move build caches to the Trash.</li>
         <li>Find secrets that agents copied into worktrees.</li>
-        <li>Give your agents a dry-run cleanup plan through MCP.</li>
+        <li>Let your agents suggest what to clean up. You decide what goes.</li>
       </ul>
     </article>
     <article class="persona persona-containers">
@@ -3207,9 +3220,9 @@ html:not(.px-on) .mm-mark { display: none; }
       <h3>Look inside Docker and VM disks.</h3>
       <ul>
         <li>Find Docker Desktop, OrbStack, Colima and Podman disks.</li>
-        <li>Open X-Ray to see images, build cache and stopped containers.</li>
+        <li>See the images, build cache and stopped containers inside.</li>
         <li>Clean up each kind after you confirm it.</li>
-        <li>Compact WSL and Docker Desktop disks on Windows.</li>
+        <li>Make WSL and Docker Desktop disk files smaller on Windows.</li>
       </ul>
     </article>
     <article class="persona persona-models">
@@ -3217,29 +3230,34 @@ html:not(.px-on) .mm-mark { display: none; }
       <h3>Find the models and caches you forgot.</h3>
       <ul>
         <li>Find Hugging Face, Ollama, LM Studio and MLX models.</li>
-        <li>Clear npm, Cargo and pip caches with their own tools.</li>
+        <li>Clear npm, pip and Cargo caches.</li>
         <li>Find agent session data from Claude Code and Codex.</li>
-        <li>Find copies of the same file by their content.</li>
+        <li>Let copies of the same model file share storage on macOS.</li>
       </ul>
     </article>
   </div>
 
   <div class="pro-proof" id="pro-proof">
+    <div class="pro-shot-wrap">
     <figure class="app-win pro-shot">
       <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>ArborDisk Pro</span></div>
-      <img src="assets/img/app-worktrees-1600.webp" srcset="assets/img/app-worktrees-1600.webp 1600w, assets/img/app-worktrees.webp 3200w" sizes="(max-width: 900px) 100vw, 720px" width="1600" height="1000" loading="lazy" alt="The Worktrees tab. It lists build caches and worktrees, with 108.9 GB that you can get back." />
+      <img src="assets/img/app-worktrees-1600.webp" srcset="assets/img/app-worktrees-1600.webp 1600w, assets/img/app-worktrees.webp 3200w" sizes="(max-width: 900px) 100vw, 720px" width="1600" height="1000" loading="lazy" alt="The Worktrees tab for a demo home folder. Worktrees and build caches are listed with their size." />
     </figure>
+    <p class="pro-cap">The Worktrees tab with demo files. Here, old build output and caches take up 108.9 GB.</p>
+    </div>
     <div class="pro-pitch">
-      <p class="pro-stat"><b>108.9 GB</b> <span>to get back in our demo home folder, in the Worktrees tab alone.</span></p>
+      <h3 class="pro-head">What you get with Pro</h3>
       <ul class="pro-list">
-        <li>Worktrees and build caches</li>
-        <li>Containers and VM disks, with X-Ray</li>
-        <li>AI caches and models</li>
-        <li>Content duplicates, copy-on-write clones on macOS</li>
-        <li>Security and Secrets checks</li>
-        <li>Reclaimable space shown on the map</li>
-        <li>Snapshot Diff between scans</li>
-        <li>Pro MCP tools for your agents</li>
+        <li><a href="docs.html#worktrees">Clean up worktrees and build caches</a></li>
+        <li><a href="docs.html#containers">Look inside Docker and VM disks</a></li>
+        <li><a href="docs.html#ai-caches">Clean up AI models and caches</a></li>
+        <li><a href="docs.html#cow-dedup">Let duplicate files share storage on macOS</a></li>
+        <li><a href="docs.html#secrets">Find copied secrets</a></li>
+        <li><a href="docs.html#security">Find files that others can read</a></li>
+        <li><a href="docs.html#pro-overlay">See space to get back on the map</a></li>
+        <li><a href="docs.html#snapshot-diff">See what grew since the last scan</a></li>
+        <li><a href="docs.html#compressor">Find files worth compressing</a></li>
+        <li><a href="docs.html#whats-using">See which program uses a file</a></li>
       </ul>
       <div class="pro-cta">
         <a class="dl-btn pro-buy" data-cfg-link="buyPersonal" href="#pricing"><span><b>Buy Pro, <span data-cfg="pricePersonal">$39</span></b><small>One payment. Up to 5 computers.</small></span></a>
@@ -3263,8 +3281,8 @@ html:not(.px-on) .mm-mark { display: none; }
       <p class="plan-desc">See what fills your disk, and guard it.</p>
       <ul>
         <li>Desktop app, terminal UI and CLI</li>
-        <li>Map, tables, filters and exports</li>
-        <li>Disk watch, alerts and phone webhook</li>
+        <li>Map, search, duplicate finder and exports</li>
+        <li>Disk alerts, also on your phone</li>
         <li>Agent hooks, worktree limits and MCP server</li>
         <li>CI tools: watch, clean and hold jobs</li>
       </ul>
@@ -3277,7 +3295,8 @@ html:not(.px-on) .mm-mark { display: none; }
       <p class="plan-desc">Find the space and take it back.</p>
       <ul>
         <li>Worktrees, Containers and AI Caches</li>
-        <li>Copy-on-write clones on macOS and Secrets checks</li>
+        <li>Shared storage for duplicate files on macOS</li>
+        <li>Security and secrets checks</li>
         <li>Up to 5 of your computers</li>
         <li>Use it at home and at work</li>
         <li>12 months of updates. Keep using it after that.</li>
@@ -3316,11 +3335,11 @@ html:not(.px-on) .mm-mark { display: none; }
       </details>
       <details class="faq-item">
         <summary>Does it send my data anywhere?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>No. There is no telemetry and no account. Your license is checked on your own computer. Phone alerts are sent only to the URL that you set.</p>
+        <p>No. There is no telemetry and no account. Your license is checked on your own computer. Phone alerts are sent only to the URL that you set. <a href="docs.html#network">See what can use the network</a>.</p>
       </details>
       <details class="faq-item">
         <summary>What is free and what is Pro?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>The scanner, the map, the terminal UI, alerts, hooks and the basic MCP tools are free for all use. <code>arbor ci</code> is free on every server. With Pro, you also get the tabs for space you can get back: agent worktrees, containers and VM disks, AI caches and content duplicates. You also get the security and secrets checks.</p>
+        <p>The scanner, the map, the terminal UI, alerts, hooks and the basic MCP tools are free for all use. <code>arbor ci</code> is free on every server. With Pro, you also get the tabs for space you can get back: agent worktrees, containers and VM disks, and AI caches. You also get the security and secrets checks. You can find duplicate files for free. With Pro on macOS, you can also let the copies share storage.</p>
       </details>
       <details class="faq-item">
         <summary>Is Pro a subscription?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -3464,8 +3483,8 @@ window.ARBOR_SITE = {
       "<b>Explore mode.</b> Move through the map with the arrow keys. Enter opens a folder. Backspace goes up."],
     "tui-aicaches": ["tui-aicaches", "The AI Caches tab in the terminal UI.",
       "<b>Pro in the terminal.</b> Use the Pro tabs in the terminal UI too, with the same safety prompts."],
-    "tui-dedup": ["tui-dedup", "The content duplicates tab in the terminal UI.",
-      "<b>Content duplicates.</b> Find files with the same content, matched by BLAKE3 hash, not only by name and size."]
+    "tui-dedup": ["tui-dedup", "The Dedup tab in the terminal UI, with groups of files that have the same content.",
+      "<b>Content duplicates.</b> Find files with the same content, even when their names are different."]
   };
   var dark = false, current = "tree";
   function show(key) {

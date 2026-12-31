@@ -2750,8 +2750,9 @@ html:not(.px-on) .mm-mark { display: none; }
   padding: 28px; border-radius: 32px; background: linear-gradient(170deg, #1d2333 0%, #0b0e16 100%); color: #e8ecf6;
   box-shadow: 0 30px 70px -30px rgba(20,40,100,0.55); }
 .pro-shot { box-shadow: 0 0 0 6px rgba(90,143,245,0.25), 0 30px 60px -30px rgba(0,0,0,0.6); border-color: rgba(90,143,245,0.5); }
-.pro-stat b { display: block; font-size: clamp(40px, 5vw, 60px); font-weight: 800; letter-spacing: -0.04em; color: #fff; line-height: 1; }
-.pro-stat span { display: block; margin-top: 8px; font-size: 15px; color: #aab3c8; }
+.pro-shot-wrap { min-width: 0; }
+.pro-cap { margin-top: 18px; font-size: 14px; line-height: 1.5; color: #aab3c8; text-align: center; }
+.pro-head { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.035em; color: #fff; line-height: 1.1; }
 .pro-list { list-style: none; margin: 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .pro-list li { position: relative; padding-left: 20px; font-size: 14.5px; line-height: 1.4; color: #dfe4f0; }
 .pro-list li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 9px; height: 9px; border-radius: 3px; background: var(--brand); }
@@ -2807,6 +2808,14 @@ html:not(.px-on) .mm-mark { display: none; }
   .agents-shot .app-win img { width: 260%; max-width: none; aspect-ratio: auto; }
 }
 
+/* Links from each claim to its help section. */
+.tile p a, .why-strip a, .faq-item p a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
+.tile.t-dark p a { color: #9dbcff; }
+.tile.t-yellow p, .tile.t-yellow p a { color: #fff; }
+.pro-list a { color: inherit; text-decoration: underline; text-decoration-color: rgba(157, 188, 255, 0.5); text-underline-offset: 3px; }
+.pro-list a:hover { color: #fff; text-decoration-color: currentColor; }
+.bento .t-full { grid-column: 1 / -1; }
+
 /* Documentation page */
 .docs-page { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 130px clamp(16px, 4vw, 48px) 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
 .docs-side { position: sticky; top: 110px; align-self: start; max-height: calc(100vh - 130px); overflow: auto; padding-right: 8px; }
@@ -2821,13 +2830,13 @@ html:not(.px-on) .mm-mark { display: none; }
 
 .docs-body { min-width: 0; max-width: 880px; font-size: 16.5px; line-height: 1.65; color: #1c2230; }
 .docs-hero { margin-bottom: 40px; }
-.docs-hero h1 { font-size: clamp(38px, 5vw, 64px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.docs-hero h1 { font-size: clamp(38px, 5vw, 64px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
 .docs-hero p { margin-top: 16px; font-size: 19px; color: var(--ink-soft); max-width: 640px; }
 .docs-body .doc-nav { display: none; }
-.doc-section { padding-top: 34px; margin-top: 30px; border-top: 1px solid var(--cream-line); scroll-margin-top: 100px; }
+.doc-section { padding-top: 34px; margin-top: 30px; border-top: 1px solid var(--cream-line); scroll-margin-top: 176px; }
 .doc-section:first-of-type { border-top: 0; margin-top: 0; }
 .doc-section h2 { font-size: 34px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 14px; }
-.doc-section h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 10px; scroll-margin-top: 100px; }
+.doc-section h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 10px; scroll-margin-top: 176px; }
 .doc-section h4 { font-size: 17px; font-weight: 700; margin: 22px 0 6px; }
 .doc-section p { margin: 10px 0; }
 .doc-section ul, .doc-section ol { margin: 10px 0 10px 24px; }
@@ -2860,6 +2869,23 @@ body { overflow-x: clip; }
 .doc-code { scrollbar-color: #4a4f5c #161614; scrollbar-width: thin; }
 .docs-side { scrollbar-width: thin; scrollbar-color: var(--cream-deep) transparent; }
 .doc-nav a.on { color: var(--brand); font-weight: 600; }
+/* Search */
+.docs-search { position: sticky; top: 104px; z-index: 20; margin: 0 0 26px; }
+.docs-search[hidden], .ds-results[hidden] { display: none; }
+.docs-search input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); padding: 12px 52px 12px 44px; border-radius: 14px; border: 1px solid var(--cream-deep); background: #fff; box-shadow: 0 10px 30px -18px rgba(30, 50, 100, 0.55); -webkit-appearance: none; appearance: none; }
+.docs-search input:focus { outline: 3px solid rgba(51, 113, 239, 0.35); border-color: var(--brand); }
+.docs-search input::-webkit-search-cancel-button { display: none; }
+.docs-search > svg { position: absolute; left: 15px; top: 15px; width: 18px; height: 18px; color: var(--ink-soft); pointer-events: none; }
+.docs-search > kbd { position: absolute; right: 14px; top: 13px; font-family: "JetBrains Mono", monospace; font-size: 12px; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--cream-deep); color: var(--ink-soft); pointer-events: none; }
+.ds-results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); max-height: min(60vh, 520px); overflow: auto; background: #fff; border: 1px solid var(--cream-deep); border-radius: 14px; box-shadow: 0 30px 60px -24px rgba(30, 50, 100, 0.5); padding: 8px; }
+.ds-count { padding: 6px 10px; font-size: 13px; color: var(--ink-soft); }
+.ds-results a { display: block; padding: 9px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.ds-results a:hover, .ds-results a.on { background: rgba(51, 113, 239, 0.1); }
+.ds-results b { display: block; font-size: 15.5px; line-height: 1.35; }
+.ds-results small { font-size: 12.5px; color: var(--ink-soft); }
+.ds-results a > span { display: block; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); overflow-wrap: anywhere; }
+.ds-results mark { background: rgba(51, 113, 239, 0.18); color: inherit; border-radius: 3px; }
+@media (max-width: 1000px) { .docs-search > kbd { display: none; } }
 </style>
 </head>
 <body>
@@ -2928,6 +2954,7 @@ body { overflow-x: clip; }
   <ul>
     <li><a href="#get-started">Get started</a>
       <ul>
+        <li><a href="#find-help">Find help for a task</a></li>
         <li><a href="#install">Install ArborDisk</a></li>
         <li><a href="#first-scan">Run your first scan</a></li>
         <li><a href="#window-tour">Learn the window</a></li>
@@ -3036,23 +3063,30 @@ body { overflow-x: clip; }
       <ul>
         <li><a href="#activate">Activate ArborDisk Pro</a></li>
         <li><a href="#license-status">Check or remove your license</a></li>
-        <li><a href="#license-lookup">Know where ArborDisk looks for a license</a></li>
-        <li><a href="#license-terms">Know the updates window and seats</a></li>
+        <li><a href="#license-lookup">Choose where your license is stored</a></li>
+        <li><a href="#license-terms">Know your updates and computers</a></li>
       </ul>
     </li>
     <li><a href="#privacy">Privacy</a>
       <ul>
-        <li><a href="#network">Know which network calls can happen</a></li>
+        <li><a href="#network">See what can use the network</a></li>
       </ul>
     </li>
   </ul>
 </nav></aside>
 <article class="docs-body">
-<header class="docs-hero"><h1>ArborDisk docs</h1><p>Learn to use the desktop app, the terminal UI and the command line. The screenshots come from ArborDisk on a demo home folder.</p></header>
+<header class="docs-hero"><h1>ArborDisk docs</h1><p>Learn to use the desktop app, the terminal UI and the command line. The screenshots were made with demo files.</p></header>
+<div class="docs-search" role="search" hidden>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+<input id="docsSearch" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false" aria-controls="docsResults" />
+<kbd aria-hidden="true">/</kbd>
+<div class="ds-results" id="docsResults" hidden></div>
+</div>
 <details class="docs-mobile-nav"><summary>Contents</summary><nav class="doc-nav" aria-label="Documentation">
   <ul>
     <li><a href="#get-started">Get started</a>
       <ul>
+        <li><a href="#find-help">Find help for a task</a></li>
         <li><a href="#install">Install ArborDisk</a></li>
         <li><a href="#first-scan">Run your first scan</a></li>
         <li><a href="#window-tour">Learn the window</a></li>
@@ -3161,13 +3195,13 @@ body { overflow-x: clip; }
       <ul>
         <li><a href="#activate">Activate ArborDisk Pro</a></li>
         <li><a href="#license-status">Check or remove your license</a></li>
-        <li><a href="#license-lookup">Know where ArborDisk looks for a license</a></li>
-        <li><a href="#license-terms">Know the updates window and seats</a></li>
+        <li><a href="#license-lookup">Choose where your license is stored</a></li>
+        <li><a href="#license-terms">Know your updates and computers</a></li>
       </ul>
     </li>
     <li><a href="#privacy">Privacy</a>
       <ul>
-        <li><a href="#network">Know which network calls can happen</a></li>
+        <li><a href="#network">See what can use the network</a></li>
       </ul>
     </li>
   </ul>
@@ -3177,12 +3211,29 @@ body { overflow-x: clip; }
 <!-- ============================================================ -->
 <section class="doc-section" id="get-started">
   <h2>Get started</h2>
-  <p>ArborDisk shows what fills your disk. You can use it as a desktop window, as a terminal UI, or from the command line. It runs on macOS, Windows and Linux. It works offline and needs no account.</p>
+  <p>Use ArborDisk to see what fills your disk and to get space back. Get the desktop app for macOS and Windows. Get the terminal UI and the command line for macOS, Windows and Linux. You can work offline, and you need no account.</p>
+
+  <h3 id="find-help">Find help for a task</h3>
+  <table class="doc-table">
+    <thead><tr><th>I want to</th><th>Read this</th></tr></thead>
+    <tbody>
+      <tr><td>See what fills my disk</td><td><a href="#first-scan">Run your first scan</a></td></tr>
+      <tr><td>Get space back</td><td><a href="#free-up">Free up space</a></td></tr>
+      <tr><td>Keep coding agents from filling my disk</td><td><a href="#connect">Connect your agents</a>, <a href="#auto-pause">Stop an agent before the disk fills</a></td></tr>
+      <tr><td>Get alerts on my phone</td><td><a href="#webhook">Get alerts on your phone</a></td></tr>
+      <tr><td>Pause an agent</td><td><a href="#pause-window">In the desktop app</a>, <a href="#tui-pause">in the terminal UI</a>, <a href="#pause-cli">from the command line</a></td></tr>
+      <tr><td>See what an agent changed</td><td><a href="#run-diff">In the desktop app</a>, <a href="#cli-mark">from the command line</a></td></tr>
+      <tr><td>Remove old worktrees</td><td><a href="#worktree-limits">Limit git worktrees</a>, <a href="#worktrees">Clean up worktrees and build output</a> <span class="pro">Pro</span></td></tr>
+      <tr><td>Clean up Docker</td><td><a href="#containers">Look inside containers and VM disks</a> <span class="pro">Pro</span></td></tr>
+      <tr><td>Use ArborDisk on a server</td><td><a href="#tui-ssh">Use it over SSH</a></td></tr>
+      <tr><td>Keep a build server from filling up</td><td><a href="#ci">CI hosts</a></td></tr>
+    </tbody>
+  </table>
 
   <h3 id="install">Install ArborDisk</h3>
   <p>Downloads come with the first release. This page tells you how to use ArborDisk after you install it.</p>
-  <p>One program does everything. On macOS it is <code>ArborDisk.app</code>. In a terminal the command is <code>arbor</code>. The app accepts the same subcommands as <code>arbor</code>.</p>
-  <p class="note">macOS: give the app, or your terminal, Full Disk Access in System Settings, Privacy &amp; Security. Without it, ArborDisk cannot read folders such as Mail and Messages.</p>
+  <p>On macOS, open <code>ArborDisk.app</code>. In a terminal, run <code>arbor</code>. You can also run the program inside the app with the same subcommands as <code>arbor</code>.</p>
+  <p class="note">macOS: give the app, or your terminal, Full Disk Access in System Settings, Privacy &amp; Security. Without it, you cannot see the size of folders such as Mail and Messages.</p>
 
   <h3 id="first-scan">Run your first scan</h3>
   <ol>
@@ -3191,9 +3242,9 @@ body { overflow-x: clip; }
     <li>Click <b>Choose Folder…</b> or <b>Go to Folder…</b> to pick another folder.</li>
     <li>Wait for the scan card to finish. The map and the table fill in while the scan runs.</li>
   </ol>
-  <p>ArborDisk scans nothing until you choose. To open the start screen again, press <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>O</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> on Windows and Linux), or click the ArborDisk icon.</p>
-  <p>To scan the same folder each time ArborDisk opens, turn on <b>Always scan the folder I choose at launch</b> on the start screen. To open a folder from a terminal, type <code>arbor ~/src</code>. A path on the command line skips the start screen.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-start.webp" alt="ArborDisk start screen with a list of drives and their free space, a list of folders, recent folders, and the Choose Folder and Go to Folder buttons" loading="lazy" /><figcaption>Pick a drive or folder on the start screen.</figcaption></figure>
+  <p>Nothing is scanned until you choose. To open the start screen again, press <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>O</kbd> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> on Windows), or click the ArborDisk icon.</p>
+  <p>To scan the same folder each time you open ArborDisk, turn on <b>Always scan the folder I choose at launch</b> on the start screen. To open a folder from a terminal, type <code>arbor ~/src</code>. With a path, you skip the start screen.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-start.webp" width="1760" height="890" alt="ArborDisk start screen with a list of drives and their free space, a list of folders, recent folders, and the Choose Folder and Go to Folder buttons" loading="lazy" /><figcaption>Pick a drive or folder on the start screen.</figcaption></figure>
 
   <h3 id="window-tour">Learn the window</h3>
   <ul>
@@ -3203,10 +3254,10 @@ body { overflow-x: clip; }
     <li><b>Tabs:</b> Tree, Files, Duplicates, Activity and Run diff are free. The Pro tabs follow.</li>
     <li><b>Table:</b> the items of the folder, largest first.</li>
     <li><b>File Types panel:</b> space per file type.</li>
-    <li><b>Treemap:</b> each tile is a file. Tile size shows space on disk.</li>
+    <li><b>Treemap:</b> a map of your files. Each tile is a file. The larger the tile, the more space the file takes on disk.</li>
     <li><b>Status bar:</b> scan results, the scan method and the number of staged items.</li>
   </ul>
-  <figure class="doc-shot"><img src="assets/docs/g-map.webp" alt="ArborDisk window in light appearance showing the Tree tab table of a home folder, the File Types panel and a treemap with colored tiles" loading="lazy" /><figcaption>The Tree tab with the table, File Types and the treemap.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-map.webp" width="2000" height="1250" alt="ArborDisk window in light appearance showing the Tree tab table of a home folder, the File Types panel and a treemap with colored tiles" loading="lazy" /><figcaption>The Tree tab with the table, File Types and the treemap.</figcaption></figure>
 </section>
 
 <!-- ============================================================ -->
@@ -3223,14 +3274,14 @@ body { overflow-x: clip; }
     <li>To type a path, press <kbd>Cmd</kbd>+<kbd>L</kbd> (<b>Go to Folder…</b>).</li>
     <li>To pin a folder, right-click it and choose <b>Pin Folder</b>. Pinned folders show in the sidebar and in the Go menu.</li>
     <li>To scan again, press <kbd>Cmd</kbd>+<kbd>R</kbd> or <kbd>F5</kbd>.</li>
-    <li>To stop a scan, press <kbd>Esc</kbd>. ArborDisk keeps what is on screen.</li>
+    <li>To stop a scan, press <kbd>Esc</kbd>. What you already see stays on screen.</li>
   </ul>
   <p>Right-click any file or folder for more: Open, Copy Path, Copy Name, Zoom Into, Scan This Folder, Show Enclosing Folder, Add to Cleanup Basket and Move to Trash….</p>
-  <p>The <b>Live</b> label in the navigation bar shows that ArborDisk watches the folder. The view updates when files change.</p>
-  <p class="note">On Windows and Linux, use <kbd>Ctrl</kbd> in place of <kbd>Cmd</kbd> for every shortcut on this page.</p>
+  <p>When you see the <b>Live</b> label in the navigation bar, the folder is being watched. The view is updated when files change.</p>
+  <p class="note">On Windows, use <kbd>Ctrl</kbd> in place of <kbd>Cmd</kbd> for every shortcut on this page.</p>
 
   <h3 id="map">Read the map</h3>
-  <p>The treemap draws each file as a tile. A large tile is a large file. Folders group their tiles together. Click a tile to select it and open the tile inspector. The inspector shows the size on disk, the share of the view, the file count and the last change. It also has <b>Zoom to Folder</b>, <b>Up</b>, <b>Fit on Map</b>, <b>Add to Basket</b> and <b>Trash…</b>.</p>
+  <p>In the treemap, each tile is a file. A large tile is a large file. Files in the same folder are next to each other. Click a tile to select it and open the tile inspector. There you see the size on disk, the share of the view, the file count and the last change. You can also use <b>Zoom to Folder</b>, <b>Up</b>, <b>Fit on Map</b>, <b>Add to Basket</b> and <b>Trash…</b>.</p>
   <p>To hide the map, press <kbd>F9</kbd>. To hide the File Types panel, press <kbd>F8</kbd>.</p>
 
   <h3 id="map-color">Change the map colors</h3>
@@ -3242,11 +3293,11 @@ body { overflow-x: clip; }
       <tr><td>Last modified</td><td>Recent files are warm. Old files are cool.</td></tr>
       <tr><td>Plain</td><td>One color for all files. Only the sizes stand out.</td></tr>
       <tr><td>Recent changes</td><td>What grew or shrank since the previous scan.</td></tr>
-      <tr><td>Reclaimable <span class="pro">Pro</span></td><td>How much the Pro tabs say you can get back inside each tile.</td></tr>
+      <tr><td>Reclaimable <span class="pro">Pro</span></td><td>How much space you can get back inside each tile.</td></tr>
     </tbody>
   </table>
-  <p>The legend in the bottom-left corner explains the colors. Press <kbd>C</kbd> to switch between flat tiles and cushion shading.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-age.webp" alt="Treemap colored by last-modified age, with recent files in warm colors and old files in cool colors, and an age legend" loading="lazy" /><figcaption>Color the map by last-modified age.</figcaption></figure>
+  <p>See the legend in the bottom-left corner for the colors. Press <kbd>C</kbd> to switch between flat tiles and cushion shading.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-age.webp" width="2000" height="1250" alt="Treemap colored by last-modified age, with recent files in warm colors and old files in cool colors, and an age legend" loading="lazy" /><figcaption>Color the map by last-modified age.</figcaption></figure>
 
   <h3 id="map-layers">Set the map layers</h3>
   <p>Press <kbd>L</kbd>, or click the Layers button on the map, to open the Layers panel.</p>
@@ -3255,81 +3306,82 @@ body { overflow-x: clip; }
     <li><b>Show:</b> Folder borders, Labels, Cushion shading, Pro overlay, Recent-changes glow, Staged items, Pinned folders, Search results, Minimap, Legend and Follow live.</li>
     <li><b>Detail:</b> how many labels you see (Few, Normal, Many), Hide under (merge small files into one tile per folder), Max depth and Border depth.</li>
   </ul>
-  <p><b>Follow live</b> moves the map to folders that grow fast while Live Activity watches.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-layers.webp" alt="Map Layers panel open over the treemap with the Color by, Show and Detail groups" loading="lazy" /><figcaption>Choose what the map shows in the Layers panel.</figcaption></figure>
+  <p>Turn on <b>Follow live</b> to move the map to folders that grow fast while Live Activity is on.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-layers.webp" width="2000" height="1250" alt="Map Layers panel open over the treemap with the Color by, Show and Detail groups" loading="lazy" /><figcaption>Choose what the map shows in the Layers panel.</figcaption></figure>
 
   <h3 id="map-zoom">Zoom and pan the map</h3>
   <ul>
     <li>Zoom in with <kbd>Cmd</kbd>+<kbd>=</kbd>, the scroll wheel or a pinch. Zoom goes from 100% to 6400%.</li>
     <li>Zoom out with <kbd>Cmd</kbd>+<kbd>-</kbd>.</li>
     <li>See the whole map again with <kbd>Cmd</kbd>+<kbd>0</kbd>.</li>
-    <li>Fit the selected item with <kbd>Cmd</kbd>+<kbd>9</kbd>, or Option-double-click a tile (Alt-double-click on Windows and Linux).</li>
+    <li>Fit the selected item with <kbd>Cmd</kbd>+<kbd>9</kbd>, or Option-double-click a tile (Alt-double-click on Windows).</li>
     <li>Pan with <kbd>Option</kbd>+arrow keys (<kbd>Alt</kbd>+arrow keys), or hold <kbd>Space</kbd> and drag.</li>
     <li>Click or drag in the minimap to move the zoomed view. Click the minimap button to show it only while zoomed, always, or never.</li>
   </ul>
   <p>Map zoom does not change the folder. To open a folder, double-click it.</p>
 
   <h3 id="tables-search">Sort, filter and search</h3>
-  <p>Every table sorts by any column. Click a column header to sort. Type in the <b>Filter rows</b> field above a table to show only matching rows.</p>
+  <p>Click a column header to sort any table by that column. Type in the <b>Filter rows</b> field above a table to show only matching rows.</p>
   <ul>
-    <li><b>Search names:</b> type in the navigation field. ArborDisk lists matches from the whole scan, largest first. Click a result to show it. Press <kbd>Cmd</kbd>+<kbd>F</kbd> after a click on the map to go to this field.</li>
+    <li><b>Search names:</b> type in the navigation field. You see matches from the whole scan, largest first. Click a result to show it. Press <kbd>Cmd</kbd>+<kbd>F</kbd> after a click on the map to go to this field.</li>
     <li><b>Filter bar:</b> press <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>F</kbd> or <kbd>F3</kbd>. Type a name to show only matching items.</li>
-    <li><b>Files tab:</b> lists the largest files anywhere in the folder.</li>
+    <li><b>Files tab:</b> see the largest files anywhere in the folder.</li>
   </ul>
-  <figure class="doc-shot"><img src="assets/docs/g-search.webp" alt="Navigation field with the text node_modules and a list of matching folders sorted by size" loading="lazy" /><figcaption>Search the whole scan by name.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/g-files.webp" alt="Files tab with a flat list of the largest files, their size on disk and their location" loading="lazy" /><figcaption>The Files tab lists the largest files.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-search.webp" width="2000" height="1250" alt="Navigation field with the text node_modules and a list of matching folders sorted by size" loading="lazy" /><figcaption>Search the whole scan by name.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-files.webp" width="2000" height="1250" alt="Files tab with a flat list of the largest files, their size on disk and their location" loading="lazy" /><figcaption>See the largest files in the Files tab.</figcaption></figure>
 
   <h3 id="file-types">See space by file type</h3>
-  <p>The File Types panel lists each extension with its total size and file count. Right-click a type and choose <b>What Is a .ext File?</b> to learn what made it. For some types, ArborDisk shows a button that opens the right system tool.</p>
+  <p>In the File Types panel, see each extension with its total size and file count. Right-click a type and choose <b>What Is a .ext File?</b> to learn what made it. For some types, you also get a button to open the right system tool.</p>
 
   <h3 id="duplicates">Find duplicate files</h3>
-  <p>The Duplicates tab lists groups of files with the same content. ArborDisk checks the size, skips hard links, compares samples and then reads every byte with BLAKE3. Small files are not checked. In each group, one file is the original and the others are copies you can remove.</p>
-  <p>Right-click a group and choose <b>How Were These Matched?</b> to see each check and the BLAKE3 hash.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-dups.webp" alt="Duplicates tab with groups of identical files, each with an original and its duplicate copies, and the reclaimable total" loading="lazy" /><figcaption>The Duplicates tab groups files with identical content.</figcaption></figure>
+  <p>Open the Duplicates tab to see groups of files with the same content. Files are grouped only when every byte is the same. Files smaller than 64 KB are not checked. In each group, one file is marked as the original and the others are copies you can remove.</p>
+  <p>This tab is free. With Pro on macOS, you can also keep all the copies and let them <a href="#cow-dedup">share storage</a>.</p>
+  <p>Right-click a group and choose <b>How Were These Matched?</b> to see each check and the BLAKE3 hash, a fingerprint of the content.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-dups.webp" width="2000" height="1250" alt="Duplicates tab with groups of identical files, each with an original and its duplicate copies, and the reclaimable total" loading="lazy" /><figcaption>See files with the same content in the Duplicates tab.</figcaption></figure>
 
   <h3 id="live-activity">Watch changes live</h3>
-  <p>The Activity tab lists the folders that change while ArborDisk is open. It shows the change in size, the files added, removed and changed, and the time of the last change.</p>
+  <p>Open the Activity tab to see which folders change while ArborDisk is open. For each folder you see the change in size, the files added, removed and changed, and the time of the last change.</p>
   <ul>
     <li>Choose a time range: Since opened, 5 min, 15 min or 1 hour.</li>
-    <li>Group by <b>Folder</b> or by <b>Workspace</b>. A workspace is a git repository or worktree. ArborDisk names the likely agent, such as Claude Code or Codex.</li>
-    <li>The header shows the free space and, when the disk fills, the time until it is full.</li>
+    <li>Group by <b>Folder</b> or by <b>Workspace</b>. A workspace is a git repository or worktree. Next to it you see the likely agent, such as Claude Code or Codex.</li>
+    <li>At the top you see the free space and, when the disk fills, the time until it is full.</li>
     <li>Right-click a folder and choose <b>Show Changes…</b> to see the files that changed <span class="pro">Pro</span>.</li>
   </ul>
-  <p>In Settings, <b>Live Activity</b> set to <b>Switch on changes</b> opens this tab when files change.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-activity.webp" alt="Live Activity tab listing changed folders grouped by workspace with growth rates and the free space of the drive" loading="lazy" /><figcaption>Live Activity shows what grows right now.</figcaption></figure>
+  <p>To open this tab when files change, open Settings and set <b>Live Activity</b> to <b>Switch on changes</b>.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-activity.webp" width="2000" height="1250" alt="Live Activity tab listing changed folders grouped by workspace with growth rates and the free space of the drive" loading="lazy" /><figcaption>See what grows right now in Live Activity.</figcaption></figure>
 
   <h3 id="run-diff">Record what a run changes</h3>
-  <p>Record an agent run, a build or any job. ArborDisk then shows what it changed on disk.</p>
+  <p>Record an agent run, a build or any job. Then see what changed on your disk.</p>
   <ol>
     <li>Click <b>Record</b> in the toolbar, or press <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>M</kbd>.</li>
     <li>Run your job.</li>
     <li>Click <b>Stop</b>, or press <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>M</kbd> again.</li>
     <li>Open the <b>Run diff</b> tab and click the run.</li>
   </ol>
-  <p>The run shows the net change on disk, split into Repo, Caches, Temp, Docker and Other. It also shows the folders that grew or shrank most, the free space before and after, and what the run left behind: new temp folders, caches, worktrees and Docker images.</p>
+  <p>You see the net change on disk, split into Repo, Caches, Temp, Docker and Other. You also see the folders that grew or shrank most, the free space before and after, and what was left behind: new temp folders, caches, worktrees and Docker images.</p>
   <ul>
-    <li>Turn on <b>Live log</b> to see the exact changes Live Activity recorded during the run.</li>
-    <li>Click <b>Export JSON</b> or <b>Export Markdown</b>. ArborDisk copies the path of the file.</li>
-    <li>In Settings, <b>Record agent runs</b> records a run for each coding agent session that starts in the shown folder. It is on by default.</li>
+    <li>Turn on <b>Live log</b> to see the exact changes during the run.</li>
+    <li>Click <b>Export JSON</b> or <b>Export Markdown</b> to save the run as a file. The path of the file is copied for you.</li>
+    <li>A run is recorded for each coding agent session that starts in the shown folder. To turn this off, open Settings and change <b>Record agent runs</b>.</li>
   </ul>
   <p>From a terminal, use <code>arbor mark</code>. See <a href="#cli-mark">Record runs with arbor mark</a>.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-rundiff.webp" alt="Run diff tab showing one recorded run with its net change by location, top growing folders, free space and left-behind items" loading="lazy" /><figcaption>The Run diff tab shows what a recorded run changed.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-rundiff.webp" width="2000" height="1250" alt="Run diff tab showing one recorded run with its net change by location, top growing folders, free space and left-behind items" loading="lazy" /><figcaption>See what changed during a run in the Run diff tab.</figcaption></figure>
 
   <h3 id="free-up">Free up space</h3>
   <p>Choose <b>File</b>, then <b>Free Up Space…</b>. You can also click <b>Free Up Space…</b> on a low-space alert, or in the tray or menu bar item.</p>
   <ol>
-    <li>Read the list. ArborDisk ranks what you can clean up on the drive.</li>
+    <li>Read the list of what you can clean up on the drive. The best choices are at the top.</li>
     <li>Select the rows you want.</li>
-    <li>Read the estimate. It shows the space you get back at once, and the time that space buys.</li>
+    <li>Read the estimate: the space you get back at once, and how much longer the disk will last.</li>
     <li>Click the action of a row: <b>Clean Up…</b>, <b>Move to Bin…</b>, <b>Reclaim…</b> or <b>X-Ray…</b>.</li>
     <li>Confirm each action.</li>
   </ol>
-  <p>The free list has large temporary files and items that recorded runs left behind. ArborDisk Pro adds build output of stale worktrees, AI and package caches, and container disks.</p>
+  <p>In the free version, you see large temporary files and items that recorded runs left behind. With Pro, you also see build output of stale worktrees, AI and package caches, and container disks.</p>
   <p>Items moved to the Trash or Recycle Bin still use space until you empty it. Container engines on another disk show under <b>On other disks</b> and do not count toward the total.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-freeup.webp" alt="Free Up Space sheet with ranked cleanup rows, selected items and the estimate of space freed at once" loading="lazy" /><figcaption>Pick what to clean up in Free Up Space.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-freeup.webp" width="2000" height="1250" alt="Free Up Space sheet with ranked cleanup rows, selected items and the estimate of space freed at once" loading="lazy" /><figcaption>Pick what to clean up in Free Up Space.</figcaption></figure>
 
   <h3 id="trash">Move items to the Trash</h3>
-  <p>ArborDisk never removes a file without your confirmation. Use the Cleanup Basket to collect items first.</p>
+  <p>No file is removed until you confirm it. Use the Cleanup Basket to collect items first.</p>
   <ol>
     <li>Select an item and press <kbd>Space</kbd> to add it to the basket.</li>
     <li>Press <kbd>B</kbd> to open the basket.</li>
@@ -3339,19 +3391,19 @@ body { overflow-x: clip; }
   </ol>
   <p>To move one item at once, select it and press <kbd>Cmd</kbd>+<kbd>Delete</kbd>, then confirm.</p>
   <p>To delete the basket for good, click <b>Delete Permanently…</b> or press <kbd>Shift</kbd>+<kbd>Delete</kbd>. You must click the button in the confirmation. <kbd>Enter</kbd> does not confirm a permanent delete.</p>
-  <p>ArborDisk refuses system and user folders, and the scanned folder itself. Items that fail stay in the basket.</p>
+  <p>You cannot remove system folders, user folders or the scanned folder itself. Items that could not be removed stay in the basket.</p>
 
   <h3 id="trash-linux">Empty the Trash on Linux</h3>
-  <p>On Linux, the Trash keeps items on the same disk until you empty it. Nothing empties it for you.</p>
+  <p>On Linux, the Trash keeps items on the same disk until you empty it. It is not emptied for you.</p>
   <ul>
-    <li><code>arbor free-up</code> shows how much your Trash holds.</li>
-    <li><code>arbor free-up --empty-trash</code> shows what it frees, asks <code>[y/N]</code> and then deletes the contents of the Trash for good.</li>
-    <li>In the terminal UI, the Actions menu (<kbd>a</kbd>) has <b>Empty Trash</b>.</li>
+    <li>Run <code>arbor free-up</code> to see how much is in your Trash.</li>
+    <li>Run <code>arbor free-up --empty-trash</code> to see how much space you get back. Answer <code>y</code> to delete the contents of the Trash for good.</li>
+    <li>In the terminal UI, press <kbd>a</kbd> and choose <b>Empty Trash</b>.</li>
   </ul>
-  <p class="note">Linux: ArborDisk uses <code>gio trash</code> when it works. On a server without <code>gio</code>, it moves the item into the Trash folders of the freedesktop.org specification. It only renames within one file system. It refuses an item that would need a copy.</p>
+  <p class="note">Linux: items are moved with <code>gio trash</code> when you have it. On a server without <code>gio</code>, they are moved into the standard Trash folders (freedesktop.org) on the same file system. An item that would have to be copied to another file system is not moved.</p>
 
   <h3 id="alerts">Get disk alerts in the window</h3>
-  <p>While a folder is open, ArborDisk watches its drive. It shows a banner when one of these happens:</p>
+  <p>While you have a folder open, its drive is watched. You see a banner when one of these happens:</p>
   <table class="doc-table">
     <thead><tr><th>Alert</th><th>Default level</th></tr></thead>
     <tbody>
@@ -3361,12 +3413,13 @@ body { overflow-x: clip; }
       <tr><td>Fast-growing folder</td><td>One folder grows over 10 GB in 10 minutes</td></tr>
     </tbody>
   </table>
-  <p>Each banner has <b>Show</b>, <b>Snooze 1 h</b>, <b>Settings</b> and <b>Dismiss</b>. <b>Snooze 1 h</b> holds all disk alerts for one hour. Change the levels in Settings, Alerts &amp; Activity. Click a value to go to the next step.</p>
-  <p><b>Keep watching</b> keeps the alerts running after you close the window. Open the window again from the tray icon or the menu bar item. Quit from there.</p>
-  <p class="note">System notifications: on macOS, turn on <b>System notifications</b> in Settings. macOS asks for permission at that time. This works only in <code>ArborDisk.app</code>. On Windows, alerts show as notifications of the tray icon. On Linux, the window shows the banner only. The tray icon and menu bar item are on macOS and Windows.</p>
+  <p>Each banner has <b>Show</b>, <b>Snooze 1 h</b>, <b>Settings</b> and <b>Dismiss</b>. Use <b>Snooze 1 h</b> to stop all disk alerts for one hour. Change the levels in Settings, Alerts &amp; Activity. Click a value to change it.</p>
+  <p>Turn on <b>Keep watching</b> to get alerts after you close the window. Open the window again from the tray icon or the menu bar item. Quit from there.</p>
+  <p><b>Notifications on this computer:</b> on macOS, turn on <b>System notifications</b> in Settings and give permission when macOS asks. Use <code>ArborDisk.app</code> for this. On Windows, you get notifications from the tray icon.</p>
+  <p class="note">Phone alerts are not sent from the desktop window. To get them, keep <code>arbor watch</code> or the terminal UI running. See <a href="#webhook">Get alerts on your phone</a>.</p>
 
   <h3 id="also-watch">Watch more folders</h3>
-  <p>Live Activity can also watch folders outside the scan, such as caches and temp folders. ArborDisk measures them in the background and does not add them to the map.</p>
+  <p>Live Activity can also watch folders outside the scan, such as caches and temp folders. They are measured in the background and are not added to the map.</p>
   <ol>
     <li>Open Settings, then Alerts &amp; Activity.</li>
     <li>Click the <b>Also watch</b> value.</li>
@@ -3375,15 +3428,15 @@ body { overflow-x: clip; }
   </ol>
 
   <h3 id="pause-window">Pause an agent from the window</h3>
-  <p>When a coding agent fills the disk, you can freeze it. Pausing stops the agent and everything it started. Nothing ends and no work is lost.</p>
+  <p>When a coding agent fills the disk, you can pause it. The agent and everything it started are frozen until you resume them. Nothing is ended and no work is lost.</p>
   <ol>
     <li>Click <b>Pause</b> on the alert banner, or right-click the workspace in the Activity tab.</li>
     <li>Read the list of processes.</li>
     <li>Click <b>Pause</b>.</li>
     <li>Click <b>Resume</b> on the banner or in the Activity row menu when you want the agent to continue.</li>
   </ol>
-  <p>ArborDisk resumes the agent when it quits. If ArborDisk closes unexpectedly, open it again to resume the agent. A long pause can make network requests of the agent time out.</p>
-  <p>In Settings, <b>Auto-pause agent</b> pauses the agent of the fastest-growing workspace when the disk would be full within the <b>Filling up</b> time. It is off by default.</p>
+  <p>When you quit ArborDisk, the agent is resumed. If ArborDisk closes unexpectedly, open it again to resume the agent. After a long pause, network requests of the agent can time out.</p>
+  <p>You can also have an agent paused for you. Turn on <b>Auto-pause agent</b> in Settings. The agent in the fastest-growing workspace is then paused when the disk would be full within the <b>Filling up</b> time. This is off until you turn it on.</p>
 
   <h3 id="settings">Change your settings</h3>
   <p>Press <kbd>Cmd</kbd>+<kbd>,</kbd>, or click Settings in the toolbar. Click a value to change it. Click <b>Save</b> to keep the changes or <b>Cancel</b> to drop them.</p>
@@ -3397,25 +3450,25 @@ body { overflow-x: clip; }
       <tr><td>License</td><td>License status, Enter License…, Deactivate.</td></tr>
     </tbody>
   </table>
-  <p><b>Saved scans</b> keeps the names and sizes of a scan on this computer. The next time, the folder opens at once and refreshes in the background. Click <b>Clear Saved Scans</b> to remove them.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-prefs.webp" alt="Settings window with a sidebar of sections and the rows of the General section" loading="lazy" /><figcaption>Click a value in Settings to change it.</figcaption></figure>
+  <p>With <b>Saved scans</b> on, the names and sizes of a scan are kept on this computer. The next time, you see the folder at once, and it is refreshed in the background. Click <b>Clear Saved Scans</b> to remove them.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-prefs.webp" width="2000" height="1250" alt="Settings window with a sidebar of sections and the rows of the General section" loading="lazy" /><figcaption>Click a value in Settings to change it.</figcaption></figure>
 
   <h3 id="themes">Choose colors and appearance</h3>
-  <p>Open <b>View</b> (or <b>Settings</b> on Windows and Linux), then <b>Color Theme</b>:</p>
+  <p>Open <b>View</b> (or <b>Settings</b> on Windows), then <b>Color Theme</b>:</p>
   <ul>
     <li><b>ArborDisk:</b> soft colors by file category.</li>
     <li><b>Classic:</b> a bright color per file type, shaded tiles, gray window.</li>
     <li><b>Flat:</b> a color per file type, flat tiles with thin borders.</li>
     <li><b>High Contrast:</b> black window, strong colors, thick tile borders.</li>
-    <li><b>Color Blind Safe:</b> colors that stay distinct with color blindness.</li>
+    <li><b>Color Blind Safe:</b> colors you can tell apart with color blindness.</li>
   </ul>
-  <p>Set <b>Appearance</b> to System, Light or Dark. The environment variable <code>ARBOR_THEME</code> overrides this setting.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-map-dark.webp" alt="ArborDisk window in dark appearance with the Tree tab, File Types panel and treemap" loading="lazy" /><figcaption>The same view in dark appearance.</figcaption></figure>
+  <p>Set <b>Appearance</b> to System, Light or Dark. To override this setting, set the environment variable <code>ARBOR_THEME</code>.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-map-dark.webp" width="2000" height="1250" alt="ArborDisk window in dark appearance with the Tree tab, File Types panel and treemap" loading="lazy" /><figcaption>The same view in dark appearance.</figcaption></figure>
 
   <h3 id="shortcuts">Use keyboard shortcuts</h3>
-  <p>Single-letter keys work when no text field has focus.</p>
+  <p>Use single-letter keys when you are not typing in a text field.</p>
   <table class="doc-table">
-    <thead><tr><th>Action</th><th>macOS</th><th>Windows and Linux</th></tr></thead>
+    <thead><tr><th>Action</th><th>macOS</th><th>Windows</th></tr></thead>
     <tbody>
       <tr><td>Open Folder</td><td><kbd>Cmd</kbd>+<kbd>O</kbd></td><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td></tr>
       <tr><td>Start screen (Choose Location)</td><td><kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>O</kbd></td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td></tr>
@@ -3453,40 +3506,40 @@ body { overflow-x: clip; }
   <p>Tabs 1 to 9 are Tree, Files, Duplicates, Worktrees, Containers, CoW Dedup, Compressor, Security and Snapshot Diff.</p>
 
   <h3 id="windows-fast-scan">Scan faster on Windows</h3>
-  <p>On a local NTFS drive, ArborDisk can read the master file table. This is much faster than a visit to each folder. Windows lets only an administrator read it.</p>
+  <p>On a local NTFS drive, you can scan much faster as an administrator. The list of files is then read from the drive at once (the NTFS master file table), not folder by folder.</p>
   <ul>
     <li>On the start screen, click <b>Scan as Administrator</b>. Windows asks once, then the window opens again with administrator rights.</li>
-    <li>Turn on <b>Always run as administrator</b> on the start screen or in Settings. Windows then asks each time ArborDisk opens.</li>
+    <li>Turn on <b>Always run as administrator</b> on the start screen or in Settings. Windows then asks each time you open ArborDisk.</li>
     <li>During a slow scan, click <b>Restart as Administrator</b> on the scanning card.</li>
   </ul>
-  <p>The status bar shows the scan method: Fast NTFS scan, Standard scan or Saved scan. With saved scans on, ArborDisk can update a saved NTFS scan from the NTFS change journal. Rescan reads the whole drive again.</p>
-  <p class="note">Windows: exFAT, FAT, network and <code>SUBST</code> drives always use the folder-by-folder scan. For the terminal UI and the command line, start them from an elevated terminal. They never ask for elevation. For <code>arbor mcp</code>, the agent that starts it must run elevated.</p>
+  <p>See the scan method in the status bar: Fast NTFS scan, Standard scan or Saved scan. With saved scans on, a saved NTFS scan can be updated with only what changed. To read the whole drive again, click Rescan.</p>
+  <p class="note">Windows: exFAT, FAT, network and <code>SUBST</code> drives are always scanned folder by folder. To scan faster with the terminal UI or the command line, open the terminal as an administrator first. You are not asked there. For <code>arbor mcp</code>, start your agent as an administrator.</p>
 </section>
 
 <!-- ============================================================ -->
 <section class="doc-section" id="pro">
   <h2>Pro tabs</h2>
-  <p>ArborDisk Pro adds eight tabs, the reclaimable overlay on the map, What's Using This? and the Pro agent tools. Each Pro tab analyzes the scanned folder in the background. Click <b>Analyze</b> or <b>Run again</b> to start it again. Cancel one tab and the other tabs keep running.</p>
-  <p>Every action asks first and lists what it changes. A Pro tab without a license shows <b>Requires ArborDisk Pro</b> and an <b>Activate…</b> button. See <a href="#activate">Activate ArborDisk Pro</a>.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-locked.webp" alt="A Pro tab without a license showing the title Requires ArborDisk Pro and an Activate button" loading="lazy" /><figcaption>A Pro tab asks you to activate a license.</figcaption></figure>
+  <p>With ArborDisk Pro, you get eight more tabs, the reclaimable overlay on the map, What's Using This? and the Pro agent tools. The scanned folder is checked for each Pro tab in the background. Click <b>Analyze</b> or <b>Run again</b> to check it again. You can cancel one tab, and the other tabs continue.</p>
+  <p>Before each action, you see what will change and confirm it. Without a license, you see <b>Requires ArborDisk Pro</b> and an <b>Activate…</b> button. See <a href="#activate">Activate ArborDisk Pro</a>.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-locked.webp" width="2000" height="1250" alt="A Pro tab without a license showing the title Requires ArborDisk Pro and an Activate button" loading="lazy" /><figcaption>A Pro tab without a license.</figcaption></figure>
 
   <h3 id="worktrees">Clean up worktrees and build output <span class="pro">Pro</span></h3>
-  <p>The Worktrees tab lists git worktrees, build output (such as <code>target/</code>, <code>node_modules</code> and virtual environments) and leftovers of removed apps.</p>
-  <p>For each git worktree, you see the branch, commits ahead and behind, uncommitted changes, the pull request, the last activity and a status. The status tells you if the worktree is safe to remove, and why.</p>
+  <p>A git worktree is an extra working copy of a repository. Agents often make one for each task. In the Worktrees tab, see your git worktrees, build output (such as <code>target/</code>, <code>node_modules</code> and virtual environments) and leftovers of removed apps.</p>
+  <p>For each git worktree, you see the branch, commits ahead and behind, uncommitted changes, the pull request, the last activity and a status. Read the status to know if the worktree is safe to remove, and why.</p>
   <ul>
-    <li><b>Remove Worktree…:</b> runs <code>git worktree remove</code>. It never forces.</li>
+    <li><b>Remove Worktree…:</b> runs <code>git worktree remove</code>, never with force.</li>
     <li><b>Remove Worktree and Merged Branch…:</b> also deletes the merged branch.</li>
     <li><b>Prune Stale Worktree Records…:</b> removes records of worktrees whose folder is gone.</li>
-    <li><b>Clean Caches:</b> moves build output to the Trash. The next build makes it again.</li>
+    <li><b>Clean Caches:</b> moves build output to the Trash. It is made again at the next build.</li>
     <li><b>Share Files:</b> makes identical dependency files in <code>node_modules</code> and <code>site-packages</code> share storage. macOS only.</li>
   </ul>
-  <p>The <b>Build sharing advice</b> panel shows how worktrees of one repository can share build output. Click <b>Copy Instructions</b> to copy the steps. ArborDisk changes no setting for you.</p>
-  <p class="note">The pull request column is empty by default. To fill it, install the GitHub CLI (<code>gh</code>), sign in, and set <code>ARBOR_WORKTREE_GH=1</code>. ArborDisk then asks GitHub for the pull requests of clean worktrees.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-worktrees.webp" alt="Worktrees tab listing git worktrees with branch, status and reclaimable size, and build output folders" loading="lazy" /><figcaption>The Worktrees tab says which worktrees are safe to remove.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/t-worktrees.webp" alt="Terminal UI Worktrees and Bloat tab listing worktrees and build caches with their sizes" loading="lazy" /><figcaption>The same findings in the terminal UI.</figcaption></figure>
+  <p>In the <b>Build sharing advice</b> panel, see how worktrees of one repository can share build output. Click <b>Copy Instructions</b> to copy the steps. No setting is changed for you.</p>
+  <p class="note">The pull request column is empty by default. To fill it, install the GitHub CLI (<code>gh</code>), sign in, and set <code>ARBOR_WORKTREE_GH=1</code>. The pull requests of clean worktrees are then read from GitHub.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-worktrees.webp" width="2000" height="1250" alt="Worktrees tab listing git worktrees with branch, status and reclaimable size, and build output folders" loading="lazy" /><figcaption>See which worktrees are safe to remove in the Worktrees tab.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-worktrees.webp" width="3116" height="1944" alt="Terminal UI Worktrees and Bloat tab listing worktrees and build caches with their sizes" loading="lazy" /><figcaption>The same findings in the terminal UI.</figcaption></figure>
 
   <h3 id="containers">Look inside containers and VM disks <span class="pro">Pro</span></h3>
-  <p>The Containers tab lists container engines and VM disk images: Docker Desktop, OrbStack, Colima, Podman and WSL. On Linux it also lists Docker Engine and Podman without a VM, with the disk that holds their data.</p>
+  <p>Docker and virtual machines often keep all their files in one large disk image. In the Containers tab, see the disk images of Docker Desktop, OrbStack, Colima, Podman and WSL. On Linux, you also see Docker Engine and Podman without a VM, with the disk that holds their data.</p>
   <ol>
     <li>Select a row.</li>
     <li>Click <b>X-Ray</b>, or right-click and choose <b>X-Ray: Look Inside This Image</b>.</li>
@@ -3494,32 +3547,32 @@ body { overflow-x: clip; }
     <li>Choose a cleanup next to <b>Reclaim:</b>.</li>
     <li>Read the list of what goes, then confirm.</li>
   </ol>
-  <p>The cleanups are Build Cache, Dangling Images, Stopped Containers, Unused Images, Unused Volumes and Compact. Build cache means cache no build used in the last 24 hours. Unused Volumes needs a second confirmation. For an engine on Linux, volumes are always <b>You Decide</b>: ArborDisk never removes them. After a cleanup, ArborDisk measures again. Click <b>Re-measure</b> to measure at any time.</p>
-  <p>On Windows, <b>Compact Disk…</b> makes a WSL or Docker Desktop disk file smaller. Deleting files inside WSL does not shrink the file. Compacting shuts down WSL, Docker Desktop and everything in them, and needs administrator approval.</p>
+  <p>The cleanups are Build Cache, Dangling Images, Stopped Containers, Unused Images, Unused Volumes and Compact. Build cache means cache no build used in the last 24 hours. Unused Volumes needs a second confirmation. For an engine on Linux, volumes are always <b>You Decide</b>: they are never removed by ArborDisk. After a cleanup, the sizes are measured again. Click <b>Re-measure</b> to measure at any time.</p>
+  <p>On Windows, use <b>Compact Disk…</b> to make a WSL or Docker Desktop disk file smaller. The file does not shrink when you only delete files inside WSL. WSL, Docker Desktop and everything in them are shut down first, and you need administrator approval.</p>
   <p class="note">Set <code>ARBOR_NATIVE_ENGINES=0</code> to stop the tab from asking Docker Engine and Podman on Linux. The engine commands that read are read-only.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-containers.webp" alt="Containers tab with a Docker disk image, its X-Ray breakdown of images, containers, volumes and build cache, and Reclaim buttons" loading="lazy" /><figcaption>X-Ray shows what fills a container disk image.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-containers.webp" width="2000" height="1250" alt="Containers tab with a Docker disk image, its X-Ray breakdown of images, containers, volumes and build cache, and Reclaim buttons" loading="lazy" /><figcaption>See what fills a container disk image with X-Ray.</figcaption></figure>
 
   <h3 id="cow-dedup">Share storage between duplicates <span class="pro">Pro</span></h3>
-  <p>The CoW Dedup tab lists duplicate files and the space you waste on copies. ArborDisk verifies every group with BLAKE3.</p>
-  <p>On macOS, <b>Deduplicate via Copy-on-Write Clone</b> replaces each copy with a clone of the original. Both files stay, but share storage. ArborDisk checks the content again before the swap, keeps the file metadata, and skips files that a program has open for writing.</p>
-  <p class="note">Copy-on-write cloning works on macOS only. On Windows and Linux the tab lists the duplicates only.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-dedup.webp" alt="CoW Dedup tab listing duplicate groups with file size and wasted bytes" loading="lazy" /><figcaption>CoW Dedup lists copies that can share storage.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/t-dedup.webp" alt="Terminal UI Dedup tab listing duplicate file groups" loading="lazy" /><figcaption>Duplicate groups in the terminal UI.</figcaption></figure>
+  <p>Use the CoW Dedup tab to keep every copy of a file but store the content only once. CoW is short for copy-on-write. You see each group of duplicate files and the space the copies take. Every byte is compared before files are listed as duplicates.</p>
+  <p>On macOS, choose <b>Deduplicate via Copy-on-Write Clone</b> to replace each copy with a clone of the original. Both files stay, but share storage. When you change one file, the other stays as it was. The content is checked again before the swap, and the file metadata is kept. Files that a program has open for writing are skipped.</p>
+  <p class="note">You can share storage on macOS only. On Windows and Linux, you see the list of duplicates.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-dedup.webp" width="2000" height="1250" alt="CoW Dedup tab listing duplicate groups with file size and wasted bytes" loading="lazy" /><figcaption>See copies that can share storage in the CoW Dedup tab.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-dedup.webp" width="3116" height="1944" alt="Terminal UI Dedup tab listing duplicate file groups" loading="lazy" /><figcaption>Duplicate groups in the terminal UI.</figcaption></figure>
 
   <h3 id="compressor">Find files worth compressing <span class="pro">Pro</span></h3>
-  <p>The Compressor tab lists files that would take less space if compressed, with an estimate of the savings. ArborDisk reads a small sample of each file.</p>
-  <p>This tab is analysis only. It changes no file.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-compressor.webp" alt="Compressor tab listing files with their current size and potential savings" loading="lazy" /><figcaption>The Compressor tab estimates savings.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/t-compress.webp" alt="Terminal UI compression tab listing files with potential savings" loading="lazy" /><figcaption>The same estimate in the terminal UI.</figcaption></figure>
+  <p>In the Compressor tab, see files that would take less space if you compress them, with an estimate of the savings. The estimate is made from a small sample of each file.</p>
+  <p>You only get a list here. No file is changed.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-compressor.webp" width="2000" height="1250" alt="Compressor tab listing files with their current size and potential savings" loading="lazy" /><figcaption>See how much you could save in the Compressor tab.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-compress.webp" width="3116" height="1944" alt="Terminal UI compression tab listing files with potential savings" loading="lazy" /><figcaption>The same estimate in the terminal UI.</figcaption></figure>
 
   <h3 id="security">Check file permissions <span class="pro">Pro</span></h3>
-  <p>The Security tab lists sensitive files that other users on this computer can read, such as keys and credential files.</p>
-  <p>On macOS and Linux, <b>Harden Permissions (chmod 0600)</b> makes a file readable by you only. ArborDisk changes regular files only and records the previous mode.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-security.webp" alt="Security tab listing sensitive files with their security issue and current permission mode" loading="lazy" /><figcaption>The Security tab lists files with loose permissions.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/t-security.webp" alt="Terminal UI Security tab listing files with loose permissions" loading="lazy" /><figcaption>Security findings in the terminal UI.</figcaption></figure>
+  <p>In the Security tab, see sensitive files that other users on this computer can read, such as keys and credential files.</p>
+  <p>On macOS and Linux, use <b>Harden Permissions (chmod 0600)</b> so that only you can read the file. Only regular files are changed, and the previous mode is recorded.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-security.webp" width="2000" height="1250" alt="Security tab listing sensitive files with their security issue and current permission mode" loading="lazy" /><figcaption>See files that others can read in the Security tab.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-security.webp" width="3116" height="1944" alt="Terminal UI Security tab listing files with loose permissions" loading="lazy" /><figcaption>Security findings in the terminal UI.</figcaption></figure>
 
   <h3 id="snapshot-diff">Compare with the previous scan <span class="pro">Pro</span></h3>
-  <p>The Snapshot Diff tab compares the scan with the previous scan of the same folder. It lists what grew, what shrank and what is new, largest growth first.</p>
+  <p>In the Snapshot Diff tab, see what grew, what shrank and what is new since the previous scan of the same folder. The largest growth is first.</p>
   <ol>
     <li>Scan a folder.</li>
     <li>Work, or let an agent work.</li>
@@ -3527,23 +3580,24 @@ body { overflow-x: clip; }
     <li>Open the Snapshot Diff tab.</li>
   </ol>
   <p>Click <b>Export Snapshot Diff Report</b> to save the list.</p>
-  <p class="note">ArborDisk keeps the previous scan in memory while it runs. Quit ArborDisk and the comparison starts again. A folder with more than 500,000 items gets no comparison. The <b>Recent changes</b> color mode uses the same comparison.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-snapshot.webp" alt="Snapshot Diff tab listing folders with their current size, change in size and growth status" loading="lazy" /><figcaption>Snapshot Diff shows what changed between scans.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/t-diff.webp" alt="Terminal UI Diff tab listing items that grew or shrank" loading="lazy" /><figcaption>Changes between scans in the terminal UI.</figcaption></figure>
+  <p class="note">The previous scan is kept only while ArborDisk is open. After you quit, scan twice again to compare. You cannot compare a folder with more than 500,000 items. To see the same changes on the map, use the <b>Recent changes</b> color mode.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-snapshot.webp" width="2000" height="1250" alt="Snapshot Diff tab listing folders with their current size, change in size and growth status" loading="lazy" /><figcaption>See what changed between scans in Snapshot Diff.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-diff.webp" width="3116" height="1944" alt="Terminal UI Diff tab listing items that grew or shrank" loading="lazy" /><figcaption>Changes between scans in the terminal UI.</figcaption></figure>
 
   <h3 id="ai-caches">Clean up AI caches and models <span class="pro">Pro</span></h3>
-  <p>The AI Caches tab (key <kbd>0</kbd>) lists model stores, package and tool caches, and agent session data. It knows Hugging Face, Ollama, LM Studio, GGUF, MLX, PyTorch Hub and Whisper. For Ollama, it finds blobs that no model uses. For session data, it reads metadata only.</p>
+  <p>Open the AI Caches tab (key <kbd>0</kbd>) to see model files, package and tool caches, and agent session data. You see models from Hugging Face, Ollama, LM Studio, MLX, PyTorch Hub and Whisper, and GGUF files. For Ollama, you also see files that no model uses. For session data, only names, sizes and dates are read.</p>
+  <p>You can:</p>
   <ul>
-    <li>Run the tool's own cleanup command.</li>
+    <li>Clear a cache with the tool's own cleanup command, for example for npm or pip.</li>
     <li>Move a model or cache entry to the Trash.</li>
     <li>Clear a whole cache, or move old sessions to the Trash. Both ask twice.</li>
     <li>On macOS, make identical model files of different tools share storage.</li>
   </ul>
-  <figure class="doc-shot"><img src="assets/docs/g-aicaches.webp" alt="AI Caches tab listing model stores, tool caches and agent data with tool, last use and size" loading="lazy" /><figcaption>AI Caches lists models, caches and agent data.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/t-aicaches.webp" alt="Terminal UI AI Caches tab listing model stores and caches" loading="lazy" /><figcaption>AI caches in the terminal UI.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-aicaches.webp" width="2000" height="1250" alt="AI Caches tab listing model stores, tool caches and agent data with tool, last use and size" loading="lazy" /><figcaption>See models, caches and agent data in the AI Caches tab.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-aicaches.webp" width="3116" height="1944" alt="Terminal UI AI Caches tab listing model stores and caches" loading="lazy" /><figcaption>AI caches in the terminal UI.</figcaption></figure>
 
   <h3 id="secrets">Find copied secrets <span class="pro">Pro</span></h3>
-  <p>The Secrets tab finds secret files that agents copied across worktrees: <code>.env</code> files, private keys, <code>.npmrc</code>, <code>.netrc</code>, cloud credentials and kubeconfig files. It only flags. It never changes, deletes or uploads a file, and it never shows a secret value.</p>
+  <p>In the Secrets tab, find secret files that agents copied across worktrees: <code>.env</code> files, private keys, <code>.npmrc</code>, <code>.netrc</code>, cloud credentials and kubeconfig files. You only get a list. No file is ever changed, deleted or uploaded, and you never see the secret value on screen.</p>
   <table class="doc-table">
     <thead><tr><th>Severity</th><th>Meaning</th></tr></thead>
     <tbody>
@@ -3553,23 +3607,23 @@ body { overflow-x: clip; }
       <tr><td>Low</td><td>One copy that git ignores.</td></tr>
     </tbody>
   </table>
-  <p>Select a row to see what ArborDisk found, where, and what to do. Use <b>Open Containing Folder</b> or <b>Copy Path</b> to act on it yourself.</p>
-  <p>To also scan agent transcripts, click <b>Turn On…</b> in the tab, or set <b>Transcript secret scan</b> in Settings, AI Agents. It is off by default. ArborDisk reads session files on this computer only.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-secrets.webp" alt="Secrets tab listing secret files with severity, kinds of secret, git state and copies, and a detail panel with what to do" loading="lazy" /><figcaption>The Secrets tab flags secrets and never shows values.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/t-secrets.webp" alt="Terminal UI Secrets tab listing flagged secret files by severity" loading="lazy" /><figcaption>Secret findings in the terminal UI.</figcaption></figure>
+  <p>Select a row to see what was found, where, and what to do. Use <b>Open Containing Folder</b> or <b>Copy Path</b> to act on it yourself.</p>
+  <p>To also scan agent transcripts, click <b>Turn On…</b> in the tab, or set <b>Transcript secret scan</b> in Settings, AI Agents. This is off until you turn it on. Session files are read on this computer only.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-secrets.webp" width="2000" height="1250" alt="Secrets tab listing secret files with severity, kinds of secret, git state and copies, and a detail panel with what to do" loading="lazy" /><figcaption>See where your secrets are. The values are never shown.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-secrets.webp" width="3116" height="1944" alt="Terminal UI Secrets tab listing flagged secret files by severity" loading="lazy" /><figcaption>Secret findings in the terminal UI.</figcaption></figure>
 
   <h3 id="pro-overlay">Show reclaimable space on the map <span class="pro">Pro</span></h3>
-  <p>Press <kbd>P</kbd> to turn on the Pro overlay. It hatches what the Pro tabs found on the tiles: worktrees and caches, container and VM disks, duplicate copies, compressible files, security findings and AI caches.</p>
+  <p>Press <kbd>P</kbd> to turn on the Pro overlay. Tiles with something to clean up get a pattern of lines: worktrees and caches, container and VM disks, duplicate copies, compressible files, security findings and AI caches.</p>
   <ul>
     <li>Click a category in the legend to show or hide it.</li>
     <li>Point at a tile to see the finding and its reclaimable size.</li>
     <li>Right-click or Option-click a tile to show its row in the Pro tab.</li>
-    <li>Choose the <b>Reclaimable</b> color mode to color each tile by how much you can get back. ArborDisk counts each byte once.</li>
+    <li>Choose the <b>Reclaimable</b> color mode to color each tile by how much you can get back. Each byte is counted once.</li>
   </ul>
-  <figure class="doc-shot"><img src="assets/docs/g-overlay.webp" alt="Treemap with hatched tiles for Pro findings and a legend with reclaimable size per category" loading="lazy" /><figcaption>The Pro overlay marks reclaimable space on the map.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/g-overlay.webp" width="2000" height="1250" alt="Treemap with hatched tiles for Pro findings and a legend with reclaimable size per category" loading="lazy" /><figcaption>See space you can get back on the map with the Pro overlay.</figcaption></figure>
 
   <h3 id="whats-using">See what is using a file <span class="pro">Pro</span></h3>
-  <p>A file that a program holds open can block a cleanup.</p>
+  <p>Sometimes you cannot remove a file because a program has it open. Find out which program it is:</p>
   <ol>
     <li>Right-click a file or folder.</li>
     <li>Choose <b>What's Using This?…</b>.</li>
@@ -3577,33 +3631,33 @@ body { overflow-x: clip; }
     <li>Click <b>End Process</b> to stop one, and confirm.</li>
     <li>Click <b>Force End</b> if it does not quit. Unsaved work in it is lost.</li>
   </ol>
-  <p class="note">Windows reports open files only. A program that uses a folder as its current folder does not show. For a large folder, ArborDisk checks the files nearest the top.</p>
+  <p class="note">On Windows, you see open files only. You do not see a program that only uses a folder as its current folder. In a large folder, the files nearest the top are checked.</p>
 </section>
 
 <!-- ============================================================ -->
 <section class="doc-section" id="tui">
   <h2>Terminal UI</h2>
-  <p>Use the terminal UI on a server, over SSH, or when you prefer the keyboard. It has the treemap, the tables, the Pro tabs and the disk watcher.</p>
+  <p>Use the terminal UI on a server, over SSH, or when you prefer the keyboard. You get the treemap, the tables, the Pro tabs and the disk watcher.</p>
 
   <h3 id="tui-start">Start the terminal UI</h3>
   <pre class="doc-code"><code>arbor --tui            # scan the current folder
 arbor --tui ~/src      # scan a folder
 arbor -t /data</code></pre>
-  <p>ArborDisk scans the folder first, then opens the terminal UI. Pro tabs fill in while their checks run in the background. When the output is not a terminal, ArborDisk prints a summary.</p>
-  <p>While the terminal UI is open, it watches the drive of the folder. The header shows free space, the trend, the time until full and a small graph.</p>
-  <figure class="doc-shot"><img src="assets/docs/t-tree.webp" alt="Terminal UI Tree tab with a folder table on the left and a colored half-block treemap on the right" loading="lazy" /><figcaption>The Tree tab with the treemap in a terminal.</figcaption></figure>
+  <p>The folder is scanned first, then the terminal UI opens. The Pro tabs are filled in the background. If you send the output to a file or another program, you get a short summary.</p>
+  <p>While the terminal UI is open, the drive of the folder is watched. At the top, see the free space, the trend, the time until full and a small graph.</p>
+  <figure class="doc-shot"><img src="assets/docs/t-tree.webp" width="3116" height="1944" alt="Terminal UI Tree tab with a folder table on the left and a colored half-block treemap on the right" loading="lazy" /><figcaption>The Tree tab with the treemap in a terminal.</figcaption></figure>
 
   <h3 id="tui-tabs">Move between tabs</h3>
   <p>Press <kbd>Tab</kbd> and <kbd>Shift</kbd>+<kbd>Tab</kbd>, or a number key. You can also click a tab.</p>
   <ul>
     <li><b>1 Tree:</b> folders and files by size, with the treemap.</li>
     <li><b>2 Files/Dups:</b> the largest files.</li>
-    <li><b>AI Agents:</b> shows while the watcher runs. It takes position 3 and moves the next tabs up by one.</li>
+    <li><b>3 AI Agents:</b> the coding agents on this computer, and your disk alerts. When the disk is not being watched, you do not see this tab, and the next tabs move down by one number.</li>
     <li><b>Worktrees &amp; Bloat</b>, <b>Containers/VMs</b> and <b>Security &amp; Compress</b> <span class="pro">Pro</span>.</li>
     <li>More Pro tabs follow: Dedup, Compress, Diff, AI Caches and Secrets.</li>
   </ul>
-  <p>On a narrow terminal, the tab bar uses short names.</p>
-  <figure class="doc-shot"><img src="assets/docs/t-files.webp" alt="Terminal UI Files tab listing the largest files with size and path" loading="lazy" /><figcaption>The Files tab in the terminal UI.</figcaption></figure>
+  <p>On a narrow terminal, the tab names are shorter.</p>
+  <figure class="doc-shot"><img src="assets/docs/t-files.webp" width="3116" height="1944" alt="Terminal UI Files tab listing the largest files with size and path" loading="lazy" /><figcaption>The Files tab in the terminal UI.</figcaption></figure>
 
   <h3 id="tui-keys">Use the keys</h3>
   <p>Press <kbd>?</kbd> to see all keys. Press any key to close the help.</p>
@@ -3645,7 +3699,7 @@ arbor -t /data</code></pre>
     </tbody>
   </table>
   <p>Click a tab, a row, a folder in the path or a treemap block to select it. Double-click a folder to open it. The wheel scrolls. A click never stages and never runs an action.</p>
-  <figure class="doc-shot"><img src="assets/docs/t-help.webp" alt="Terminal UI help popup with two columns of keys and their actions" loading="lazy" /><figcaption>Press ? for the key help.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-help.webp" width="3116" height="1944" alt="Terminal UI help popup with two columns of keys and their actions" loading="lazy" /><figcaption>Press ? for the key help.</figcaption></figure>
 
   <h3 id="tui-explore">Explore the treemap</h3>
   <ol>
@@ -3653,58 +3707,58 @@ arbor -t /data</code></pre>
     <li>Use the arrow keys, or <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd> and <kbd>l</kbd>, to move between blocks.</li>
     <li>Press <kbd>e</kbd> or <kbd>Esc</kbd> to stop.</li>
   </ol>
-  <figure class="doc-shot"><img src="assets/docs/t-explore.webp" alt="Terminal UI in explore mode with one treemap block highlighted and its name and size shown" loading="lazy" /><figcaption>Move between treemap blocks in explore mode.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-explore.webp" width="3116" height="1944" alt="Terminal UI in explore mode with one treemap block highlighted and its name and size shown" loading="lazy" /><figcaption>Move between treemap blocks in explore mode.</figcaption></figure>
 
   <h3 id="tui-filter-sort">Filter and sort</h3>
   <ul>
     <li>Press <kbd>/</kbd> and type part of a name. You can use <code>*</code> and <code>?</code> as wildcards. Folders stay when something inside matches. Press <kbd>Enter</kbd> to keep the filter. Press <kbd>Ctrl</kbd>+<kbd>U</kbd> to clear the text.</li>
     <li>Press <kbd>s</kbd> to sort by size on disk, size, name or modified time, or to reverse the order.</li>
   </ul>
-  <figure class="doc-shot"><img src="assets/docs/t-filter.webp" alt="Terminal UI with the name filter popup open and the list showing only matching items" loading="lazy" /><figcaption>Type / to filter by name.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-filter.webp" width="3116" height="1944" alt="Terminal UI with the name filter popup open and the list showing only matching items" loading="lazy" /><figcaption>Type / to filter by name.</figcaption></figure>
 
   <h3 id="tui-basket">Stage items and remove them</h3>
   <ol>
     <li>Select an item and press <kbd>Space</kbd> to stage it. <kbd>Space</kbd> is the only way to stage.</li>
     <li>Press <kbd>t</kbd> to move the staged items to the Trash, or <kbd>D</kbd> to delete them for good.</li>
-    <li>Read the popup. It lists the count, the size and the names.</li>
-    <li>Press <kbd>y</kbd> to confirm. <kbd>Enter</kbd> never confirms. ArborDisk ignores a <kbd>y</kbd> that you typed before the popup opened.</li>
-    <li>Read the results. Failed items stay staged.</li>
+    <li>Read the popup. Check the count, the size and the names.</li>
+    <li>Press <kbd>y</kbd> to confirm. You cannot confirm with <kbd>Enter</kbd>, or with a <kbd>y</kbd> that you typed before the popup opened.</li>
+    <li>Read the results. Items that could not be removed stay staged.</li>
   </ol>
-  <figure class="doc-shot"><img src="assets/docs/t-basket.webp" alt="Terminal UI with staged items marked in the list and the staged count and size in the status line" loading="lazy" /><figcaption>Staged items wait for your confirmation.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-basket.webp" width="3116" height="1944" alt="Terminal UI with staged items marked in the list and the staged count and size in the status line" loading="lazy" /><figcaption>Staged items wait for your confirmation.</figcaption></figure>
 
   <h3 id="tui-actions">Run actions</h3>
-  <p>Press <kbd>a</kbd> to open the Actions menu of the tab. It lists the actions of the Pro tab for the selected rows, Move to Trash, Delete Permanently and, on Linux, Empty Trash. Press <kbd>j</kbd> and <kbd>k</kbd> to pick one and <kbd>Enter</kbd> to open its confirmation. Only <kbd>y</kbd> runs it.</p>
-  <figure class="doc-shot"><img src="assets/docs/t-actions.webp" alt="Terminal UI Actions menu popup with Move staged items to the Trash and other actions" loading="lazy" /><figcaption>The Actions menu lists what you can do here.</figcaption></figure>
+  <p>Press <kbd>a</kbd> to open the Actions menu of the tab. You can choose the actions of the Pro tab for the selected rows, Move to Trash, Delete Permanently and, on Linux, Empty Trash. Press <kbd>j</kbd> and <kbd>k</kbd> to pick one and <kbd>Enter</kbd> to open its confirmation. Press <kbd>y</kbd> to run it.</p>
+  <figure class="doc-shot"><img src="assets/docs/t-actions.webp" width="3116" height="1944" alt="Terminal UI Actions menu popup with Move staged items to the Trash and other actions" loading="lazy" /><figcaption>See what you can do in the Actions menu.</figcaption></figure>
 
   <h3 id="tui-xray">X-Ray a container engine <span class="pro">Pro</span></h3>
   <ol>
     <li>Open the Containers/VMs tab.</li>
     <li>Select an engine row, one of its category rows or a disk image row.</li>
-    <li>Press <kbd>x</kbd>. Press <kbd>Esc</kbd> to cancel while it reads.</li>
+    <li>Press <kbd>x</kbd>. Press <kbd>Esc</kbd> to cancel.</li>
     <li>Press <kbd>j</kbd> and <kbd>k</kbd> to pick a cleanup. Press <kbd>PgUp</kbd> and <kbd>PgDn</kbd> to scroll.</li>
-    <li>Press <kbd>Enter</kbd>. The confirmation lists what goes, how much it frees and the exact command.</li>
+    <li>Press <kbd>Enter</kbd>. Read what will be removed, how much space you get back and the exact command.</li>
     <li>Press <kbd>y</kbd> to run it, or <kbd>n</kbd> to cancel.</li>
   </ol>
-  <p>The terminal UI never removes volumes. A blocked cleanup tells you why and what to use. After a cleanup, ArborDisk reads the engine again.</p>
-  <figure class="doc-shot"><img src="assets/docs/t-containers.webp" alt="Terminal UI Containers/VMs tab listing container engines and disk images with their reclaimable space" loading="lazy" /><figcaption>Press x on a Containers/VMs row to X-Ray it.</figcaption></figure>
+  <p>Volumes are never removed from the terminal UI. If you cannot run a cleanup, you see why and what to use. After a cleanup, the sizes are measured again.</p>
+  <figure class="doc-shot"><img src="assets/docs/t-containers.webp" width="3116" height="1944" alt="Terminal UI Containers/VMs tab listing container engines and disk images with their reclaimable space" loading="lazy" /><figcaption>Press x on a Containers/VMs row to X-Ray it.</figcaption></figure>
 
   <h3 id="tui-alerts">Read and snooze alerts</h3>
-  <p>When the watcher raises an alert, a banner shows under the header. The terminal rings the bell and sets the window title.</p>
+  <p>When there is an alert, you see a banner near the top. You also hear the terminal bell and see the alert in the window title.</p>
   <ul>
     <li>Press <kbd>!</kbd> to open the alerts list. Press <kbd>x</kbd> to dismiss an alert, <kbd>z</kbd> to snooze all alerts for 1 hour, and <kbd>Esc</kbd> to close.</li>
     <li>On the AI Agents tab, press <kbd>z</kbd> to snooze and <kbd>N</kbd> to turn desktop notifications on or off.</li>
   </ul>
-  <p>See <a href="#watch-alerts">Know when you get an alert</a> for the alert levels.</p>
+  <p>See <a href="#watch-alerts">Know when you get an alert</a> for the alert levels. To get the same alerts on your phone, see <a href="#webhook">Get alerts on your phone</a>.</p>
 
   <h3 id="tui-pause">Pause and resume agents</h3>
-  <p>The AI Agents tab lists the coding agents that write to the drive. On Linux, it also shows how fast each one writes.</p>
+  <p>In the AI Agents tab, see the coding agents that write to the drive. On Linux, you also see how fast each one writes.</p>
   <ul>
     <li>Press <kbd>p</kbd> to pause the selected agent. Press <kbd>y</kbd> to confirm.</li>
     <li>Press <kbd>u</kbd> to resume it, or <kbd>U</kbd> to resume all agents.</li>
     <li>Press <kbd>A</kbd> to turn auto-pause on or off. See <a href="#auto-pause">Stop an agent before the disk fills</a>.</li>
   </ul>
-  <p>When you quit the terminal UI, it resumes every agent it paused.</p>
-  <figure class="doc-shot"><img src="assets/docs/t-agents.webp" alt="Terminal UI AI Agents tab with two disk alerts and a table of running agents, their worktree and write rate" loading="lazy" /><figcaption>The AI Agents tab with three demo agents.</figcaption></figure>
+  <p>When you quit the terminal UI, every agent that you paused there is resumed.</p>
+  <figure class="doc-shot"><img src="assets/docs/t-agents.webp" width="3116" height="1944" alt="Terminal UI AI Agents tab with two disk alerts and a table of running agents, their worktree and write rate" loading="lazy" /><figcaption>The AI Agents tab with three demo agents.</figcaption></figure>
 
   <h3 id="tui-connect">Connect agents from the terminal UI</h3>
   <ol>
@@ -3714,16 +3768,16 @@ arbor -t /data</code></pre>
     <li>Press <kbd>s</kbd> to add the cleanup reminder to the next connect (Claude Code and Codex only).</li>
     <li>Press <kbd>y</kbd> to write the change, or <kbd>n</kbd> to cancel.</li>
   </ol>
-  <figure class="doc-shot"><img src="assets/docs/t-connect.webp" alt="Terminal UI Connect AI agents popup showing a preview of the settings changes for one agent" loading="lazy" /><figcaption>Preview each change before you connect an agent.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/t-connect.webp" width="3116" height="1944" alt="Terminal UI Connect AI agents popup showing a preview of the settings changes for one agent" loading="lazy" /><figcaption>Preview each change before you connect an agent.</figcaption></figure>
 
   <h3 id="tui-ssh">Use it over SSH</h3>
-  <p>In an SSH session, <code>arbor</code> opens the terminal UI on its own. You do not need <code>--tui</code>. Use a terminal with true color for the best treemap.</p>
+  <p>In an SSH session, run <code>arbor</code> to open the terminal UI. You do not need <code>--tui</code>. Use a terminal with true color for the best treemap.</p>
 </section>
 
 <!-- ============================================================ -->
 <section class="doc-section" id="watch">
   <h2>Watch the disk and get alerts</h2>
-  <p>Use the watcher while coding agents run. It tracks free space, inodes, the fill rate and which <code>claude</code>, <code>codex</code> or <code>aider</code> process writes. The terminal UI runs the same watcher.</p>
+  <p>Run <code>arbor watch</code> while your coding agents work. You get an alert when space is low or the disk fills too fast. You also see which <code>claude</code>, <code>codex</code> or <code>aider</code> process writes. In the terminal UI, the disk is watched in the same way.</p>
 
   <h3 id="watch-run">Run the watcher</h3>
   <pre class="doc-code"><code>arbor watch [FOLDER] [--interval SECS] [--once] [--json] [--auto-pause] [--notify bell|desktop|none]</code></pre>
@@ -3738,79 +3792,122 @@ arbor -t /data</code></pre>
       <tr><td><code>--notify</code></td><td><code>bell</code>, <code>desktop</code> or <code>none</code>. The default is the saved setting.</td></tr>
     </tbody>
   </table>
-  <p>The watcher prints a line when it starts and for each alert raised or cleared. It rings the bell, sets the window title, and shows the alert on the tmux status line in tmux or byobu. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop it.</p>
+  <p>You see a line when the watcher starts, and when each alert starts and ends. You also hear the terminal bell and see the alert in the window title. In tmux or byobu, you see it on the status line too. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop.</p>
   <p>Exit codes of <code>--once</code>: <code>0</code> no alert, <code>1</code> warning, <code>2</code> critical, <code>3</code> error.</p>
-  <p>A running watcher writes <code>watch-status.json</code> to the ArborDisk support folder after each sample. Status line tools read it.</p>
+  <p>For your own tools, read <code>watch-status.json</code> in the ArborDisk support folder. It is updated after each sample while the watcher runs.</p>
   
 
   <h3 id="watch-alerts">Know when you get an alert</h3>
-  <p>The watcher samples the drive every 10 seconds. It raises an alert when:</p>
+  <p>The drive is checked every 10 seconds. You get an alert when:</p>
   <ul>
     <li>Free space is low: under 5 GB, critical under 1 GB.</li>
     <li>The disk will be full soon: within 30 minutes, critical within 15.</li>
     <li>Free space falls fast: 2 GB/min or more for 2 minutes.</li>
-    <li>Fewer than 5% of the inodes are free.</li>
+    <li>Fewer than 5% of the inodes are free. When a drive has no free inodes, you cannot make new files, even with free space.</li>
     <li>One agent keeps writing 2 GB/min or more.</li>
     <li>A repository of a running agent is at or over its worktree limit. This is an info alert without a bell.</li>
   </ul>
-  <p>When you changed the alert levels in the window, the watcher uses them. Each alert names the largest writer and says what to do. When a warning turns critical, the watcher announces it again, once.</p>
-  <p class="note">Per-agent write rates are Linux only. ArborDisk reads <code>/proc/&lt;pid&gt;/io</code> of your own processes. On macOS and Windows, and for agents of other users, it lists agents without a rate.</p>
+  <p>To change the alert levels, open Settings in the desktop app. The same levels are used here. In each alert, you see the largest writer and what to do. When a warning turns critical, you get it once more.</p>
+  <p class="note">You see how fast each agent writes on Linux only, and only for your own agents. The rates are read from <code>/proc/&lt;pid&gt;/io</code>. On macOS and Windows, you see the agents without a rate.</p>
 
   <h3 id="watch-notify">Get notifications</h3>
   <ul>
     <li><code>--notify bell</code>: the terminal bell, the window title and the tmux status line.</li>
-    <li><code>--notify desktop</code>: also a desktop notification. Through tmux or screen it sends an OSC 777 or OSC 9 escape. tmux needs <code>set -g allow-passthrough on</code>. With a desktop session, it also uses <code>notify-send</code>.</li>
+    <li><code>--notify desktop</code>: also a desktop notification. In tmux, first add <code>set -g allow-passthrough on</code> to your settings. Your terminal must support notifications (OSC 777 or OSC 9). On a Linux desktop, <code>notify-send</code> is used too.</li>
     <li><code>--notify none</code>: print only.</li>
   </ul>
-  <p>An alert rings once per raise, at most every 15 minutes per alert, with at least one minute between any two.</p>
+  <p>You are told about each alert once when it starts. You do not get the same alert again within 15 minutes, and there is at least one minute between any two alerts.</p>
 
   <h3 id="auto-pause">Stop an agent before the disk fills</h3>
-  <p>The emergency brake is off by default. Turn it on with <code>--auto-pause</code>, or press <kbd>A</kbd> in the terminal UI.</p>
-  <p>With the brake on, ArborDisk acts when the disk would be full within 5 minutes. It also acts when the disk has under 1 GB free and still fills. It then pauses the agent that writes the most. The agent must cause at least half of the fill rate, or write faster than the runaway rate. A critical alert says what ArborDisk paused and how to resume it.</p>
-  <p>ArborDisk never pauses itself, the programs that started it, or an agent you resumed. It never resumes an agent by itself. To resume:</p>
+  <p>You can have an agent paused for you when the disk is almost full. This is the emergency brake, and it is off until you turn it on. Turn it on with <code>--auto-pause</code>, or press <kbd>A</kbd> in the terminal UI.</p>
+  <p>With the brake on, the agent that writes the most is paused when the disk would be full within 5 minutes, or when less than 1 GB is free and the disk still fills. An agent is paused only if it causes at least half of the fill rate, or writes 2 GB/min or more. You get a critical alert with the name of the agent and how to resume it.</p>
+  <p>ArborDisk itself and the programs that started it are never paused. An agent that you resumed is not paused again. A paused agent stays paused until you do one of these:</p>
   <ul>
     <li>Press <kbd>u</kbd> in the terminal UI.</li>
     <li>Run <code>arbor resume</code> in another window.</li>
-    <li>Stop the watcher. It resumes everything it paused.</li>
+    <li>Stop the watcher. Everything that it paused is resumed.</li>
   </ul>
 
   <h3 id="webhook">Get alerts on your phone</h3>
-  <p>The watcher can send alerts to a webhook on a server you run, such as Gotify or Home Assistant. Nothing goes out until you save a URL. There is no default address.</p>
+  <p>You can get disk alerts as notifications on your phone. The alerts go to a server that you run, and from there to the app on your phone. Nothing is sent until you save the address of your server.</p>
+  <p><b>You need:</b></p>
+  <ul>
+    <li>A Gotify or Home Assistant server, or your own web address that accepts alerts (a webhook).</li>
+    <li>The app of that server on your phone. Gotify has an app for Android. Home Assistant has apps for Android and iPhone.</li>
+    <li><code>arbor watch</code> or the terminal UI running on the computer you want to watch. Alerts are not sent from the desktop window or from <code>arbor ci watch</code>.</li>
+  </ul>
+
+  <h4>Set it up with Gotify</h4>
+  <ol>
+    <li>In Gotify, open <b>Apps</b> and create an application. Copy its token.</li>
+    <li>Save the address and the token on the computer you want to watch:
+      <pre class="doc-code"><code>arbor alerts webhook "https://gotify.example.lan/message?token=&lt;app token&gt;"</code></pre></li>
+    <li>Send a test alert: <code>arbor alerts test</code>.</li>
+    <li>Check your phone. Then start <code>arbor watch</code> and leave it running.</li>
+  </ol>
+
+  <h4>Set it up with Home Assistant</h4>
+  <ol>
+    <li>In Home Assistant, create an automation and edit it as YAML. Use your own webhook ID and the name of your phone:
+      <pre class="doc-code"><code>alias: ArborDisk alerts
+triggers:
+  - trigger: webhook
+    webhook_id: my-disk-alerts-4821
+    allowed_methods: [POST]
+    local_only: true
+actions:
+  - action: notify.mobile_app_my_phone
+    data:
+      title: "{{ trigger.json.title }}"
+      message: "{{ trigger.json.message }}"</code></pre></li>
+    <li>Save the address on the computer you want to watch:
+      <pre class="doc-code"><code>arbor alerts webhook "http://homeassistant.local:8123/api/webhook/my-disk-alerts-4821"</code></pre></li>
+    <li>Send a test alert: <code>arbor alerts test</code>.</li>
+    <li>Check your phone. Then start <code>arbor watch</code> and leave it running.</li>
+  </ol>
+  <p class="note">Anyone who knows the webhook ID can use it. Choose one that is hard to guess.</p>
+
+  <h4>Check, change or stop phone alerts</h4>
   <pre class="doc-code"><code>arbor alerts                     # on or off, host and port, level
 arbor alerts webhook &lt;URL&gt; [--header "Name: value"]... [--min-level warning|critical]
 arbor alerts test                # send one test alert; exit 1 when not delivered
 arbor alerts off                 # remove the webhook</code></pre>
-  <ol>
-    <li>Set up an endpoint on your server.</li>
-    <li>Run <code>arbor alerts webhook</code> with its URL.</li>
-    <li>Run <code>arbor alerts test</code>.</li>
-    <li>Check that the test alert reaches your phone.</li>
-  </ol>
-  <p><b>Gotify:</b></p>
-  <pre class="doc-code"><code>arbor alerts webhook "https://gotify.example.lan/message?token=&lt;app token&gt;"</code></pre>
-  <p><b>Home Assistant:</b> use an automation with a Webhook trigger and the fields <code>{{ trigger.json.title }}</code> and <code>{{ trigger.json.message }}</code>.</p>
-  <pre class="doc-code"><code>arbor alerts webhook "http://homeassistant.local:8123/api/webhook/&lt;webhook id&gt;"</code></pre>
-  <p>ArborDisk sends one POST with <code>Content-Type: application/json</code>:</p>
+  <ul>
+    <li>You get warnings and critical alerts. Add <code>--min-level critical</code> to get critical alerts only.</li>
+    <li>You do not get the same alert again within 15 minutes. While alerts are snoozed, they are not sent to your phone.</li>
+    <li>You can change or remove the address while the watcher runs.</li>
+  </ul>
+
+  <h4>If no alert arrives</h4>
+  <ul>
+    <li>Run <code>arbor alerts test</code> and read the message. The address must start with <code>http://</code> or <code>https://</code>.</li>
+    <li>Use the final address. Redirects, for example from <code>http://</code> to <code>https://</code>, are not followed.</li>
+    <li>Check that <code>arbor watch</code> or the terminal UI is running. No alerts are sent with <code>arbor watch --once</code>.</li>
+    <li>On Linux, install <code>curl</code> if you do not have it. Proxy settings and <code>~/.curlrc</code> are not used.</li>
+    <li>If the test is delivered but your phone stays silent, check the app and the notification settings on your phone.</li>
+  </ul>
+
+  <h4>Use your own server</h4>
+  <p>Each alert is one POST with <code>Content-Type: application/json</code>:</p>
   <pre class="doc-code"><code>{"source":"ArborDisk","title":"Disk full in 14 min","message":"/data is filling at 2.1 GB/min. ...","priority":8,"level":"critical","key":"full:/data","host":"devbox","time":"2026-11-21T18:02:11Z","test":false}</code></pre>
   <ul>
-    <li><code>priority</code> is 8 for critical and 5 for warning. Gotify reads <code>title</code>, <code>message</code> and <code>priority</code> as they are.</li>
+    <li><code>priority</code> is 8 for critical and 5 for warning.</li>
     <li><code>test</code> is <code>true</code> for <code>arbor alerts test</code>.</li>
+    <li>Answer with a 2xx status within 10 seconds. With any other answer, the alert counts as not delivered.</li>
     <li>Use <code>--header</code> for a token that you do not want in the URL. You can repeat it.</li>
   </ul>
-  <p>ArborDisk sends an alert at or above <code>--min-level</code> (<code>warning</code> by default), with the same limits as the bell. Snoozed alerts wait. The terminal UI and <code>arbor watch</code> both send. <code>arbor watch --once</code> never sends.</p>
-  <p>ArborDisk sends with the system <code>curl</code>. It ignores <code>~/.curlrc</code> and proxy variables, accepts only <code>http</code> and <code>https</code>, stops after 10 seconds and never follows a redirect. Only a 2xx answer counts as delivered.</p>
-  <p>The settings are in <code>alert-webhook.json</code> in the ArborDisk support folder, readable by you only. <code>arbor alerts</code> shows only the scheme, host and port.</p>
-  <p class="note">Use <code>https://</code> for a server that is not on your private network. ArborDisk warns when an <code>http://</code> URL goes to a public address. What reaches your phone, and through which push service, depends on your server and its app.</p>
-  <figure class="doc-shot"><img src="assets/docs/c-alerts.webp" alt="Terminal output of arbor alerts showing the webhook is on, its host and port and the minimum level" loading="lazy" /><figcaption>arbor alerts shows where alerts go.</figcaption></figure>
+  <p>Your settings are saved in <code>alert-webhook.json</code> in the ArborDisk support folder, and only you can read the file. With <code>arbor alerts</code>, you see only the scheme, host and port, so your token stays hidden.</p>
+  <p class="note">Use <code>https://</code> for a server that is not on your private network. You get a warning when you save an <code>http://</code> address that is public. Your server and its app can send notifications through other services, such as Apple's push service.</p>
+  <figure class="doc-shot"><img src="assets/docs/c-alerts.webp" width="1460" height="234" alt="Terminal output of arbor alerts showing the webhook is on, its host and port and the minimum level" loading="lazy" /><figcaption>Check where your alerts go with arbor alerts.</figcaption></figure>
 </section>
 
 <!-- ============================================================ -->
 <section class="doc-section" id="agents">
   <h2>Coding agents</h2>
-  <p>Coding agents fill disks with builds, worktrees and caches. ArborDisk can warn them, stop builds when space is low, and answer their questions about disk use. The agent interface is read-only. It never moves, trashes or deletes anything.</p>
+  <p>Coding agents fill disks with builds, worktrees and caches. Connect your agents to warn them, to block builds when space is low, and to let them ask about disk use. The tools you give them are read-only. Agents cannot move or delete anything through ArborDisk.</p>
 
   <h3 id="connect">Connect your agents</h3>
-  <p>ArborDisk finds Claude Code, Claude Desktop, Codex and Antigravity on this computer.</p>
+  <p>You can connect Claude Code, Claude Desktop, Codex and Antigravity in a few clicks. For Cursor and other agents, see <a href="#mcp-register">Register the MCP server by hand</a>.</p>
   <ol>
     <li>Open Settings, AI Agents, and click <b>Connect AI Agents…</b>. On macOS, this is also in the ArborDisk menu.</li>
     <li>Find your agent in the list.</li>
@@ -3826,7 +3923,7 @@ arbor connect codex antigravity    # only these
 arbor connect claude --stop-hook   # also add the cleanup reminder
 arbor disconnect claude-desktop    # remove what ArborDisk added</code></pre>
   <table class="doc-table">
-    <thead><tr><th>Agent</th><th>Settings file</th><th>What ArborDisk adds</th></tr></thead>
+    <thead><tr><th>Agent</th><th>Settings file</th><th>What is added</th></tr></thead>
     <tbody>
       <tr><td><code>claude</code> (Claude Code)</td><td><code>~/.claude/settings.json</code>, <code>~/.claude.json</code></td><td>Disk guard hooks and the MCP server</td></tr>
       <tr><td><code>codex</code> (Codex CLI and app)</td><td><code>~/.codex/config.toml</code></td><td>Disk guard hooks and the MCP server</td></tr>
@@ -3834,27 +3931,31 @@ arbor disconnect claude-desktop    # remove what ArborDisk added</code></pre>
       <tr><td><code>antigravity</code> (<code>agy</code>)</td><td><code>~/.gemini/config/mcp_config.json</code></td><td>The MCP server</td></tr>
     </tbody>
   </table>
-  <p>ArborDisk backs up each file next to itself before it writes. It never writes a file that does not parse. <code>arbor disconnect</code> removes only what ArborDisk added.</p>
-  <p class="note">Codex runs a new hook only after you trust it. Run <code>/hooks</code> in Codex and approve the ArborDisk hooks. Connect from an installed copy of ArborDisk, not from a build folder.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-connect.webp" alt="Connect AI Agents sheet listing Claude Code, Claude Desktop, Codex and Antigravity with their connection status and Connect buttons" loading="lazy" /><figcaption>Connect each agent from one sheet.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/c-connect.webp" alt="Terminal output of arbor connect scan listing each agent, where it was found and whether it is connected" loading="lazy" /><figcaption>arbor connect scan lists your agents.</figcaption></figure>
+  <p>Before a settings file is changed, a backup is saved next to it. A file with errors in it is never changed. To undo, run <code>arbor disconnect</code>. Only what ArborDisk added is removed.</p>
+  <p class="note">In Codex, you must trust a new hook before it runs. Run <code>/hooks</code> in Codex and approve the ArborDisk hooks. Connect from an installed copy of ArborDisk, not from a build folder.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-connect.webp" width="2000" height="1250" alt="Connect AI Agents sheet listing Claude Code, Claude Desktop, Codex and Antigravity with their connection status and Connect buttons" loading="lazy" /><figcaption>Connect each agent from one sheet.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/c-connect.webp" width="1406" height="728" alt="Terminal output of arbor connect scan listing each agent, where it was found and whether it is connected" loading="lazy" /><figcaption>See your agents with arbor connect scan.</figcaption></figure>
 
   <h3 id="hooks">Know what the hooks do</h3>
-  <p>Each hook reads free space with one system call. It does not scan. It prints nothing while space is healthy and never fails. The default minimum is 10 GiB. The warning level is twice the minimum.</p>
+  <p>A hook is a small check that your agent runs at set moments, for example before each command. With the ArborDisk hooks, free space is checked and nothing is scanned. While you have enough space, your agent sees nothing. The default minimum is 10 GiB. The warning level is twice the minimum.</p>
   <table class="doc-table">
-    <thead><tr><th>Event</th><th>What the hook does</th></tr></thead>
+    <thead><tr><th>Event</th><th>What happens</th></tr></thead>
     <tbody>
-      <tr><td><code>PreToolUse</code></td><td>Below the minimum, it denies commands that build, install or download. It gives two or three ways to free space. Below the warning level, the command runs and the agent gets one line of advice. Commands that inspect or delete files always run. It also refuses a new git worktree when the repository is at its limit.</td></tr>
-      <tr><td><code>SessionStart</code></td><td>Records the free space at the start of the session. Adds one line only below the warning level.</td></tr>
-      <tr><td><code>UserPromptSubmit</code></td><td>Adds one line only below the warning level.</td></tr>
-      <tr><td><code>PostToolUse</code></td><td>Tells the agent once when free space fell by another 5 GB since the session started.</td></tr>
+      <tr><td><code>PreToolUse</code></td><td>Below the minimum, commands that build, install or download are blocked, and the agent is told two or three ways to free space. Below the warning level, the command runs and the agent gets one line of advice. Commands that inspect or delete files always run. A new git worktree is blocked when the repository is at its limit.</td></tr>
+      <tr><td><code>SessionStart</code></td><td>The free space is recorded at the start of the session. The agent gets one line only below the warning level.</td></tr>
+      <tr><td><code>UserPromptSubmit</code></td><td>The agent gets one line only below the warning level.</td></tr>
+      <tr><td><code>PostToolUse</code></td><td>The agent is told once when free space fell by another 5 GB since the session started.</td></tr>
       <tr><td><code>Stop</code> (opt-in)</td><td>The cleanup reminder. See below.</td></tr>
     </tbody>
   </table>
-  <p>The hooks never answer "allow", so your own permission rules still apply. Each hook has a 10 second timeout.</p>
+  <p>Your own permission rules still apply, because the hooks never answer "allow". Each hook is stopped after 10 seconds.</p>
+
+  <h4>Change the minimum free space</h4>
+  <p>The hooks run <code>arbor check --hook</code>. To block builds earlier or later, change <code>--min-free 10GiB</code> in the hook commands in the settings file of your agent.</p>
 
   <h3 id="cleanup-reminder">Ask agents to clean up</h3>
-  <p>The cleanup reminder is a Stop hook. It is off by default. When free space fell by more than 2 GB since the session started, it stops the agent from finishing once. It asks the agent to remove what it made and no longer needs: build output in throwaway worktrees, merged and clean worktrees, Docker images and build cache it made, and temporary files. It never asks for Docker volumes or other people's work.</p>
+  <p>Turn on the cleanup reminder to have your agent clean up before it stops. The agent is asked once, and only when free space fell by more than 2 GB since the session started. It is asked to remove what it made and no longer needs: build output in throwaway worktrees, merged and clean worktrees, Docker images and build cache, and temporary files. It is never asked to remove Docker volumes or other people's work.</p>
+  <p>You can use this with Claude Code and Codex. It is off until you turn it on:</p>
   <ul>
     <li>Window: turn on <b>Cleanup reminder</b> in Connect AI Agents.</li>
     <li>Terminal UI: press <kbd>s</kbd> in the <kbd>c</kbd> popup.</li>
@@ -3869,28 +3970,28 @@ arbor check --status-line /data --setup tmux --install
 arbor check --status-line /data --setup byobu --install
 arbor check --status-line /data --setup screen  # print the lines for ~/.screenrc</code></pre>
   <ul>
-    <li><b>FULL SOON</b> shows below <code>--min-free</code> (default 10 GB). <b>low</b> shows below twice that. The same applies under 5% and 10% free inodes.</li>
-    <li>While a watcher runs, the line adds the trend, the time until full and the top alert.</li>
-    <li><code>--install</code> backs up each file first and changes nothing when you run it again.</li>
-    <li>To undo in tmux, remove the block between <code># &gt;&gt;&gt; arbordisk status line &gt;&gt;&gt;</code> and <code># &lt;&lt;&lt; arbordisk status line &lt;&lt;&lt;</code>. In byobu, delete the script <code>10_arbordisk</code>.</li>
+    <li>You see <b>FULL SOON</b> below <code>--min-free</code> (default 10 GB), and <b>low</b> below twice that. The same applies under 5% and 10% free inodes.</li>
+    <li>While <code>arbor watch</code> or the terminal UI runs, you also see the trend, the time until full and the top alert.</li>
+    <li>With <code>--install</code>, each file is backed up first. You can run it again safely.</li>
+    <li>To undo this in tmux, remove the block between <code># &gt;&gt;&gt; arbordisk status line &gt;&gt;&gt;</code> and <code># &lt;&lt;&lt; arbordisk status line &lt;&lt;&lt;</code>. In byobu, delete the script <code>10_arbordisk</code>.</li>
   </ul>
-  <p>The line takes well under 20 ms, always prints one line and always exits 0.</p>
-  <figure class="doc-shot"><img src="assets/docs/c-statusline.webp" alt="Terminal output of arbor check --status-line with one short line of free space and its level" loading="lazy" /><figcaption>One line of free space for your status bar.</figcaption></figure>
+  <p>You always get one line, in less than 20 ms, with exit code 0.</p>
+  <figure class="doc-shot"><img src="assets/docs/c-statusline.webp" width="938" height="196" alt="Terminal output of arbor check --status-line with one short line of free space and its level" loading="lazy" /><figcaption>One line of free space for your status bar.</figcaption></figure>
 
   <h3 id="worktree-limits">Limit git worktrees</h3>
-  <p>Agents make git worktrees and forget them. ArborDisk counts the linked worktrees of each repository. At the limit, the hooks refuse a new worktree from an agent. ArborDisk never removes a worktree by itself.</p>
+  <p>Agents make git worktrees and forget them. Set a limit for each repository. At the limit, a connected agent cannot make a new worktree until it removes an old one. No worktree is removed until you confirm it. Worktrees made by the agent app itself, for example with <code>claude --worktree</code>, are not blocked, but the agent is told that you are at the limit. To use the limit, <a href="#connect">connect your agent</a> with the hooks first.</p>
   <pre class="doc-code"><code>arbor worktrees [PATH] [--json]                       # count, limit and every worktree
 arbor worktrees --limit N|off|default [--repo PATH]   # the default limit, or one repository's
 arbor worktrees --stale-days N                        # idle days before a removable one is stale
 arbor worktrees --prune [PATH] [--older-than DAYS] [--yes] [--json]</code></pre>
   <ul>
-    <li>The default limit is 10 per repository. <code>--limit off</code> turns the check off.</li>
+    <li>The default limit is 10 per repository. Use <code>--limit off</code> to turn the check off.</li>
     <li>States: <code>stale</code>, <code>removable</code>, <code>dirty</code>, <code>unpushed</code>, <code>not merged</code>, <code>locked</code>, <code>in use</code>, <code>unknown</code>.</li>
     <li>Removable means merged into the default branch, clean, pushed, not locked and not in use. Stale means removable and idle for 7 days (<code>--stale-days</code>).</li>
-    <li><code>--prune</code> removes stale worktrees only, with <code>git worktree remove</code>. It never forces and never deletes a branch. It asks <code>[y/N]</code> first.</li>
+    <li>Use <code>--prune</code> to remove stale worktrees only. You are asked <code>[y/N]</code> first. They are removed with <code>git worktree remove</code>, never with force, and branches are kept.</li>
   </ul>
   <p>Exit codes: <code>0</code> all under the limit, <code>1</code> one at or over the limit, <code>2</code> usage error, <code>3</code> error. With <code>--prune</code>: <code>0</code> done or nothing to do, <code>1</code> preview only, <code>3</code> a removal failed.</p>
-  <figure class="doc-shot"><img src="assets/docs/c-worktrees.webp" alt="Terminal output of arbor worktrees for a repository listing each linked worktree with branch, state, last activity and reason" loading="lazy" /><figcaption>arbor worktrees lists each worktree and its state.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/c-worktrees.webp" width="2000" height="270" alt="Terminal output of arbor worktrees for a repository listing each linked worktree with branch, state, last activity and reason" loading="lazy" /><figcaption>See each worktree and its state with arbor worktrees.</figcaption></figure>
 
   <h3 id="pause-cli">Pause an agent from a terminal</h3>
   <pre class="doc-code"><code>arbor pause [PATH] [--yes]   # pause the coding agents working in PATH
@@ -3903,7 +4004,7 @@ arbor resume                 # resume what arbor pause or arbor watch paused</co
   </ol>
 
   <h3 id="mark-hooks">Record each agent session</h3>
-  <p>Add these hooks to <code>.claude/settings.json</code> to record a run for each Claude Code session. <code>arbor connect</code> does not add them. The cleanup reminder then lists the folders that the session made grow.</p>
+  <p>Add these hooks to <code>.claude/settings.json</code> to record a run for each Claude Code session. <code>arbor connect</code> does not add them. In the cleanup reminder, the agent then sees which folders grew during the session.</p>
   <pre class="doc-code"><code>{
   "hooks": {
     "SessionStart": [
@@ -3918,10 +4019,10 @@ arbor resume                 # resume what arbor pause or arbor watch paused</co
     ]
   }
 }</code></pre>
-  <p>The hooks print nothing and always exit 0. The window setting <b>Record agent runs</b> does a similar job while the window is open.</p>
+  <p>Your agent sees nothing from these hooks. While the desktop window is open, you can use the setting <b>Record agent runs</b> instead.</p>
 
   <h3 id="mcp-register">Register the MCP server by hand</h3>
-  <p><code>arbor mcp</code> is an MCP server on stdio. Use the full path of the program. For the macOS app, the path is <code>/Applications/ArborDisk.app/Contents/MacOS/ArborDisk</code>.</p>
+  <p>MCP is a standard way to give tools to an agent. To add the ArborDisk tools to an agent, tell it to run <code>arbor mcp</code> (a stdio server). Use the full path of the program. For the macOS app, the path is <code>/Applications/ArborDisk.app/Contents/MacOS/ArborDisk</code>.</p>
   <p><b>Claude Code:</b></p>
   <pre class="doc-code"><code>claude mcp add arbor -- /path/to/arbor mcp</code></pre>
   <p><b>Codex</b> (<code>codex mcp add arbor -- /path/to/arbor mcp</code>, or in <code>~/.codex/config.toml</code>):</p>
@@ -3932,7 +4033,13 @@ args = ["mcp"]</code></pre>
   <pre class="doc-code"><code>{ "mcpServers": { "arbor": { "command": "/path/to/arbor", "args": ["mcp"] } } }</code></pre>
 
   <h3 id="mcp-tools">Use the MCP tools</h3>
-  <p>Every tool is read-only. Sizes accept bytes or a unit: KB, MB, GB and TB are decimal; KiB, MiB, GiB and TiB are binary. Scans stay cached for 5 minutes. A slow scan returns <code>partial: true</code> and continues in the background.</p>
+  <p>After you connect an agent, you can ask it questions such as:</p>
+  <ul>
+    <li>"Is there enough free space for a 20 GB build?"</li>
+    <li>"What are the largest folders in this project?"</li>
+    <li>"What can I safely clean up?" <span class="pro">Pro</span></li>
+  </ul>
+  <p>Every tool is read-only. You can give sizes in bytes or with a unit: KB, MB, GB and TB are decimal; KiB, MiB, GiB and TiB are binary. A scan is used again for 5 minutes. If a scan is slow, the agent gets <code>partial: true</code> and the scan continues in the background.</p>
   <table class="doc-table">
     <thead><tr><th>Tool</th><th>Tier</th><th>What it returns</th></tr></thead>
     <tbody>
@@ -3946,12 +4053,12 @@ args = ["mcp"]</code></pre>
       <tr><td><code>reclaimable_summary</code></td><td>Pro</td><td>Reclaimable bytes per category, each byte counted once.</td></tr>
       <tr><td><code>pro_findings</code></td><td>Pro</td><td>The rows of any Pro tab.</td></tr>
       <tr><td><code>worktree_status</code></td><td>Pro</td><td>The rows of the Worktrees tab.</td></tr>
-      <tr><td><code>cleanup_plan</code></td><td>Pro</td><td>Ranked suggestions with bytes, risk and the step to take in the app. It runs nothing.</td></tr>
+      <tr><td><code>cleanup_plan</code></td><td>Pro</td><td>Ranked suggestions with bytes, risk and the step to take in the app. Nothing is run.</td></tr>
       <tr><td><code>container_usage</code></td><td>Pro</td><td>Container engines and VM disk images with reclaimable space.</td></tr>
       <tr><td><code>duplicates</code></td><td>Pro</td><td>Verified duplicate groups and wasted bytes.</td></tr>
     </tbody>
   </table>
-  <p>Without a license, a Pro tool returns an error that starts with "requires ArborDisk Pro".</p>
+  <p>Without a license, the agent gets an error from a Pro tool that starts with "requires ArborDisk Pro".</p>
 </section>
 
 <!-- ============================================================ -->
@@ -3966,7 +4073,7 @@ arbor ci watch                     # run until stopped
 arbor ci watch --auto-clean safe   # also clean when space gets low
 arbor ci status                    # the latest result as JSON</code></pre>
   <ul>
-    <li>Free space is checked every 60 seconds (<code>--free-interval</code>). Folder sizes are checked every 15 minutes (<code>--interval</code>).</li>
+    <li>Free space is checked every 60 seconds (<code>--free-interval</code>). Folder sizes are checked every 15 minutes (<code>--interval</code>). You see the size of Docker, CI runner, Cargo, Gradle and Xcode folders, and other caches.</li>
     <li>You get a warning below 25 GB or 10% free, and a critical level below 10 GB or 5% free. Change them with <code>--warn-free</code>, <code>--warn-free-pct</code>, <code>--min-free</code> and <code>--min-free-pct</code>.</li>
     <li>Run <code>arbor ci watch</code> as a service, so that it starts again after a restart.</li>
     <li>Results are saved in <code>~/.local/state/arbordisk/ci-watch</code>, or in <code>C:\ProgramData\ArborDisk\ci-watch</code> on Windows. Use <code>--state</code> to choose another folder.</li>
@@ -3997,7 +4104,7 @@ arbor ci clean --worktree-root ~/src --yes # also remove stale worktrees under ~
   <ul>
     <li>While a CI job runs, Docker cleanups and tool caches are skipped.</li>
     <li>Use <code>--keep-runtime BUILD</code> to keep an iOS simulator runtime.</li>
-    <li>With <code>--auto-clean safe</code> or <code>--auto-clean review</code>, <code>arbor ci watch</code> cleans at the warning level, at most once per hour. At the critical level, it uses the <code>--aggressive</code> steps. The default is <code>off</code>.</li>
+    <li>With <code>--auto-clean safe</code> or <code>--auto-clean review</code>, <code>arbor ci watch</code> cleans at the warning level, at most once per hour. At the critical level, the <code>--aggressive</code> steps are used. The default is <code>off</code>.</li>
   </ul>
 
   <h3 id="ci-gate">Hold jobs when space is low</h3>
@@ -4037,8 +4144,8 @@ arbor ci report build1.json build2.json</code></pre>
 <!-- ============================================================ -->
 <section class="doc-section" id="cli">
   <h2>Command line reference</h2>
-  <p>Run <code>arbor --help</code> to see every command. Without a subcommand, <code>arbor</code> opens the desktop window, or the terminal UI in an SSH session.</p>
-  <figure class="doc-shot"><img src="assets/docs/c-help.webp" alt="Terminal output of arbor --help listing options and subcommands in groups" loading="lazy" /><figcaption>arbor --help lists every command.</figcaption></figure>
+  <p>Run <code>arbor --help</code> to see every command. To open the desktop window on macOS or Windows, run <code>arbor</code>. To open the terminal UI, run <code>arbor --tui</code>. Over SSH, you get the terminal UI with <code>arbor</code> too.</p>
+  <figure class="doc-shot"><img src="assets/docs/c-help.webp" width="1694" height="1868" alt="Terminal output of arbor --help listing options and subcommands in groups" loading="lazy" /><figcaption>See every command with arbor --help.</figcaption></figure>
 
   <h3 id="cli-scan">Scan and export from a terminal</h3>
   <pre class="doc-code"><code>arbor [target_path] [options]</code></pre>
@@ -4057,21 +4164,21 @@ arbor ci report build1.json build2.json</code></pre>
       <tr><td><code>-h</code>, <code>--help</code></td><td>Show the help.</td></tr>
     </tbody>
   </table>
-  <p>An export option scans without a window and exits. The older flags <code>/export=</code>, <code>/treemapimage=</code> and <code>/filter=</code> still work.</p>
+  <p>With an export option, the folder is scanned without a window. You can still use the older flags <code>/export=</code>, <code>/treemapimage=</code> and <code>/filter=</code>.</p>
   <pre class="doc-code"><code>arbor ~/src --export-csv src.csv
 arbor ~/src --treemap-image src.png --width 2560 --height 1440</code></pre>
-  <figure class="doc-shot"><img src="assets/docs/c-export.webp" alt="Terminal output of a headless export run that scans a folder and writes a CSV file and a treemap PNG" loading="lazy" /><figcaption>Export a scan without a window.</figcaption></figure>
-  <figure class="doc-shot"><img src="assets/docs/c-treemap.webp" alt="Treemap PNG image of a home folder made by the --treemap-image option" loading="lazy" /><figcaption>A treemap image made from the command line.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/c-export.webp" width="1784" height="234" alt="Terminal output of a headless export run that scans a folder and writes a CSV file and a treemap PNG" loading="lazy" /><figcaption>Export a scan without a window.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/c-treemap.webp" width="1920" height="1080" alt="Treemap PNG image of a home folder made by the --treemap-image option" loading="lazy" /><figcaption>A treemap image made from the command line.</figcaption></figure>
 
   <h3 id="cli-check">Check free space with arbor check</h3>
   <pre class="doc-code"><code>arbor check [--json] [--path P]... [--all] [--min-free 10GB] [--min-free-pct 5] [--warn-free SIZE] [--warn-free-pct N]
 arbor check --hook claude|codex [--event E] [--drop SIZE] [--min-free 10GiB]
 arbor check --status-line [PATH...] [--format plain|tmux] [--min-free 10GB]
 arbor check --status-line [PATH] --setup tmux|byobu|screen [--install]</code></pre>
-  <p><code>arbor check</code> reads the free space of the volume of each path. It does not scan. The default path is the current folder. <code>--all</code> checks every volume.</p>
+  <p>Use <code>arbor check</code> to check the free space on the volume of each path. Nothing is scanned. The default path is the current folder. Use <code>--all</code> to check every volume.</p>
   <ul>
-    <li>A volume fails below <code>--min-free</code> (default 10 GB) or <code>--min-free-pct</code> (default 5), or when fewer than 5% of its inodes are free.</li>
-    <li>It warns below <code>--warn-free</code> and <code>--warn-free-pct</code>. The defaults are twice the minimums, and 10% of inodes.</li>
+    <li>You get <b>fail</b> below <code>--min-free</code> (default 10 GB) or <code>--min-free-pct</code> (default 5), or when fewer than 5% of its inodes are free.</li>
+    <li>You get <b>warn</b> below <code>--warn-free</code> and <code>--warn-free-pct</code>. The defaults are twice the minimums, and 10% of inodes.</li>
   </ul>
   <table class="doc-table">
     <thead><tr><th>Exit code</th><th>Meaning</th></tr></thead>
@@ -4079,18 +4186,18 @@ arbor check --status-line [PATH] --setup tmux|byobu|screen [--install]</code></p
       <tr><td><code>0</code></td><td>OK</td></tr>
       <tr><td><code>1</code></td><td>Warning</td></tr>
       <tr><td><code>2</code></td><td>Too low (fail)</td></tr>
-      <tr><td><code>3</code></td><td>Error: bad arguments or a path it cannot read</td></tr>
+      <tr><td><code>3</code></td><td>Error: bad arguments or a path that cannot be read</td></tr>
     </tbody>
   </table>
   <p>For <code>--hook</code>, see <a href="#hooks">Know what the hooks do</a>. For <code>--status-line</code>, see <a href="#status-line">Show free space in tmux, byobu or screen</a>.</p>
-  <figure class="doc-shot"><img src="assets/docs/c-check.webp" alt="Terminal output of arbor check showing the volume, mount point, file system, free space, inodes and status" loading="lazy" /><figcaption>arbor check reports free space and exits with a status.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/c-check.webp" width="1568" height="234" alt="Terminal output of arbor check showing the volume, mount point, file system, free space, inodes and status" loading="lazy" /><figcaption>Check free space with arbor check.</figcaption></figure>
 
   <h3 id="cli-report">Report on a folder with arbor report</h3>
   <pre class="doc-code"><code>arbor report [--json] [--max-seconds 120] &lt;path&gt;
 arbor mcp</code></pre>
-  <p><code>arbor report</code> scans one folder and prints its disk use. With a Pro license, it adds the reclaimable summary and the cleanup plan. It exits <code>0</code>, or <code>3</code> on error.</p>
-  <p><code>arbor mcp</code> starts the MCP server on stdio. See <a href="#mcp-register">Register the MCP server by hand</a>.</p>
-  <figure class="doc-shot"><img src="assets/docs/c-report.webp" alt="Terminal output of arbor report for a folder with its largest items, file categories and reclaimable space" loading="lazy" /><figcaption>arbor report summarizes one folder.</figcaption></figure>
+  <p>Use <code>arbor report</code> to scan one folder and print its disk use. With a Pro license, you also get the reclaimable summary and the cleanup plan. The exit code is <code>0</code>, or <code>3</code> on error.</p>
+  <p>Use <code>arbor mcp</code> to start the MCP server on stdio. See <a href="#mcp-register">Register the MCP server by hand</a>.</p>
+  <figure class="doc-shot"><img src="assets/docs/c-report.webp" width="1154" height="614" alt="Terminal output of arbor report for a folder with its largest items, file categories and reclaimable space" loading="lazy" /><figcaption>See a summary of one folder with arbor report.</figcaption></figure>
 
   <h3 id="cli-connect">Connect, pause and compact</h3>
   <pre class="doc-code"><code>arbor connect [claude|codex|claude-desktop|antigravity] [--no-guard] [--no-mcp] [--stop-hook] [--yes]
@@ -4100,10 +4207,10 @@ arbor pause [PATH] [--yes]
 arbor resume
 arbor compact [disk.vhdx] [--list] [--fstrim] [--yes]</code></pre>
   <ul>
-    <li><code>--no-guard</code> skips the disk guard hooks. <code>--no-mcp</code> skips the MCP server. <code>--stop-hook</code> adds the cleanup reminder. <code>--yes</code> skips the question.</li>
-    <li><code>arbor compact</code> makes a WSL or Docker Desktop disk file smaller <span class="pro">Pro</span>. Without a path, or with <code>--list</code>, it lists the disks. <code>--fstrim</code> releases freed blocks in the WSL distro first. It shuts down WSL and asks first.</li>
+    <li>Use <code>--no-guard</code> to skip the disk guard hooks, <code>--no-mcp</code> to skip the MCP server, <code>--stop-hook</code> to add the cleanup reminder, and <code>--yes</code> to skip the question.</li>
+    <li>Use <code>arbor compact</code> to make a WSL or Docker Desktop disk file smaller <span class="pro">Pro</span>. Without a path, or with <code>--list</code>, you see the list of disks. Use <code>--fstrim</code> to release freed blocks in the WSL distro first. You are asked before WSL is shut down.</li>
   </ul>
-  <p class="note"><code>arbor compact</code> is Windows only. On macOS and Linux it says that compaction is not needed.</p>
+  <p class="note">Use <code>arbor compact</code> on Windows only. You do not need it on macOS and Linux.</p>
 
   <h3 id="cli-watch">Watch and send alerts</h3>
   <pre class="doc-code"><code>arbor watch [FOLDER] [--interval SECS] [--once] [--json] [--auto-pause] [--notify bell|desktop|none]
@@ -4130,12 +4237,12 @@ arbor free-up --empty-trash [--yes] [--json]</code></pre>
     <li>Answer <code>y</code> to move them to the Trash or Recycle Bin.</li>
   </ol>
   <ul>
-    <li><code>--pick</code> moves only temporary files and items that recorded runs left behind.</li>
-    <li>For other rows, the list names the window action that does the job. With Pro, container engines show the exact cleanup commands their X-Ray runs. Nothing runs from <code>arbor free-up</code>.</li>
-    <li>With <code>--yes</code>, give each pick as a path. Each run scans again, so a number can point to another item.</li>
-    <li><code>--empty-trash</code> empties the Trash on Linux after it shows what it frees.</li>
+    <li>With <code>--pick</code>, you can move only temporary files and items that recorded runs left behind.</li>
+    <li>For other rows, you see which action to use in the desktop app. With Pro, you also see the exact cleanup commands for container engines. They are not run from <code>arbor free-up</code>.</li>
+    <li>With <code>--yes</code>, give each pick as a path. The numbers can change, because the drive is scanned again each time.</li>
+    <li>Use <code>--empty-trash</code> to empty the Trash on Linux. You first see how much space you get back.</li>
   </ul>
-  <figure class="doc-shot"><img src="assets/docs/c-freeup.webp" alt="Terminal output of arbor free-up with a ranked list of items to clean up, their sizes and how to clean each one" loading="lazy" /><figcaption>arbor free-up ranks what you can clean up.</figcaption></figure>
+  <figure class="doc-shot"><img src="assets/docs/c-freeup.webp" width="2000" height="1051" alt="Terminal output of arbor free-up with a ranked list of items to clean up, their sizes and how to clean each one" loading="lazy" /><figcaption>See what you can clean up with arbor free-up.</figcaption></figure>
 
   <h3 id="cli-mark">Record runs with arbor mark</h3>
   <pre class="doc-code"><code>arbor mark start [--name NAME] [--path P...] [--max-seconds S] [--restart] [--no-caches] [--json] [--quiet] [--hook]
@@ -4149,13 +4256,13 @@ arbor mark show [NAME|ID|latest] [--json | --md]</code></pre>
     <li>Run <code>arbor mark show</code> to see what changed.</li>
   </ol>
   <ul>
-    <li>A mark measures the paths of <code>--path</code> (default the current folder), temp folders, caches, AI caches and the Docker Desktop disk image.</li>
-    <li><code>--no-caches</code> measures only the repository, temp and Docker. It is faster.</li>
-    <li><code>arbor mark end</code> without <code>--name</code> ends the newest open run.</li>
-    <li><code>--hook</code> reads the session ID and folder from the hook input and prints nothing.</li>
-    <li>ArborDisk keeps at most 50 runs, 32 MB and 90 days.</li>
+    <li>These are measured: the paths of <code>--path</code> (default the current folder), temp folders, caches, AI caches and the Docker Desktop disk image.</li>
+    <li>Use <code>--no-caches</code> to measure only the repository, temp and Docker. This is faster.</li>
+    <li>Without <code>--name</code>, the newest open run is ended.</li>
+    <li>Use <code>--hook</code> in agent hooks only. The session ID and folder are read from the hook input, and nothing is printed.</li>
+    <li>At most 50 runs are kept, for up to 90 days and up to 32 MB in total.</li>
   </ul>
-  <p>The window shows the same runs in the Run diff tab.</p>
+  <p>You can see the same runs in the Run diff tab of the desktop app.</p>
 
   <h3 id="cli-license">Manage the license with arbor license</h3>
   <pre class="doc-code"><code>arbor license activate &lt;ARCERT token | .arcert file&gt; [--json]
@@ -4165,16 +4272,16 @@ arbor license deactivate [--json]</code></pre>
 
   <h3 id="cli-env">Set environment variables</h3>
   <table class="doc-table">
-    <thead><tr><th>Variable</th><th>What it does</th></tr></thead>
+    <thead><tr><th>Variable</th><th>Use it to</th></tr></thead>
     <tbody>
-      <tr><td><code>ARBOR_LICENSE</code></td><td>The license certificate as text.</td></tr>
-      <tr><td><code>ARBOR_LICENSE_FILE</code></td><td>The path of a license file.</td></tr>
-      <tr><td><code>ARBOR_SUPPORT_DIR</code></td><td>Moves the support folder for run marks and agent session marks.</td></tr>
-      <tr><td><code>ARBOR_THEME</code></td><td>Sets the window appearance.</td></tr>
-      <tr><td><code>ARBOR_NATIVE_ENGINES=0</code></td><td>Stops the Containers tab from asking Docker Engine and Podman on Linux.</td></tr>
-      <tr><td><code>ARBOR_WORKTREE_GH=1</code></td><td>Lets the worktree analysis ask the GitHub CLI for pull requests. Off by default.</td></tr>
-      <tr><td><code>ARBOR_WORKTREE_NETWORK=1</code></td><td>Lets the worktree analysis run <code>git ls-remote</code>.</td></tr>
-      <tr><td><code>ARBOR_MCP_CACHE_TTL_SECS</code></td><td>How long the MCP server keeps a scan. The default is 300.</td></tr>
+      <tr><td><code>ARBOR_LICENSE</code></td><td>Give the license certificate as text.</td></tr>
+      <tr><td><code>ARBOR_LICENSE_FILE</code></td><td>Give the path of a license file.</td></tr>
+      <tr><td><code>ARBOR_SUPPORT_DIR</code></td><td>Move the support folder for run marks and agent session marks.</td></tr>
+      <tr><td><code>ARBOR_THEME</code></td><td>Set the appearance of the desktop window.</td></tr>
+      <tr><td><code>ARBOR_NATIVE_ENGINES=0</code></td><td>Leave Docker Engine and Podman out of the Containers tab on Linux.</td></tr>
+      <tr><td><code>ARBOR_WORKTREE_GH=1</code></td><td>Show pull requests in the Worktrees tab, through the GitHub CLI. Off by default.</td></tr>
+      <tr><td><code>ARBOR_WORKTREE_NETWORK=1</code></td><td>Check remote branches with <code>git ls-remote</code>. Off by default.</td></tr>
+      <tr><td><code>ARBOR_MCP_CACHE_TTL_SECS</code></td><td>Set how many seconds a scan is used again by the MCP server. The default is 300.</td></tr>
     </tbody>
   </table>
 </section>
@@ -4182,10 +4289,10 @@ arbor license deactivate [--json]</code></pre>
 <!-- ============================================================ -->
 <section class="doc-section" id="license">
   <h2>License</h2>
-  <p>The Tree, Files, Duplicates, Activity and Run diff tabs are free. ArborDisk Pro adds the eight Pro tabs, the Pro overlay, What's Using This?, Show Changes in Live Activity and the Pro agent tools.</p>
+  <p>The Tree, Files, Duplicates, Activity and Run diff tabs are free. With ArborDisk Pro, you also get the eight Pro tabs, the Pro overlay, What's Using This?, Show Changes in Live Activity and the Pro agent tools. See the <a href="index.html#pricing">prices</a>.</p>
 
   <h3 id="activate">Activate ArborDisk Pro</h3>
-  <p>Your license is an <code>ARCERT-…</code> certificate for this computer. ArborDisk checks it on this computer. Nothing is sent.</p>
+  <p>Your license is an <code>ARCERT-…</code> certificate for this computer. It is checked on this computer. Nothing is sent.</p>
   <p><b>In the window:</b></p>
   <ol>
     <li>Open Settings, License, and click <b>Enter License…</b>. You can also click <b>Activate…</b> on a Pro tab.</li>
@@ -4196,43 +4303,45 @@ arbor license deactivate [--json]</code></pre>
   <pre class="doc-code"><code>arbor license activate ARCERT-eyJ...
 arbor license activate ~/Downloads/license.arcert
 arbor --activate ARCERT-eyJ...       # the same</code></pre>
-  <p>ArborDisk checks the signature, the computer and the entitlements. Then it stores the certificate as <code>license.arcert</code> next to its settings. It prints the licensee, the plan, the Pro features, the end of the updates window and the computer. It refuses a certificate that is damaged, has a bad signature, or is for another computer.</p>
-  <figure class="doc-shot"><img src="assets/docs/g-license.webp" alt="ArborDisk Pro License window with a field for the certificate and the Paste, Choose File and Activate buttons" loading="lazy" /><figcaption>Paste the certificate or choose the file.</figcaption></figure>
+  <p>You then see your name, the plan, the Pro features, the date your updates end and the computer. The certificate is saved as <code>license.arcert</code> next to your settings. You cannot use a certificate that is damaged, was changed, or is for another computer.</p>
+  <figure class="doc-shot"><img src="assets/docs/g-license.webp" width="2000" height="1250" alt="ArborDisk Pro License window with a field for the certificate and the Paste, Choose File and Activate buttons" loading="lazy" /><figcaption>Paste the certificate or choose the file.</figcaption></figure>
 
   <h3 id="license-status">Check or remove your license</h3>
   <ul>
-    <li><code>arbor license status</code> shows what is active and where it came from.</li>
-    <li><code>arbor license deactivate</code>, or <b>Deactivate</b> in Settings, moves the stored license to the Trash.</li>
+    <li>Run <code>arbor license status</code> to see what is active and where it came from.</li>
+    <li>Run <code>arbor license deactivate</code>, or click <b>Deactivate</b> in Settings, to move the stored license to the Trash.</li>
   </ul>
   <p class="note">The license folder is <code>~/Library/Application Support/ArborDisk</code> on macOS, <code>%APPDATA%\ArborDisk</code> on Windows and <code>$XDG_CONFIG_HOME/arbordisk</code> on Linux.</p>
 
-  <h3 id="license-lookup">Know where ArborDisk looks for a license</h3>
+  <h3 id="license-lookup">Choose where your license is stored</h3>
+  <p>Your license is read from the first of these that you have set:</p>
   <ol>
     <li>The <code>ARBOR_LICENSE</code> environment variable.</li>
     <li>The file named by <code>ARBOR_LICENSE_FILE</code>.</li>
     <li>The stored <code>license.arcert</code>.</li>
   </ol>
-  <p>The first match wins. A source that is present but not valid does not fall through to the next one. <code>arbor license status</code> reports it. The window, <code>arbor mcp</code>, <code>arbor check</code> and <code>arbor report</code> use the same lookup, so you activate once.</p>
+  <p>If the first one is not valid, the next one is not tried. Run <code>arbor license status</code> to see the problem. You activate once for the desktop app, the terminal UI and the command line.</p>
 
-  <h3 id="license-terms">Know the updates window and seats</h3>
-  <p>A license does not expire. It includes an updates window. After the window ends, the license keeps working with versions released before that date. <code>arbor license status</code> then says "updates ended".</p>
-  <p>You can use one Pro license on up to 5 computers. Each computer gets its own certificate.</p>
+  <h3 id="license-terms">Know your updates and computers</h3>
+  <p>Your license does not expire. You get 12 months of updates. After that, you can keep using every version released before that date. You then see "updates ended" in <code>arbor license status</code>.</p>
+  <p>You can use one Pro license on up to 5 of your computers. You need one certificate for each computer.</p>
+  <p>For a team or a company, write to <a href="mailto:sales@arbordisk.com">sales@arbordisk.com</a>.</p>
 </section>
 
 <!-- ============================================================ -->
 <section class="doc-section" id="privacy">
   <h2>Privacy</h2>
-  <p>ArborDisk runs offline. It has no telemetry and needs no account. License checks happen on your computer. Scans, saved scans, run marks and settings stay on your computer.</p>
+  <p>You can use ArborDisk offline and without an account. No usage data is collected. Your license is checked on your computer. Your scans, saved scans, run marks and settings stay on your computer.</p>
 
-  <h3 id="network">Know which network calls can happen</h3>
+  <h3 id="network">See what can use the network</h3>
   <ul>
-    <li><b>Your webhook:</b> only when you save a URL with <code>arbor alerts webhook</code>. The request goes to your URL only.</li>
-    <li><b>GitHub pull requests:</b> only when you set <code>ARBOR_WORKTREE_GH=1</code>. The worktree analysis then runs <code>gh pr list</code> with your signed-in GitHub CLI.</li>
+    <li><b>Phone alerts:</b> only when you save a URL with <code>arbor alerts webhook</code>. Alerts are sent to your URL only.</li>
+    <li><b>GitHub pull requests:</b> only when you set <code>ARBOR_WORKTREE_GH=1</code>. <code>gh pr list</code> is then run with your signed-in GitHub CLI.</li>
     <li><b>git ls-remote:</b> only when you set <code>ARBOR_WORKTREE_NETWORK=1</code>.</li>
-    <li><b>Engine and tool commands:</b> container engine cleanups and AI tool cleanups run only after you confirm them. On build servers, <code>arbor ci watch --auto-clean</code> runs them without asking. It is off until you turn it on.</li>
-    <li><b>Help:</b> the Help menu opens the ArborDisk website in your browser.</li>
+    <li><b>Engine and tool commands:</b> cleanups of container engines and AI tools are run only after you confirm them. On build servers, they are run without asking with <code>arbor ci watch --auto-clean</code>. This is off until you turn it on.</li>
+    <li><b>Help:</b> when you choose an item in the Help menu, the ArborDisk website opens in your browser.</li>
   </ul>
-  <p>The transcript secret scan is off by default. When you turn it on, ArborDisk reads session files on this computer and keeps only paths, line numbers, kinds and counts in memory.</p>
+  <p>The transcript secret scan is off until you turn it on. Session files are then read on this computer. Only paths, line numbers, kinds and counts are kept, and only in memory.</p>
 </section>
 <p class="docs-foot">&copy; 2026 ncdents, LLC. Questions: <a href="mailto:sales@arbordisk.com">sales@arbordisk.com</a>.</p>
 </article>
@@ -4331,8 +4440,167 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
       var r = a.getBoundingClientRect(), sr = side.getBoundingClientRect();
       if (r.top < sr.top || r.bottom > sr.bottom) side.scrollTop += r.top - sr.top - sr.height / 3;
     });
-  }, { rootMargin: "-90px 0px -70% 0px" });
+  }, { rootMargin: "-160px 0px -60% 0px" });
   heads.forEach(function (h) { io.observe(h); });
+})();
+</script>
+<script>
+/* Searches the docs in the browser. Nothing is sent anywhere. */
+(function () {
+  var box = document.querySelector(".docs-search");
+  var input = document.getElementById("docsSearch");
+  var out = document.getElementById("docsResults");
+  if (!box || !input || !out) return;
+  box.hidden = false;
+
+  // Words people type that the docs say in another way.
+  var SAME = {
+    mobile: "phone", push: "phone", iphone: "phone", android: "phone", delete: "remove", erase: "remove",
+    hotkey: "shortcut", hotkeys: "shortcut", keybindings: "shortcut", price: "license", buy: "license",
+    freeze: "pause", dark: "appearance", telemetry: "privacy", tracking: "privacy", vm: "virtual machine",
+    jenkins: "ci", runner: "ci", uninstall: "disconnect"
+  };
+  function clean(t) { return t.replace(/\s+/g, " ").trim(); }
+
+  // One entry for each heading, with the text up to the next heading.
+  var entries = [];
+  document.querySelectorAll(".doc-section").forEach(function (sec) {
+    var h2 = sec.querySelector("h2");
+    var cur = { id: sec.id, title: clean(h2.textContent), part: "", text: "" };
+    entries.push(cur);
+    Array.prototype.forEach.call(sec.children, function (el) {
+      if (el === h2) return;
+      if (el.tagName === "H3" && el.id) {
+        cur = { id: el.id, title: clean(el.textContent.replace(/Pro\s*$/, "")), part: clean(h2.textContent), text: "" };
+        entries.push(cur);
+        return;
+      }
+      // Keep words of neighboring cells and list items apart.
+      var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while ((n = walk.nextNode())) {
+        var p = n.parentNode.closest("td,th,li,p,pre,h4,figcaption");
+        cur.text += (p !== cur.last ? " " : "") + n.nodeValue;
+        cur.last = p;
+      }
+    });
+  });
+  entries.forEach(function (e) {
+    e.text = clean(e.text); e.lt = e.title.toLowerCase(); e.lx = e.text.toLowerCase();
+  });
+
+  function count(hay, w) { return hay.split(w).length - 1; }
+  function search(q) {
+    var words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    var found = [];
+    entries.forEach(function (e) {
+      var score = 0, hit = "";
+      for (var i = 0; i < words.length; i++) {
+        var best = 0;
+        [words[i], SAME.hasOwnProperty(words[i]) ? SAME[words[i]] : ""].forEach(function (w, alt) {
+          if (!w) return;
+          var s = (e.lt.indexOf(w) >= 0 ? 20 : 0) + Math.min(count(e.lx, w), 6);
+          if (alt) s = s * 0.8;
+          if (s > best) { best = s; if (!hit || e.lx.indexOf(hit) < 0) hit = w; }
+        });
+        if (!best) return;
+        score += best;
+      }
+      var all = words.join(" ");
+      if (words.length > 1 && e.lt.indexOf(all) >= 0) score += 30;
+      else if (words.length > 1 && e.lx.indexOf(all) >= 0) { score += 12; hit = all; }
+      // The task list at the top repeats the names of other sections.
+      if (e.id === "find-help") score = 0.5;
+      found.push({ e: e, score: score, hit: hit });
+    });
+    return found.sort(function (a, b) { return b.score - a.score; }).slice(0, 12);
+  }
+  function snippet(e, w) {
+    var span = document.createElement("span");
+    var at = e.lx.indexOf(w), from = Math.max(0, at - 50);
+    if (from > 0) from = e.text.indexOf(" ", from) + 1;
+    if (from > at && at >= 0) from = at;
+    var to = Math.min(e.text.length, from + 150);
+    if (to < e.text.length) to = Math.max(e.text.lastIndexOf(" ", to), at + w.length);
+    if (from > 0) span.append("… ");
+    if (at < 0) span.append(e.text.slice(from, to));
+    else {
+      var m = document.createElement("mark");
+      m.textContent = e.text.slice(at, at + w.length);
+      span.append(e.text.slice(from, at), m, e.text.slice(at + w.length, to));
+    }
+    if (to < e.text.length) span.append(" …");
+    return span;
+  }
+
+  var active = -1;
+  function links() { return out.querySelectorAll("a"); }
+  function pick(i) {
+    var all = links();
+    if (!all.length) return;
+    active = (i + all.length) % all.length;
+    all.forEach(function (a, n) { a.classList.toggle("on", n === active); });
+    all[active].scrollIntoView({ block: "nearest" });
+  }
+  function close() { out.hidden = true; active = -1; }
+  function show() {
+    var q = input.value.trim();
+    out.textContent = "";
+    active = -1;
+    if (q.length < 2) { out.hidden = true; return; }
+    var res = search(q);
+    var note = document.createElement("div");
+    note.className = "ds-count";
+    note.setAttribute("role", "status");
+    note.textContent = !res.length ? "Nothing found. Try another word, such as alert, Docker or worktree."
+      : res.length === 1 ? "1 result" : res.length + " results";
+    out.append(note);
+    res.forEach(function (r) {
+      var a = document.createElement("a"), b = document.createElement("b");
+      a.href = "#" + r.e.id;
+      b.textContent = r.e.title;
+      a.append(b);
+      if (r.e.part) { var s = document.createElement("small"); s.textContent = r.e.part; a.append(s); }
+      a.append(snippet(r.e, r.hit));
+      a.addEventListener("click", function () { close(); input.blur(); });
+      out.append(a);
+    });
+    out.hidden = false;
+    out.scrollTop = 0;
+  }
+  input.addEventListener("input", show);
+  input.addEventListener("focus", function () { if (input.value.trim()) show(); });
+  input.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowDown") { ev.preventDefault(); pick(active + 1); }
+    else if (ev.key === "ArrowUp") { ev.preventDefault(); pick(active < 0 ? -1 : active - 1); }
+    else if (ev.key === "Enter") { var a = links()[Math.max(active, 0)]; if (a && !out.hidden) { ev.preventDefault(); a.click(); } }
+    else if (ev.key === "Escape") { if (out.hidden) input.value = ""; close(); }
+  });
+  document.addEventListener("click", function (ev) { if (!box.contains(ev.target)) close(); });
+  document.addEventListener("focusin", function (ev) { if (!box.contains(ev.target)) close(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "/" || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    ev.preventDefault();
+    input.focus({ preventScroll: true });
+    input.select();
+  });
+})();
+
+/* A link to a section can land in the wrong place, because the page moves while fonts load.
+   Hold the section in place until loading is done, or until the reader moves the page. */
+(function () {
+  if (location.hash.length < 2) return;
+  var id = location.hash.slice(1), el = document.getElementById(id);
+  if (!el) return;
+  var timer = setInterval(function () {
+    if (location.hash.slice(1) !== id) { stop(); return; }
+    el.scrollIntoView({ behavior: "instant", block: "start" });
+  }, 100);
+  function stop() { clearInterval(timer); }
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+    window.addEventListener(t, stop, { once: true, passive: true });
+  });
+  window.addEventListener("load", function () { setTimeout(stop, 1500); });
 })();
 </script>
 </body>
