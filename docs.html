@@ -11,7 +11,7 @@
 <title>ArborDisk Docs</title>
 <meta name="description" content="How to use ArborDisk: the desktop app, the terminal UI, the command line, disk alerts and the agent tools." />
 <meta property="og:title" content="ArborDisk: stay ahead of a full disk" />
-<meta property="og:description" content="A disk map, a terminal UI and a disk watch for machines that run coding agents. Runs offline. No account." />
+<meta property="og:description" content="A desktop app and a terminal UI for computers that run coding agents. See what fills your disk, and stop agents from filling it. Works offline. No account." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://arbordisk.com/assets/img/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -2800,6 +2800,37 @@ html:not(.px-on) .mm-mark { display: none; }
   .float-card.fc-fix { margin-top: 26px; }
 }
 
+/* Hero: the desktop app behind, the terminal UI in front. */
+.shot-stage.duo { position: relative; max-width: 700px; margin-left: 2%; padding-bottom: 27%; }
+.duo-app { width: 90%; }
+.duo-tui { position: absolute; right: -2%; bottom: 0; width: 78%; z-index: 2; transform: rotateY(-9deg) rotateX(4deg) rotateZ(1.2deg); }
+@media (max-width: 1100px) { .shot-stage.duo { margin-left: 0; } }
+@media (max-width: 760px) {
+  .shot-stage.duo { padding-bottom: 0; }
+  .duo-app { width: 100%; }
+  .duo-tui { position: static; width: 100%; margin-top: 26px; transform: none; }
+}
+
+/* Agents: the AI Agents tab. */
+.agents-shot { max-width: 1240px; margin: 0 auto 64px; }
+.agents-shot figcaption { max-width: 760px; margin: 26px auto 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+.agents-shot figcaption b { color: var(--ink); }
+.agents-shot kbd { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: #fff; border: 1px solid var(--cream-deep); border-radius: 5px; padding: 1px 6px; }
+
+/* CI hosts */
+.ci-section { background: var(--bg); padding-top: 0; }
+#ci { scroll-margin-top: 110px; }
+.section-lede code, .persona code { font-family: "JetBrains Mono", monospace; font-size: 0.9em; background: rgba(10,10,10,0.06); padding: 1px 5px; border-radius: 5px; }
+.ci-code { margin-top: 28px; padding: 20px 24px; font-size: 13px; }
+.ci-more { margin-top: 20px; text-align: center; font-weight: 600; }
+.ci-more a { text-decoration: underline; text-underline-offset: 4px; }
+.agents-shot img { aspect-ratio: 3116 / 720; object-fit: cover; object-position: top; }
+/* Phones: a readable crop of the top left. */
+@media (max-width: 760px) {
+  .agents-shot .app-win { aspect-ratio: 3 / 2; }
+  .agents-shot .app-win img { width: 260%; max-width: none; aspect-ratio: auto; }
+}
+
 /* Documentation page */
 .docs-page { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 130px clamp(16px, 4vw, 48px) 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
 .docs-side { position: sticky; top: 110px; align-self: start; max-height: calc(100vh - 130px); overflow: auto; padding-right: 8px; }
@@ -2902,7 +2933,7 @@ body { overflow-x: clip; }
     <nav aria-label="Mobile">
       <ul class="mm-list">
       <li style="--i:0"><a href="index.html#product"><span class="mm-text"><span class="mm-label">Product</span><span class="mm-sub">The desktop app and the terminal UI</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
-      <li style="--i:1"><a href="index.html#agents"><span class="mm-text"><span class="mm-label">Agents</span><span class="mm-sub">Stop runaway agents</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
+      <li style="--i:1"><a href="index.html#agents"><span class="mm-text"><span class="mm-label">Agents</span><span class="mm-sub">Keep agent disk use in check</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li style="--i:2"><a href="index.html#pricing"><span class="mm-text"><span class="mm-label">Pricing</span><span class="mm-sub">Free, Pro, site license</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li style="--i:3"><a href="index.html#faq"><span class="mm-text"><span class="mm-label">FAQ</span><span class="mm-sub">Safety, privacy, licenses</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li style="--i:4"><a href="docs.html"><span class="mm-text"><span class="mm-label">Docs</span><span class="mm-sub">App, terminal UI and CLI</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
@@ -3000,6 +3031,15 @@ body { overflow-x: clip; }
         <li><a href="#mark-hooks">Record each agent session</a></li>
         <li><a href="#mcp-register">Register the MCP server by hand</a></li>
         <li><a href="#mcp-tools">Use the MCP tools</a></li>
+      </ul>
+    </li>
+    <li><a href="#ci">CI hosts</a>
+      <ul>
+        <li><a href="#ci-watch">Watch a build server</a></li>
+        <li><a href="#ci-clean">Clean a build server</a></li>
+        <li><a href="#ci-gate">Hold jobs when space is low</a></li>
+        <li><a href="#ci-jobs">See what each job used</a></li>
+        <li><a href="#ci-report">Report on many servers</a></li>
       </ul>
     </li>
     <li><a href="#cli">Command line reference</a>
@@ -3116,6 +3156,15 @@ body { overflow-x: clip; }
         <li><a href="#mark-hooks">Record each agent session</a></li>
         <li><a href="#mcp-register">Register the MCP server by hand</a></li>
         <li><a href="#mcp-tools">Use the MCP tools</a></li>
+      </ul>
+    </li>
+    <li><a href="#ci">CI hosts</a>
+      <ul>
+        <li><a href="#ci-watch">Watch a build server</a></li>
+        <li><a href="#ci-clean">Clean a build server</a></li>
+        <li><a href="#ci-gate">Hold jobs when space is low</a></li>
+        <li><a href="#ci-jobs">See what each job used</a></li>
+        <li><a href="#ci-report">Report on many servers</a></li>
       </ul>
     </li>
     <li><a href="#cli">Command line reference</a>
@@ -3679,6 +3728,7 @@ arbor -t /data</code></pre>
     <li>Press <kbd>A</kbd> to turn auto-pause on or off. See <a href="#auto-pause">Stop an agent before the disk fills</a>.</li>
   </ul>
   <p>When you quit the terminal UI, it resumes every agent it paused.</p>
+  <figure class="doc-shot"><img src="assets/docs/t-agents.webp" alt="Terminal UI AI Agents tab with two disk alerts and a table of running agents, their worktree and write rate" loading="lazy" /><figcaption>The AI Agents tab with three demo agents.</figcaption></figure>
 
   <h3 id="tui-connect">Connect agents from the terminal UI</h3>
   <ol>
@@ -3926,6 +3976,85 @@ args = ["mcp"]</code></pre>
     </tbody>
   </table>
   <p>Without a license, a Pro tool returns an error that starts with "requires ArborDisk Pro".</p>
+</section>
+
+<!-- ============================================================ -->
+<section class="doc-section" id="ci">
+  <h2>CI hosts</h2>
+  <p>Use <code>arbor ci</code> on build servers and on computers where agents run all day. Only <code>arbor ci clean --yes</code> and <code>arbor ci watch --auto-clean</code> remove anything. With the other commands, you only measure and report.</p>
+
+  <h3 id="ci-watch">Watch a build server</h3>
+  <pre class="doc-code"><code>arbor ci scan                      # one look: free space, folders to clean, Docker
+arbor ci watch                     # run until stopped
+arbor ci watch --auto-clean safe   # also clean when space gets low
+arbor ci status                    # the latest result as JSON</code></pre>
+  <ul>
+    <li>Free space is checked every 60 seconds (<code>--free-interval</code>). Folder sizes are checked every 15 minutes (<code>--interval</code>).</li>
+    <li>You get a warning below 25 GB or 10% free, and a critical level below 10 GB or 5% free. Change them with <code>--warn-free</code>, <code>--warn-free-pct</code>, <code>--min-free</code> and <code>--min-free-pct</code>.</li>
+    <li>Run <code>arbor ci watch</code> as a service, so that it starts again after a restart.</li>
+    <li>Results are saved in <code>~/.local/state/arbordisk/ci-watch</code>, or in <code>C:\ProgramData\ArborDisk\ci-watch</code> on Windows. Use <code>--state</code> to choose another folder.</li>
+  </ul>
+  <p class="note">macOS: the watcher skips the Trash and the data folders of other apps, because macOS can ask for permission and block it. Use <code>arbor ci scan</code> over SSH to measure them.</p>
+
+  <h3 id="ci-clean">Clean a build server</h3>
+  <pre class="doc-code"><code>arbor ci clean                             # dry run: list each step
+arbor ci clean --yes                       # run the safe steps
+arbor ci clean --tier review --yes         # also remove idle Cargo target folders
+arbor ci clean --worktree-root ~/src --yes # also remove stale worktrees under ~/src</code></pre>
+  <ol>
+    <li>Run <code>arbor ci clean</code> and read the list.</li>
+    <li>Add <code>--yes</code> to run the steps.</li>
+    <li>Read how much space each step freed.</li>
+  </ol>
+  <table class="doc-table">
+    <thead><tr><th>Option</th><th>What is removed</th></tr></thead>
+    <tbody>
+      <tr><td>Safe tier (default)</td><td>Docker build cache older than 72 hours, untagged Docker images, Go, npm, Homebrew, uv and pip caches, Xcode DerivedData, simulator caches and duplicate iOS simulator runtimes</td></tr>
+      <tr><td><code>--tier review</code></td><td>Also Cargo <code>target</code> folders not used for 7 days (<code>--target-days</code>)</td></tr>
+      <tr><td><code>--aggressive</code></td><td>Also Docker build cache of any age, and caches that jobs download again: act_runner, Cargo, Gradle, Grype and Trivy</td></tr>
+      <tr><td><code>--worktree-root DIR</code></td><td>Also stale worktrees in this folder: merged, clean, pushed, not in use and idle for 7 days. Branches are kept.</td></tr>
+      <tr><td><code>--docker-images</code></td><td>Also unused images that came from a registry. Images that you built on this computer are kept.</td></tr>
+      <tr><td><code>--docker-volumes PREFIX</code></td><td>Also unused volumes with a name that starts with <code>PREFIX</code>. No volume is removed without this option.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>While a CI job runs, Docker cleanups and tool caches are skipped.</li>
+    <li>Use <code>--keep-runtime BUILD</code> to keep an iOS simulator runtime.</li>
+    <li>With <code>--auto-clean safe</code> or <code>--auto-clean review</code>, <code>arbor ci watch</code> cleans at the warning level, at most once per hour. At the critical level, it uses the <code>--aggressive</code> steps. The default is <code>off</code>.</li>
+  </ul>
+
+  <h3 id="ci-gate">Hold jobs when space is low</h3>
+  <p>While <code>arbor ci watch</code> runs, use <code>arbor ci gate</code> to ask if this server can take a new job.</p>
+  <table class="doc-table">
+    <thead><tr><th>Exit code</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><code>0</code></td><td>Take new jobs</td></tr>
+      <tr><td><code>1</code></td><td>Hold new jobs: space is too low</td></tr>
+      <tr><td><code>3</code></td><td>Not known: the watcher is not running. Take the job and check the watcher.</td></tr>
+    </tbody>
+  </table>
+  <p>You can also stop and start your runner service with <code>--on-drain</code> and <code>--on-resume</code>:</p>
+  <pre class="doc-code"><code>arbor ci watch --auto-clean safe \
+  --on-drain "systemctl --user stop my-runner" \
+  --on-resume "systemctl --user start my-runner"</code></pre>
+  <p>Running jobs are never stopped by ArborDisk. Make sure that your own command also lets them finish.</p>
+
+  <h3 id="ci-jobs">See what each job used</h3>
+  <pre class="doc-code"><code>arbor ci job-start    # first step of the job
+arbor ci job-end      # last step of the job
+arbor ci status --format github</code></pre>
+  <ul>
+    <li>On GitHub Actions, Forgejo and Gitea, you get a table in the job summary: free space used, folders that grew, and Docker.</li>
+    <li>You get a warning for each item that grew by more than 1 GB (<code>--min-growth</code>).</li>
+    <li>On GitLab, Buildkite, Azure and Jenkins, the job ID is found for you. Use <code>--json</code> to read the result.</li>
+    <li>Run these commands on the server itself. In a container, you see the disks of the container.</li>
+  </ul>
+
+  <h3 id="ci-report">Report on many servers</h3>
+  <pre class="doc-code"><code>ssh build1 arbor ci scan --json &gt; build1.json
+ssh build2 arbor ci scan --json &gt; build2.json
+arbor ci report build1.json build2.json</code></pre>
+  <p>You get one Markdown report, or JSON with <code>--json</code>. Exit codes: <code>0</code> all servers have room, <code>1</code> warning or missing data, <code>2</code> critical.</p>
 </section>
 
 <!-- ============================================================ -->

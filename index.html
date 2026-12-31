@@ -9,9 +9,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ArborDisk</title>
-<meta name="description" content="ArborDisk shows what fills your disk on macOS, Windows and Linux. It watches free space while coding agents work, alerts you and can pause an agent. Runs offline. No account." />
+<meta name="description" content="See what fills your disk on macOS, Windows and Linux, in a desktop app or in your terminal. Get alerts while coding agents work, pause an agent, and get the space back. Works offline. No account." />
 <meta property="og:title" content="ArborDisk: stay ahead of a full disk" />
-<meta property="og:description" content="A disk map, a terminal UI and a disk watch for machines that run coding agents. Runs offline. No account." />
+<meta property="og:description" content="A desktop app and a terminal UI for computers that run coding agents. See what fills your disk, and stop agents from filling it. Works offline. No account." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://arbordisk.com/assets/img/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -2799,6 +2799,37 @@ html:not(.px-on) .mm-mark { display: none; }
   .hero-visual { height: auto; min-height: 0; padding-bottom: 8px; }
   .float-card.fc-fix { margin-top: 26px; }
 }
+
+/* Hero: the desktop app behind, the terminal UI in front. */
+.shot-stage.duo { position: relative; max-width: 700px; margin-left: 2%; padding-bottom: 27%; }
+.duo-app { width: 90%; }
+.duo-tui { position: absolute; right: -2%; bottom: 0; width: 78%; z-index: 2; transform: rotateY(-9deg) rotateX(4deg) rotateZ(1.2deg); }
+@media (max-width: 1100px) { .shot-stage.duo { margin-left: 0; } }
+@media (max-width: 760px) {
+  .shot-stage.duo { padding-bottom: 0; }
+  .duo-app { width: 100%; }
+  .duo-tui { position: static; width: 100%; margin-top: 26px; transform: none; }
+}
+
+/* Agents: the AI Agents tab. */
+.agents-shot { max-width: 1240px; margin: 0 auto 64px; }
+.agents-shot figcaption { max-width: 760px; margin: 26px auto 0; text-align: center; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+.agents-shot figcaption b { color: var(--ink); }
+.agents-shot kbd { font-family: "JetBrains Mono", monospace; font-size: 0.85em; background: #fff; border: 1px solid var(--cream-deep); border-radius: 5px; padding: 1px 6px; }
+
+/* CI hosts */
+.ci-section { background: var(--bg); padding-top: 0; }
+#ci { scroll-margin-top: 110px; }
+.section-lede code, .persona code { font-family: "JetBrains Mono", monospace; font-size: 0.9em; background: rgba(10,10,10,0.06); padding: 1px 5px; border-radius: 5px; }
+.ci-code { margin-top: 28px; padding: 20px 24px; font-size: 13px; }
+.ci-more { margin-top: 20px; text-align: center; font-weight: 600; }
+.ci-more a { text-decoration: underline; text-underline-offset: 4px; }
+.agents-shot img { aspect-ratio: 3116 / 720; object-fit: cover; object-position: top; }
+/* Phones: a readable crop of the top left. */
+@media (max-width: 760px) {
+  .agents-shot .app-win { aspect-ratio: 3 / 2; }
+  .agents-shot .app-win img { width: 260%; max-width: none; aspect-ratio: auto; }
+}
 </style>
 </head>
 <body>
@@ -2848,7 +2879,7 @@ html:not(.px-on) .mm-mark { display: none; }
     <nav aria-label="Mobile">
       <ul class="mm-list">
       <li style="--i:0"><a href="#product"><span class="mm-text"><span class="mm-label">Product</span><span class="mm-sub">The desktop app and the terminal UI</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
-      <li style="--i:1"><a href="#agents"><span class="mm-text"><span class="mm-label">Agents</span><span class="mm-sub">Stop runaway agents</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
+      <li style="--i:1"><a href="#agents"><span class="mm-text"><span class="mm-label">Agents</span><span class="mm-sub">Keep agent disk use in check</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li style="--i:2"><a href="#pricing"><span class="mm-text"><span class="mm-label">Pricing</span><span class="mm-sub">Free, Pro, site license</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li style="--i:3"><a href="#faq"><span class="mm-text"><span class="mm-label">FAQ</span><span class="mm-sub">Safety, privacy, licenses</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
       <li style="--i:4"><a href="docs.html"><span class="mm-text"><span class="mm-label">Docs</span><span class="mm-sub">App, terminal UI and CLI</span></span><span class="mm-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a></li>
@@ -2865,12 +2896,12 @@ html:not(.px-on) .mm-mark { display: none; }
 <main class="hero" id="main" data-section="hero">
 
   <div class="hero-left">
-    <p class="hero-eyebrow"><span class="px">disk space for developers</span></p>
+    <p class="hero-eyebrow"><span class="px">for you and your coding agents</span></p>
     <h1 class="hero-title">
       <span class="title-line"><span class="title-inner">Stay ahead of</span></span>
       <span class="title-line accent-line"><span class="title-inner"><span class="title-hl"><span class="px-shadow"><span class="px">a full disk</span></span></span></span></span>
     </h1>
-    <p class="hero-desc">Know what fills your disk. Stop it before it is full, even while your coding agents work.</p>
+    <p class="hero-desc">See what fills your disk, in a desktop app or in your terminal. Keep your coding agents from filling it up.</p>
 
     <div class="hero-ctas">
       <span class="btn-wrapper">
@@ -2898,10 +2929,13 @@ html:not(.px-on) .mm-mark { display: none; }
       <span class="hv-dots hv-dots--a" aria-hidden="true"></span>
       <span class="hv-dots hv-dots--b" aria-hidden="true"></span>
 
-      <div class="chat-stage shot-stage">
-        <figure class="app-win hero-win">
+      <div class="shot-stage duo">
+        <figure class="app-win hero-win duo-app">
           <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>ArborDisk</span></div>
-          <img src="assets/img/app-tree-1600.webp" srcset="assets/img/app-tree-1600.webp 1600w, assets/img/app-tree.webp 3200w" sizes="(max-width: 760px) 100vw, 640px" width="1600" height="1000" alt="The ArborDisk window. A table lists the largest folders in a home folder. Below it, a treemap shows each file as a colored box, sized by the space it uses." fetchpriority="high" />
+          <img src="assets/img/app-tree-1600.webp" srcset="assets/img/app-tree-1600.webp 1600w, assets/img/app-tree.webp 3200w" sizes="(max-width: 760px) 100vw, 640px" width="1600" height="1000" alt="The ArborDisk desktop app. A table lists the largest folders in a home folder. Below it, a treemap shows each file as a colored box, sized by the space it uses." fetchpriority="high" />
+        </figure>
+        <figure class="app-win is-tui hero-win duo-tui">
+          <img src="assets/img/tui-tree-1600.webp" srcset="assets/img/tui-tree-1600.webp 1600w, assets/img/tui-tree.webp 3116w" sizes="(max-width: 760px) 100vw, 600px" width="3116" height="1944" alt="The ArborDisk terminal UI on the same home folder, with the same folder table and a colored treemap drawn in the terminal." />
         </figure>
       </div>
 
@@ -2911,21 +2945,6 @@ html:not(.px-on) .mm-mark { display: none; }
           <div class="fl-row"><b class="fl-big">Full in 14 min</b></div>
           <span class="fl-down">Filling at 2.1 GB/min</span>
           <svg class="fl-spark" viewBox="0 0 150 54" fill="none"><path d="M3 8 C 18 10, 30 12, 42 16 S 64 22, 78 28 S 102 36, 116 42 S 134 48, 146 50" /><circle cx="146" cy="50" r="4.5" /></svg>
-        </div>
-      </div>
-
-      <div class="float-card fc-fix" aria-hidden="true">
-        <div class="fl-inner">
-          <span class="fl-title">What you can do</span>
-          <ul class="fl-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pause a runaway agent</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span>Remove stale worktrees</span><em>Pro</em></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10" rx="2"/><path d="M7 10V6h4v4M13 10V6h4v4"/></svg><span>Clean Docker build cache</span><em>Pro</em></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg><span>Clear AI caches and models</span><em>Pro</em></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Find duplicate files</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>Block builds when space is low</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.4"/><path d="M11 18.5h2"/></svg><span>Get alerts on your phone</span></li>
-          </ul>
         </div>
       </div>
 
@@ -2950,7 +2969,7 @@ html:not(.px-on) .mm-mark { display: none; }
         <div class="al-line">claude paused. Resume with arbor resume.</div>
       </div>
       <h3>Stop runaway agents before they fill your disk.</h3>
-      <p>Get a warning when space gets low. Pause the agent. Block big builds.</p>
+      <p>Get a warning when space gets low. Pause the agent. Block big builds until you have room.</p>
     </article>
 
     <article class="feature-card framed fc-amber">
@@ -2977,8 +2996,8 @@ html:not(.px-on) .mm-mark { display: none; }
           <div class="tui-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
-      <h3>Check your disk from any terminal, even over SSH.</h3>
-      <p>Use the same map in the terminal UI, on your computer or on a server.</p>
+      <h3>Use the desktop app or the terminal.</h3>
+      <p>Open the same map in a window on your laptop, or over SSH on the server where your agents run.</p>
     </article>
   </div>
 
@@ -2994,9 +3013,9 @@ html:not(.px-on) .mm-mark { display: none; }
   <div class="section-head">
     <div>
       <div class="section-eyebrow"><span class="px">the app</span></div>
-      <h2 class="section-title">See your whole disk on one map.</h2>
+      <h2 class="section-title">One map. Use it in a window or in your terminal.</h2>
     </div>
-    <p class="section-lede">Use the same map in a window or a terminal. Get the desktop app for macOS and Windows, and the terminal UI for all three systems.</p>
+    <p class="section-lede">Browse, clean up and pause agents in either one. Get the desktop app for macOS and Windows, and the terminal UI for macOS, Windows and Linux.</p>
   </div>
 
   <div class="viewer" id="terminal">
@@ -3015,6 +3034,7 @@ html:not(.px-on) .mm-mark { display: none; }
       </div>
       <div class="viewer-chips" role="group" aria-label="View" data-for="tui" hidden>
         <button type="button" class="vchip" data-shot="tui-tree" aria-pressed="true">Map</button>
+        <button type="button" class="vchip" data-shot="tui-agents" aria-pressed="false">AI agents</button>
         <button type="button" class="vchip" data-shot="tui-explore" aria-pressed="false">Explore</button>
         <button type="button" class="vchip" data-shot="tui-aicaches" aria-pressed="false">AI caches <em>Pro</em></button>
         <button type="button" class="vchip" data-shot="tui-dedup" aria-pressed="false">Dedup <em>Pro</em></button>
@@ -3025,9 +3045,9 @@ html:not(.px-on) .mm-mark { display: none; }
         <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>ArborDisk</span></div>
         <img id="viewerImg" src="assets/img/app-tree-1600.webp" width="1600" height="1000" loading="lazy" alt="The ArborDisk map of a home folder. Docker.raw, videos and build output are the largest boxes." />
       </div>
-      <figcaption id="viewerCap"><b>The map.</b> Each color is a kind of file. The table lists the largest folders first. The File Types panel shows which extensions use the most space.</figcaption>
+      <figcaption id="viewerCap"><b>The map.</b> See each kind of file in its own color. Find the largest folders at the top of the table, and the largest file types on the right.</figcaption>
     </figure>
-    <p class="viewer-note">Real renders of ArborDisk on a demo home folder.</p>
+    <p class="viewer-note">Real screenshots of ArborDisk, with demo files and demo agents.</p>
   </div>
 </section>
 
@@ -3037,14 +3057,21 @@ html:not(.px-on) .mm-mark { display: none; }
       <div class="section-eyebrow"><span class="px">for coding agents</span></div>
       <h2 class="section-title">Keep your agents from filling your disk.</h2>
     </div>
-    <p class="section-lede">Know how much time you have before the disk is full, and act before it is.</p>
+    <p class="section-lede">Run several agents at once and still have room to work. See what each one writes, set limits, and get the space back when they are done.</p>
   </div>
+
+  <figure class="agents-shot">
+    <div class="app-win is-tui">
+      <img src="assets/img/tui-agents-1600.webp" srcset="assets/img/tui-agents-1600.webp 1600w, assets/img/tui-agents.webp 3116w" sizes="(max-width: 1300px) 100vw, 1240px" width="3116" height="1944" loading="lazy" alt="The AI Agents tab in the terminal UI. A red alert says that the disk will be full in a few minutes. Below it, a table lists two Claude Code agents and one Codex agent with their worktree, the data they wrote and their write rate." />
+    </div>
+    <figcaption><b>The AI Agents tab.</b> See each agent, the worktree it works in and how fast it writes. Press <kbd>p</kbd> to pause one. Write rates are shown on Linux. These are demo agents.</figcaption>
+  </figure>
 
   <div class="bento">
     <article class="tile t-big framed">
       <span class="tile-kicker">Live watch</span>
       <h3>Know how much time you have.</h3>
-      <p>See how fast the disk fills and when it will be full. Check every 10 seconds. On Linux, see which agent writes the most.</p>
+      <p>See how fast the disk fills and when it will be full. Check every 10 seconds. On Linux, see which agent writes the most. Turn on auto-pause to pause that agent when the disk is minutes from full.</p>
       <div class="tile-visual">
         <div class="toast"><span class="toast-dot"></span><span><strong>Disk full in 14 min</strong><small>/data fills at 2.1 GB/min. Largest writer: claude in ~/src/app</small></span></div>
         <div class="toast"><span class="toast-dot warn"></span><span><strong>Low disk space on /data</strong><small>4.2 GB free. The warning level is 5 GB.</small></span></div>
@@ -3093,11 +3120,90 @@ html:not(.px-on) .mm-mark { display: none; }
         <div class="int-grid mono">
           <span class="int"><i></i>disk_free</span><span class="int"><i></i>check_space</span>
           <span class="int"><i></i>largest_items</span><span class="int"><i></i>folder_summary</span>
-          <span class="int more">Read only. It changes nothing.</span>
+          <span class="int more">Read only. Nothing is changed.</span>
         </div>
       </div>
     </article>
+
+    <article class="tile framed">
+      <span class="tile-kicker">Worktree limits</span>
+      <h3>Set a limit on agent worktrees.</h3>
+      <p>The limit is 10 for each repository until you change it. At the limit, agents are told to remove an old worktree first.</p>
+      <div class="tile-visual">
+<div class="code code-light"><span class="k">arbor</span> worktrees --limit <span class="s">5</span>
+<span class="k">arbor</span> worktrees --prune</div>
+      </div>
+    </article>
+
+    <article class="tile framed">
+      <span class="tile-kicker">Cleanup reminder</span>
+      <h3>Ask your agents to clean up.</h3>
+      <p>Turn this on, and an agent is asked to remove its own builds, worktrees and Docker images before it stops, if free space fell by more than 2 GB.</p>
+      <div class="tile-visual">
+<div class="code code-light"><span class="k">arbor</span> connect claude \
+  --stop-hook</div>
+      </div>
+    </article>
+
+    <article class="tile t-wide t-dark framed">
+      <span class="tile-kicker">Run marks</span>
+      <h3>See what an agent changed on your disk.</h3>
+      <p>Mark the start and the end of a run. Then see which folders grew and what was left behind: caches, temp folders, worktrees and Docker images.</p>
+      <div class="tile-visual">
+<div class="code"><span class="k">arbor</span> mark start --name <span class="s">refactor</span>
+<span class="c"># let the agent work, then</span>
+<span class="k">arbor</span> mark end
+<span class="k">arbor</span> mark show refactor</div>
+      </div>
+    </article>
   </div>
+</section>
+
+<section class="section ci-section" id="ci" data-section="ci">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow"><span class="px">for ci hosts</span></div>
+      <h2 class="section-title">Keep your build servers from filling up too.</h2>
+    </div>
+    <p class="section-lede">With more agents, you run more builds. Use <code>arbor ci</code> on each build server to watch the disk, clean it, and hold new jobs when space is low.</p>
+  </div>
+
+  <div class="pro-personas">
+    <article class="persona persona-models">
+      <span class="persona-tag">Watch</span>
+      <h3>See what fills each server.</h3>
+      <ul>
+        <li>Check free space every minute and folder sizes every 15 minutes.</li>
+        <li>See the size of Docker, runner, Rust, Gradle and Xcode folders.</li>
+        <li>Put the results from all your servers in one report.</li>
+      </ul>
+    </article>
+    <article class="persona persona-containers">
+      <span class="persona-tag">Clean</span>
+      <h3>Clean up without breaking a job.</h3>
+      <ul>
+        <li>Start with a dry run. See each step before you run it.</li>
+        <li>Clear Docker build cache, tool caches, old Xcode data and stale worktrees.</li>
+        <li>Docker and tool caches are left alone while a job runs.</li>
+        <li>Turn on auto-clean to do this when space gets low.</li>
+      </ul>
+    </article>
+    <article class="persona persona-agents">
+      <span class="persona-tag">Hold jobs</span>
+      <h3>Hold new jobs until there is room.</h3>
+      <ul>
+        <li>Check <code>arbor ci gate</code> before each job.</li>
+        <li>Take a server out of service when space is low, and bring it back after a cleanup. Running jobs are never stopped.</li>
+        <li>See how much space each job used in the GitHub, Forgejo or Gitea job summary.</li>
+      </ul>
+    </article>
+  </div>
+
+<div class="code code-light ci-code"><span class="k">arbor</span> ci watch --auto-clean safe   <span class="c"># watch this server, clean when space is low</span>
+<span class="k">arbor</span> ci clean                     <span class="c"># dry run: list what can go</span>
+<span class="k">arbor</span> ci clean --yes               <span class="c"># clean now</span>
+<span class="k">arbor</span> ci gate                      <span class="c"># exit 0: take jobs, exit 1: hold jobs</span></div>
+  <p class="ci-more"><a href="docs.html#ci">Read the CI docs</a></p>
 </section>
 
 <section class="section pro-section" id="pro" data-section="pro">
@@ -3106,7 +3212,7 @@ html:not(.px-on) .mm-mark { display: none; }
       <div class="section-eyebrow"><span class="px">arbordisk pro</span></div>
       <h2 class="section-title">Get back the space your agents leave behind.</h2>
     </div>
-    <p class="section-lede">The free version shows what fills your disk and guards it. Pro finds what you can safely remove, and helps you remove it.</p>
+    <p class="section-lede">See what fills your disk and guard it with the free version. Buy Pro to find what you can safely remove, and remove it.</p>
   </div>
 
   <div class="pro-personas">
@@ -3148,7 +3254,7 @@ html:not(.px-on) .mm-mark { display: none; }
       <img src="assets/img/app-worktrees-1600.webp" srcset="assets/img/app-worktrees-1600.webp 1600w, assets/img/app-worktrees.webp 3200w" sizes="(max-width: 900px) 100vw, 720px" width="1600" height="1000" loading="lazy" alt="The Worktrees tab. It lists build caches and worktrees, with 108.9 GB that you can get back." />
     </figure>
     <div class="pro-pitch">
-      <p class="pro-stat"><b>108.9 GB</b> <span>to get back in our demo home folder, found by the Worktrees tab alone.</span></p>
+      <p class="pro-stat"><b>108.9 GB</b> <span>to get back in our demo home folder, in the Worktrees tab alone.</span></p>
       <ul class="pro-list">
         <li>Worktrees and build caches</li>
         <li>Containers and VM disks, with X-Ray</li>
@@ -3163,7 +3269,7 @@ html:not(.px-on) .mm-mark { display: none; }
         <a class="dl-btn pro-buy" data-cfg-link="buyPersonal" href="#pricing"><span><b>Buy Pro, <span data-cfg="pricePersonal">$39</span></b><small>One payment. Up to 5 computers.</small></span></a>
         <a class="pro-compare" href="#pricing">Compare plans</a>
       </div>
-      <p class="pro-note">Use every free feature first. Buy Pro when you want the space back. You get 12 months of updates, and your version keeps working after that.</p>
+      <p class="pro-note">Use every free feature first. Buy Pro when you want the space back. You get 12 months of updates, and you can keep using your version after that.</p>
     </div>
   </div>
 </section>
@@ -3183,7 +3289,7 @@ html:not(.px-on) .mm-mark { display: none; }
         <li>Desktop app, terminal UI and CLI</li>
         <li>Map, tables, filters and exports</li>
         <li>Disk watch, alerts and phone webhook</li>
-        <li>Agent hooks and MCP server</li>
+        <li>Agent hooks, worktree limits and MCP server</li>
       </ul>
       <a class="plan-cta" href="#download">Download</a>
     </article>
@@ -3229,15 +3335,15 @@ html:not(.px-on) .mm-mark { display: none; }
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>Can ArborDisk delete my files?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>Not on its own. You choose what to remove, and ArborDisk asks you to confirm first. Most actions move items to the Trash. The agent hooks and the MCP server only read. They cannot change files.</p>
+        <p>Only when you say so. You choose what to remove and confirm it first. Most items go to the Trash. Your agents get read-only tools and cannot delete anything through ArborDisk. There is one automatic cleanup, <code>arbor ci watch --auto-clean</code>. It is made for build servers, and it is off until you turn it on.</p>
       </details>
       <details class="faq-item">
         <summary>Does it send my data anywhere?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>No. ArborDisk has no telemetry and needs no account. The license check runs on your computer. A webhook alert goes only to a URL that you set.</p>
+        <p>No. There is no telemetry and no account. Your license is checked on your own computer. Phone alerts are sent only to the URL that you set.</p>
       </details>
       <details class="faq-item">
         <summary>What is free and what is Pro?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>The scanner, the map, the terminal UI, alerts, hooks and the basic MCP tools are free for all use. Pro adds the tabs that find space you can get back. They cover agent worktrees, containers and VM disks, AI caches, content duplicates, security checks and secrets.</p>
+        <p>The scanner, the map, the terminal UI, alerts, hooks and the basic MCP tools are free for all use. With Pro, you also get the tabs for space you can get back: agent worktrees, containers and VM disks, AI caches and content duplicates. You also get the security and secrets checks.</p>
       </details>
       <details class="faq-item">
         <summary>Is Pro a subscription?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
@@ -3245,15 +3351,15 @@ html:not(.px-on) .mm-mark { display: none; }
       </details>
       <details class="faq-item">
         <summary>Do companies pay more?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>No. Pro is $39 for each person, at home or at work. Teams get a lower price from 10 seats. A site license covers everyone at one company, build servers included.</p>
+        <p>No. Pro is $39 for each person, at home or at work. Teams get a lower price from 10 seats. With a site license, everyone at your company can use Pro, on build servers too.</p>
       </details>
       <details class="faq-item">
         <summary>Does it work over SSH and on servers?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p>Yes. Run <code>arbor --tui</code> in any terminal. The map uses 24-bit color. <code>arbor watch</code> and <code>arbor check</code> also run without a desktop.</p>
+        <p>Yes. Run <code>arbor --tui</code> over SSH to get the full terminal UI, with the map, the tabs and the agent list. You can also run <code>arbor watch</code>, <code>arbor check</code> and <code>arbor ci</code> without a desktop.</p>
       </details>
       <details class="faq-item">
         <summary>Which coding agents does it support?<span class="faq-plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <p><code>arbor connect</code> adds the hooks and the MCP server to Claude Code and Codex. It adds the MCP server to Claude Desktop and Antigravity. Other MCP clients can run <code>arbor mcp</code>. <code>arbor disconnect</code> removes only what ArborDisk added.</p>
+        <p>Run <code>arbor connect</code> to set up Claude Code and Codex with the hooks and the MCP server, and Claude Desktop and Antigravity with the MCP server. For Cursor and other MCP clients, add <code>arbor mcp</code> by hand. Run <code>arbor disconnect</code> to undo it. Your own settings stay as they were.</p>
       </details>
     </div>
   </div>
@@ -3264,7 +3370,7 @@ html:not(.px-on) .mm-mark { display: none; }
   <span class="finale-glow" aria-hidden="true"></span>
   <div class="final-cta-card">
     <h2 class="final-cta-h2">Take back your disk space. <span class="accent"><span class="px-shadow"><span class="px">start free</span></span></span></h2>
-    <p>Start free. Stay in control of your storage. Get the desktop app for macOS and Windows, or the terminal UI for Linux.</p>
+    <p>Get the desktop app and the terminal UI for macOS and Windows, or the terminal UI for Linux.</p>
     <div class="dl-row">
       <a class="dl-btn" data-dl="mac" href="#download"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.9-4.2zM13.9 5.1c.7-.9 1.2-2 1-3.1-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span><b>macOS</b><small>Apple silicon and Intel</small></span></a>
       <a class="dl-btn" data-dl="win" href="#download"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg><span><b>Windows</b><small>x64</small></span></a>
@@ -3282,14 +3388,14 @@ html:not(.px-on) .mm-mark { display: none; }
           <img class="f-logo-img" src="assets/img/logo-128.png" width="28" height="28" alt="" />
           ArborDisk
         </div>
-        <p>A disk space analyzer for macOS, Windows and Linux. Made for computers that run coding agents.</p>
+        <p>See and control disk space on macOS, Windows and Linux. Made for computers that run coding agents.</p>
         <p class="f-company">Made by ncdents, LLC</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
           <h4><span class="px">product</span></h4>
           <a href="#product">Desktop app</a><a href="#terminal">Terminal UI</a>
-          <a href="#agents">For agents</a><a href="#pro">Pro</a><a href="#pricing">Pricing</a>
+          <a href="#agents">For agents</a><a href="#ci">For CI hosts</a><a href="#pro">Pro</a><a href="#pricing">Pricing</a>
         </div>
         <div class="footer-col">
           <h4><span class="px">help</span></h4>
@@ -3373,8 +3479,10 @@ window.ARBOR_SITE = {
       "<b>Containers.</b> Find Docker and VM disk images. Open X-Ray to see what is inside. Confirm each cleanup before it runs."],
     dups: ["app-dups", "The Duplicates tab lists two disk images that are stored three times and two times.",
       "<b>Duplicates.</b> Find copies of the same file. Keep the original and move the copies to the Trash."],
-    "tui-tree": ["tui-tree", "The ArborDisk terminal UI. A table of folders, a file types panel and a 24-bit color treemap below.",
+    "tui-tree": ["tui-tree", "The ArborDisk terminal UI. A table of folders, a file types panel and a color treemap below.",
       "<b>The terminal UI.</b> Use the same map in your terminal. Run <code>arbor --tui</code> on your computer or on a server over SSH."],
+    "tui-agents": ["tui-agents", "The AI Agents tab in the terminal UI, with a red alert that the disk is almost full and a table of three running agents.",
+      "<b>AI agents.</b> See which agents run on this computer, where they work and what they write. Pause and resume them from here."],
     "tui-explore": ["tui-explore", "The terminal UI in explore mode, with one box of the treemap selected.",
       "<b>Explore mode.</b> Move through the map with the arrow keys. Enter opens a folder. Backspace goes up."],
     "tui-aicaches": ["tui-aicaches", "The AI Caches tab in the terminal UI.",
