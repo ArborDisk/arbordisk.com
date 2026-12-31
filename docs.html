@@ -2956,6 +2956,7 @@ body { overflow-x: clip; }
       <ul>
         <li><a href="#find-help">Find help for a task</a></li>
         <li><a href="#install">Install ArborDisk</a></li>
+        <li><a href="#updates">Check for updates</a></li>
         <li><a href="#first-scan">Run your first scan</a></li>
         <li><a href="#window-tour">Learn the window</a></li>
       </ul>
@@ -3064,7 +3065,8 @@ body { overflow-x: clip; }
         <li><a href="#activate">Activate ArborDisk Pro</a></li>
         <li><a href="#license-status">Check or remove your license</a></li>
         <li><a href="#license-lookup">Choose where your license is stored</a></li>
-        <li><a href="#license-terms">Know your updates and computers</a></li>
+        <li><a href="#license-terms">Know what your license includes</a></li>
+        <li><a href="#pro-features">See when each Pro feature was added</a></li>
       </ul>
     </li>
     <li><a href="#privacy">Privacy</a>
@@ -3088,6 +3090,7 @@ body { overflow-x: clip; }
       <ul>
         <li><a href="#find-help">Find help for a task</a></li>
         <li><a href="#install">Install ArborDisk</a></li>
+        <li><a href="#updates">Check for updates</a></li>
         <li><a href="#first-scan">Run your first scan</a></li>
         <li><a href="#window-tour">Learn the window</a></li>
       </ul>
@@ -3196,7 +3199,8 @@ body { overflow-x: clip; }
         <li><a href="#activate">Activate ArborDisk Pro</a></li>
         <li><a href="#license-status">Check or remove your license</a></li>
         <li><a href="#license-lookup">Choose where your license is stored</a></li>
-        <li><a href="#license-terms">Know your updates and computers</a></li>
+        <li><a href="#license-terms">Know what your license includes</a></li>
+        <li><a href="#pro-features">See when each Pro feature was added</a></li>
       </ul>
     </li>
     <li><a href="#privacy">Privacy</a>
@@ -3234,6 +3238,10 @@ body { overflow-x: clip; }
   <p>Downloads come with the first release. This page tells you how to use ArborDisk after you install it.</p>
   <p>On macOS, open <code>ArborDisk.app</code>. In a terminal, run <code>arbor</code>. You can also run the program inside the app with the same subcommands as <code>arbor</code>.</p>
   <p class="note">macOS: give the app, or your terminal, Full Disk Access in System Settings, Privacy &amp; Security. Without it, you cannot see the size of folders such as Mail and Messages.</p>
+
+  <h3 id="updates">Check for updates</h3>
+  <p>ArborDisk does not look for new versions by itself. In the Help menu on macOS, or the About menu on Windows and Linux, choose <b>Check for Updates...</b>. The <a href="update.html">update page</a> opens in your browser and compares your version with the newest one. Updates are free for everyone, with and without Pro. Your Pro features keep working in every new version.</p>
+  <p>You get a reminder when your version is 3 months old. Click <b>Later</b> to see it again after 30 days. To stop the reminders, turn off <b>Update reminder</b> in Settings, General. For the terminal UI on a computer without a desktop, set <code>ARBOR_UPDATE_REMINDER=0</code>.</p>
 
   <h3 id="first-scan">Run your first scan</h3>
   <ol>
@@ -3443,7 +3451,7 @@ body { overflow-x: clip; }
   <table class="doc-table">
     <thead><tr><th>Section</th><th>Settings</th></tr></thead>
     <tbody>
-      <tr><td>General</td><td>Appearance, Color theme, Cushion shading, Treemap labels, Saved scans, Folder at launch. On macOS also Keep watching.</td></tr>
+      <tr><td>General</td><td>Appearance, Color theme, Cushion shading, Treemap labels, Saved scans, Folder at launch, Update reminder. On macOS also Keep watching.</td></tr>
       <tr><td>Windows</td><td>Run as administrator, Keep watching. Windows only.</td></tr>
       <tr><td>Alerts &amp; Activity</td><td>Live Activity, Disk alerts, System notifications, Runaway writes, Fast-growing folder, Filling up, Low free space, Record agent runs, Auto-pause agent, Also watch.</td></tr>
       <tr><td>AI Agents</td><td>AI agents (Connect AI Agents…), Transcript secret scan.</td></tr>
@@ -4278,6 +4286,7 @@ arbor license deactivate [--json]</code></pre>
       <tr><td><code>ARBOR_LICENSE_FILE</code></td><td>Give the path of a license file.</td></tr>
       <tr><td><code>ARBOR_SUPPORT_DIR</code></td><td>Move the support folder for run marks and agent session marks.</td></tr>
       <tr><td><code>ARBOR_THEME</code></td><td>Set the appearance of the desktop window.</td></tr>
+      <tr><td><code>ARBOR_UPDATE_REMINDER=0</code></td><td>Turn off the update reminder in the terminal UI.</td></tr>
       <tr><td><code>ARBOR_NATIVE_ENGINES=0</code></td><td>Leave Docker Engine and Podman out of the Containers tab on Linux.</td></tr>
       <tr><td><code>ARBOR_WORKTREE_GH=1</code></td><td>Show pull requests in the Worktrees tab, through the GitHub CLI. Off by default.</td></tr>
       <tr><td><code>ARBOR_WORKTREE_NETWORK=1</code></td><td>Check remote branches with <code>git ls-remote</code>. Off by default.</td></tr>
@@ -4303,7 +4312,7 @@ arbor license deactivate [--json]</code></pre>
   <pre class="doc-code"><code>arbor license activate ARCERT-eyJ...
 arbor license activate ~/Downloads/license.arcert
 arbor --activate ARCERT-eyJ...       # the same</code></pre>
-  <p>You then see your name, the plan, the Pro features, the date your updates end and the computer. The certificate is saved as <code>license.arcert</code> next to your settings. You cannot use a certificate that is damaged, was changed, or is for another computer.</p>
+  <p>You then see your name, the plan, the Pro features, the last day for new Pro features and the computer. The certificate is saved as <code>license.arcert</code> next to your settings. You cannot use a certificate that is damaged, was changed, or is for another computer.</p>
   <figure class="doc-shot"><img src="assets/docs/g-license.webp" width="2000" height="1250" alt="ArborDisk Pro License window with a field for the certificate and the Paste, Choose File and Activate buttons" loading="lazy" /><figcaption>Paste the certificate or choose the file.</figcaption></figure>
 
   <h3 id="license-status">Check or remove your license</h3>
@@ -4322,10 +4331,42 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
   </ol>
   <p>If the first one is not valid, the next one is not tried. Run <code>arbor license status</code> to see the problem. You activate once for the desktop app, the terminal UI and the command line.</p>
 
-  <h3 id="license-terms">Know your updates and computers</h3>
-  <p>Your license does not expire. You get 12 months of updates. After that, you can keep using every version released before that date. You then see "updates ended" in <code>arbor license status</code>.</p>
+  <h3 id="license-terms">Know what your license includes</h3>
+  <p>Your license does not expire, and you can use it in every version of ArborDisk.</p>
+  <table class="doc-table">
+    <thead><tr><th>What</th><th>Included</th></tr></thead>
+    <tbody>
+      <tr><td>All Pro features on the day you buy</td><td>For good</td></tr>
+      <tr><td>App updates and security fixes</td><td>For good</td></tr>
+      <tr><td>New Pro features we add in the next 12 months</td><td>For good</td></tr>
+      <tr><td>New Pro features we add later</td><td>When you renew</td></tr>
+    </tbody>
+  </table>
+  <p>Each new Pro feature has a <a href="#pro-features">date</a>. If the date is after your 12 months, only that feature is locked. You see its date on the locked tab, and you can keep using all your other Pro features. You do not have to stop Homebrew, Scoop or winget from updating ArborDisk.</p>
+  <p>To see your date, open Settings, License, or run <code>arbor license status</code>.</p>
   <p>You can use one Pro license on up to 5 of your computers. You need one certificate for each computer.</p>
   <p>For a team or a company, write to <a href="mailto:sales@arbordisk.com">sales@arbordisk.com</a>.</p>
+
+  <h3 id="pro-features">See when each Pro feature was added</h3>
+  <p>Compare the date of a feature with the date of your license. Your license includes every Pro feature that was added up to that date. All licenses include the features of the first release.</p>
+  <table class="doc-table">
+    <thead><tr><th>Pro feature</th><th>Added</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#worktrees">Clean up worktrees and build output</a></td><td>First release</td></tr>
+      <tr><td><a href="#containers">Look inside containers and VM disks</a></td><td>First release</td></tr>
+      <tr><td><a href="#ai-caches">Clean up AI caches and models</a></td><td>First release</td></tr>
+      <tr><td><a href="#cow-dedup">Share storage between duplicates</a></td><td>First release</td></tr>
+      <tr><td><a href="#compressor">Find files worth compressing</a></td><td>First release</td></tr>
+      <tr><td><a href="#snapshot-diff">Compare with the previous scan</a></td><td>First release</td></tr>
+      <tr><td><a href="#security">Check file permissions</a></td><td>First release</td></tr>
+      <tr><td><a href="#secrets">Find copied secrets</a></td><td>First release</td></tr>
+      <tr><td><a href="#pro-overlay">Show reclaimable space on the map</a></td><td>First release</td></tr>
+      <tr><td><a href="#whats-using">See what is using a file</a></td><td>First release</td></tr>
+      <tr><td><a href="#live-activity">Show the files that changed in a folder</a></td><td>First release</td></tr>
+      <tr><td><a href="#mcp-tools">Use the Pro agent tools</a></td><td>First release</td></tr>
+    </tbody>
+  </table>
+  <p>New Pro features are added at the top of this table.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -4339,7 +4380,7 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
     <li><b>GitHub pull requests:</b> only when you set <code>ARBOR_WORKTREE_GH=1</code>. <code>gh pr list</code> is then run with your signed-in GitHub CLI.</li>
     <li><b>git ls-remote:</b> only when you set <code>ARBOR_WORKTREE_NETWORK=1</code>.</li>
     <li><b>Engine and tool commands:</b> cleanups of container engines and AI tools are run only after you confirm them. On build servers, they are run without asking with <code>arbor ci watch --auto-clean</code>. This is off until you turn it on.</li>
-    <li><b>Help:</b> when you choose an item in the Help menu, the ArborDisk website opens in your browser.</li>
+    <li><b>Help:</b> when you choose an item in the Help menu, the ArborDisk website opens in your browser. For <b>Check for Updates</b>, the address holds your version. It stays in the browser. The page gets the list of versions from GitHub.</li>
   </ul>
   <p>The transcript secret scan is off until you turn it on. Session files are then read on this computer. Only paths, line numbers, kinds and counts are kept, and only in memory.</p>
 </section>
