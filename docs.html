@@ -2956,6 +2956,7 @@ body { overflow-x: clip; }
       <ul>
         <li><a href="#find-help">Find help for a task</a></li>
         <li><a href="#install">Install ArborDisk</a></li>
+        <li><a href="#updates">Check for updates</a></li>
         <li><a href="#first-scan">Run your first scan</a></li>
         <li><a href="#window-tour">Learn the window</a></li>
       </ul>
@@ -3088,6 +3089,7 @@ body { overflow-x: clip; }
       <ul>
         <li><a href="#find-help">Find help for a task</a></li>
         <li><a href="#install">Install ArborDisk</a></li>
+        <li><a href="#updates">Check for updates</a></li>
         <li><a href="#first-scan">Run your first scan</a></li>
         <li><a href="#window-tour">Learn the window</a></li>
       </ul>
@@ -3234,6 +3236,10 @@ body { overflow-x: clip; }
   <p>Downloads come with the first release. This page tells you how to use ArborDisk after you install it.</p>
   <p>On macOS, open <code>ArborDisk.app</code>. In a terminal, run <code>arbor</code>. You can also run the program inside the app with the same subcommands as <code>arbor</code>.</p>
   <p class="note">macOS: give the app, or your terminal, Full Disk Access in System Settings, Privacy &amp; Security. Without it, you cannot see the size of folders such as Mail and Messages.</p>
+
+  <h3 id="updates">Check for updates</h3>
+  <p>ArborDisk does not look for new versions by itself. In the Help menu on macOS, or the About menu on Windows and Linux, choose <b>Check for Updates...</b>. The <a href="update.html">update page</a> opens in your browser and compares your version with the newest one.</p>
+  <p>You get a reminder when your version is 3 months old. Click <b>Later</b> to see it again after 30 days. To stop the reminders, turn off <b>Update reminder</b> in Settings, General. For the terminal UI on a computer without a desktop, set <code>ARBOR_UPDATE_REMINDER=0</code>.</p>
 
   <h3 id="first-scan">Run your first scan</h3>
   <ol>
@@ -3443,7 +3449,7 @@ body { overflow-x: clip; }
   <table class="doc-table">
     <thead><tr><th>Section</th><th>Settings</th></tr></thead>
     <tbody>
-      <tr><td>General</td><td>Appearance, Color theme, Cushion shading, Treemap labels, Saved scans, Folder at launch. On macOS also Keep watching.</td></tr>
+      <tr><td>General</td><td>Appearance, Color theme, Cushion shading, Treemap labels, Saved scans, Folder at launch, Update reminder. On macOS also Keep watching.</td></tr>
       <tr><td>Windows</td><td>Run as administrator, Keep watching. Windows only.</td></tr>
       <tr><td>Alerts &amp; Activity</td><td>Live Activity, Disk alerts, System notifications, Runaway writes, Fast-growing folder, Filling up, Low free space, Record agent runs, Auto-pause agent, Also watch.</td></tr>
       <tr><td>AI Agents</td><td>AI agents (Connect AI Agents…), Transcript secret scan.</td></tr>
@@ -4278,6 +4284,7 @@ arbor license deactivate [--json]</code></pre>
       <tr><td><code>ARBOR_LICENSE_FILE</code></td><td>Give the path of a license file.</td></tr>
       <tr><td><code>ARBOR_SUPPORT_DIR</code></td><td>Move the support folder for run marks and agent session marks.</td></tr>
       <tr><td><code>ARBOR_THEME</code></td><td>Set the appearance of the desktop window.</td></tr>
+      <tr><td><code>ARBOR_UPDATE_REMINDER=0</code></td><td>Turn off the update reminder in the terminal UI.</td></tr>
       <tr><td><code>ARBOR_NATIVE_ENGINES=0</code></td><td>Leave Docker Engine and Podman out of the Containers tab on Linux.</td></tr>
       <tr><td><code>ARBOR_WORKTREE_GH=1</code></td><td>Show pull requests in the Worktrees tab, through the GitHub CLI. Off by default.</td></tr>
       <tr><td><code>ARBOR_WORKTREE_NETWORK=1</code></td><td>Check remote branches with <code>git ls-remote</code>. Off by default.</td></tr>
@@ -4339,7 +4346,7 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
     <li><b>GitHub pull requests:</b> only when you set <code>ARBOR_WORKTREE_GH=1</code>. <code>gh pr list</code> is then run with your signed-in GitHub CLI.</li>
     <li><b>git ls-remote:</b> only when you set <code>ARBOR_WORKTREE_NETWORK=1</code>.</li>
     <li><b>Engine and tool commands:</b> cleanups of container engines and AI tools are run only after you confirm them. On build servers, they are run without asking with <code>arbor ci watch --auto-clean</code>. This is off until you turn it on.</li>
-    <li><b>Help:</b> when you choose an item in the Help menu, the ArborDisk website opens in your browser.</li>
+    <li><b>Help:</b> when you choose an item in the Help menu, the ArborDisk website opens in your browser. For <b>Check for Updates</b>, the address holds your version and the date your updates end. They stay in the browser. The page gets the list of versions from GitHub.</li>
   </ul>
   <p>The transcript secret scan is off until you turn it on. Session files are then read on this computer. Only paths, line numbers, kinds and counts are kept, and only in memory.</p>
 </section>
