@@ -2894,8 +2894,6 @@ body { overflow-x: clip; }
 .up-page p { margin: 10px 0; }
 .up-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .up-btn { padding: 10px 18px; border-radius: 12px; font-weight: 700; color: #fff; background: var(--brand); border: 1px solid var(--brand); }
-.up-link { color: var(--brand-deep); text-decoration: underline; }
-.up-second { color: var(--ink); background: transparent; border-color: var(--cream-deep); }
 </style>
 </head>
 <body>
@@ -3045,7 +3043,7 @@ body { overflow-x: clip; }
 })();
 </script>
 <script>
-/* The update page. ArborDisk opens it with #v=VERSION&until=YYYY-MM-DD. The part after # is
+/* The update page. ArborDisk opens it with #v=VERSION. The part after # is
    not sent to any server. */
 (function () {
   var RELEASES = "https://github.com/ArborDisk/releases/releases";
@@ -3059,12 +3057,8 @@ body { overflow-x: clip; }
     return a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
   }
   function asked() {
-    var q = new URLSearchParams(location.hash.slice(1));
-    var v = q.get("v") || "", until = q.get("until") || "";
-    return {
-      version: /^\d+\.\d+\.\d+$/.test(v) ? v : "",
-      until: /^\d{4}-\d\d-\d\d$/.test(until) ? until : ""
-    };
+    var v = new URLSearchParams(location.hash.slice(1)).get("v") || "";
+    return /^\d+\.\d+\.\d+$/.test(v) ? v : "";
   }
   /* Newest first. The release workflow writes the release date in the notes. */
   function versions(list) {
@@ -3083,72 +3077,38 @@ body { overflow-x: clip; }
     box.appendChild(el);
     return el;
   }
-  function link(text, href, main) {
+  function link(text, href) {
     var a = document.createElement("a");
     a.textContent = text;
     a.href = href;
-    a.className = main ? "up-btn" : "up-btn up-second";
-    var rows = box.querySelectorAll(".up-links");
-    (rows[rows.length - 1] || add("p", "", "up-links")).appendChild(a);
+    a.className = "up-btn";
+    add("p", "", "up-links").appendChild(a);
   }
-  function download(v, main) { link("Download version " + v, RELEASES + "/tag/v" + v, main); }
+  function download(v) { link("Download version " + v, RELEASES + "/tag/v" + v); }
 
-  function show(all, me) {
+  function show(all, version) {
     box.textContent = "";
     if (!all.length) {
       add("h2", "The first release is coming soon");
       return;
     }
     var newest = all[0];
-    var mine = all.filter(function (r) { return r.version === me.version; })[0];
-    if (me.until && mine && mine.day > me.until) {
-      add("h2", "Your Pro updates ended on " + me.until);
-      add("p", "Your version, " + me.version + ", was released on " + mine.day +
-        ". Renew to use Pro in it. The free features work without a renewal.");
-      renew(all, me);
-      return;
-    }
-    if (me.version && compare(me.version, newest.version) >= 0) {
+    if (version && compare(version, newest.version) >= 0) {
       add("h2", "You have the newest version");
-      add("p", "Your version is " + me.version + ".");
+      add("p", "Your version is " + version + ".");
       return;
     }
     add("h2", "Version " + newest.version + " is available");
-    add("p", (me.version ? "You have version " + me.version + ". " : "") +
+    add("p", (version ? "You have version " + version + ". " : "") +
       "Version " + newest.version + " was released on " + newest.day + ".");
-    if (!me.until || newest.day <= me.until) {
-      download(newest.version, true);
-      return;
-    }
-    add("p", "Your Pro updates ended on " + me.until + ". Renew to use Pro in version " +
-      newest.version + ". The free features work without a renewal.");
-    renew(all, me, newest.version);
-  }
-  /* The choices when the updates ended: renew, or the last version with Pro. */
-  function renew(all, me, newest) {
-    link("Renew", "https://license.arbordisk.com/renew", true);
-    if (newest) download(newest, false);
-    var last = all.filter(function (r) { return r.day <= me.until; })[0];
-    if (last && last.version === me.version) {
-      add("p", "You can keep using Pro in your version.");
-    } else if (last) {
-      add("p", "You can use Pro in version " + last.version + " without a renewal.");
-      add("p", "", "up-links");
-      download(last.version, false);
-    }
-    var again = add("p", "Did you renew already? Get a new certificate on ");
-    var page = document.createElement("a");
-    page.textContent = "Your computers";
-    page.href = "https://license.arbordisk.com/computers";
-    page.className = "up-link";
-    again.appendChild(page);
-    again.appendChild(document.createTextNode("."));
+    download(newest.version);
+    add("p", "The update is free. If you have Pro, your Pro features keep working in it.");
   }
   function failed() {
     box.textContent = "";
     add("h2", "Could not get the list of versions");
     add("p", "Try again in a minute, or look at the list on GitHub.");
-    link("See all versions", RELEASES, true);
+    link("See all versions", RELEASES);
   }
 
   function check() {
