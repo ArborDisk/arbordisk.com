@@ -3009,6 +3009,7 @@ body { overflow-x: clip; }
         <li><a href="#secrets">Find copied secrets</a></li>
         <li><a href="#pro-overlay">Show reclaimable space on the map</a></li>
         <li><a href="#whats-using">See what is using a file</a></li>
+        <li><a href="#undo">Bring back files an agent deleted</a></li>
       </ul>
     </li>
     <li><a href="#tui">Terminal UI</a>
@@ -3149,6 +3150,7 @@ body { overflow-x: clip; }
         <li><a href="#secrets">Find copied secrets</a></li>
         <li><a href="#pro-overlay">Show reclaimable space on the map</a></li>
         <li><a href="#whats-using">See what is using a file</a></li>
+        <li><a href="#undo">Bring back files an agent deleted</a></li>
       </ul>
     </li>
     <li><a href="#tui">Terminal UI</a>
@@ -3609,7 +3611,7 @@ arbor --tui</code></pre>
 <!-- ============================================================ -->
 <section class="doc-section" id="pro">
   <h2>Pro tabs</h2>
-  <p>With ArborDisk Pro, you get eight more tabs, the reclaimable overlay on the map, What's Using This? and the Pro agent tools. The scanned folder is checked for each Pro tab in the background. Click <b>Analyze</b> or <b>Run again</b> to check it again. You can cancel one tab, and the other tabs continue.</p>
+  <p>With ArborDisk Pro, you get nine more tabs, the reclaimable overlay on the map, What's Using This? and the Pro agent tools. The scanned folder is checked for each Pro tab in the background. Click <b>Analyze</b> or <b>Run again</b> to check it again. You can cancel one tab, and the other tabs continue.</p>
   <p>Before each action, you see what will change and confirm it. Without a license, you see <b>Requires ArborDisk Pro</b> and an <b>Activate…</b> button. See <a href="#activate">Activate ArborDisk Pro</a>.</p>
   <figure class="doc-shot"><img src="assets/docs/g-locked.webp" width="2000" height="1250" alt="A Pro tab without a license showing the title Requires ArborDisk Pro and an Activate button" loading="lazy" /><figcaption>A Pro tab without a license.</figcaption></figure>
 
@@ -3722,6 +3724,38 @@ arbor --tui</code></pre>
     <li>Click <b>Force End</b> if it does not quit. Unsaved work in it is lost.</li>
   </ol>
   <p class="note">On Windows, you see open files only. You do not see a program that only uses a folder as its current folder. In a large folder, the files nearest the top are checked.</p>
+
+  <h3 id="undo">Bring back files an agent deleted <span class="pro">Pro</span></h3>
+  <p>With Undo, you can bring back files that a coding agent deleted or overwrote. Your project is saved before each shell command of the agent, and every few seconds while the agent works. In the list, you see lines such as <b>before rm -rf src</b>. Pick one, and bring back one file, a folder or everything.</p>
+  <h4>Turn it on</h4>
+  <ol>
+    <li><a href="#connect">Connect your agent</a>.</li>
+    <li>Open the <b>Undo</b> tab and click <b>Turn On</b>. In the terminal UI, press <kbd>Z</kbd>. On the command line, run <code>arbor undo on</code>.</li>
+    <li>To save only one project, click <b>Only for</b> with the name of your folder, or run <code>arbor undo on ~/src/shop</code>.</li>
+  </ol>
+  <p>Undo is off until you turn it on. The first save of a project runs in the background. A command that starts before it is done can have a point marked <b>Not complete</b>.</p>
+  <h4>Bring files back</h4>
+  <ol>
+    <li>Open the point from before the damage.</li>
+    <li>Choose a file, a folder or everything.</li>
+    <li>Read the preview. Nothing changes until you confirm.</li>
+  </ol>
+  <p>If you changed a file after the point, your newer file stays, and the saved one is put next to it. To put the saved one in its place, choose <b>Replace newer files with the saved version</b>. What you have now is saved first, so you can undo this too.</p>
+<pre><code>arbor undo                            # the newest points
+arbor undo preview 3f9a src           # see what comes back
+arbor undo restore 3f9a src           # bring back the folder src
+arbor undo restore 3f9a --replace     # bring back everything, over newer files</code></pre>
+  <h4>Know what is saved</h4>
+  <ul>
+    <li><b>Saved:</b> all files of your project, also ignored ones such as <code>.env</code>. Git branches, stashes, settings and the commits that are only on your computer. SQLite databases, also while they are in use. Linked worktrees.</li>
+    <li><b>Saved if you turn it on:</b> home settings such as <code>~/.ssh</code>, <code>~/.aws</code>, <code>~/.config</code>, shell files and agent settings. They can hold keys and passwords.</li>
+    <li><b>Not saved:</b> folders that can be built again, such as <code>node_modules</code> and <code>target</code>, files over 100 MB, the rest of your home folder, other drives, Docker and remote databases.</li>
+  </ul>
+  <p>In a point, open <b>Not saved</b> to see the files that were left out.</p>
+  <h4>Choose how much to keep</h4>
+  <p>Points are kept for 7 days, in up to 5 GB. The oldest go first. Change this in the settings of the tab, or with <code>arbor undo settings --days 14 --size 10GB</code>. When your disk is low on space, saving pauses.</p>
+  <p class="note">Undo is not a backup. It is on the same disk, and a program that runs as you can delete it. Connected agents are refused when a command touches the saved points, but a script can still do it. Keep your backups.</p>
+  <p>If your license ends or is refunded, no new points are saved. You can still bring back everything that was saved before.</p>
 </section>
 
 <!-- ============================================================ -->
@@ -4383,7 +4417,7 @@ arbor license deactivate [--json]</code></pre>
 <!-- ============================================================ -->
 <section class="doc-section" id="license">
   <h2>License</h2>
-  <p>The Tree, Files, Duplicates, Activity and Run diff tabs are free. With ArborDisk Pro, you also get the eight Pro tabs, the Pro overlay, What's Using This?, Show Changes in Live Activity and the Pro agent tools. See the <a href="index.html#pricing">prices</a>.</p>
+  <p>The Tree, Files, Duplicates, Activity and Run diff tabs are free. With ArborDisk Pro, you also get the nine Pro tabs, the Pro overlay, What's Using This?, Show Changes in Live Activity and the Pro agent tools. See the <a href="index.html#pricing">prices</a>.</p>
 
   <h3 id="activate">Activate ArborDisk Pro</h3>
   <p>When you <a href="https://license.arbordisk.com/buy">buy Pro</a>, you get a license key by email. It starts with <code>ARBOR-</code>. Use the key to get a certificate for each computer.</p>
@@ -4461,6 +4495,7 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
   <table class="doc-table">
     <thead><tr><th>Pro feature</th><th>Added</th></tr></thead>
     <tbody>
+      <tr><td><a href="#undo">Bring back files an agent deleted</a></td><td>2027-01-01 (version 1.0.2)</td></tr>
       <tr><td><a href="#worktrees">Clean up worktrees and build output</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
       <tr><td><a href="#containers">Look inside containers and VM disks</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
       <tr><td><a href="#ai-caches">Clean up AI caches and models</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
@@ -4490,6 +4525,7 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
 <section class="doc-section" id="privacy">
   <h2>Privacy</h2>
   <p>You can use ArborDisk offline and without an account. No usage data is collected. Your license is checked on your computer. Your scans, saved scans, run marks and settings stay on your computer.</p>
+  <p>With <a href="#undo">Undo</a> on, copies of your project files are kept on your computer, also files with passwords such as <code>.env</code>. They are encrypted. The key is in your system keychain. If there is no keychain, the key is in a file that only you can read, and you are told so. Passwords in the shown commands are hidden. Undo sends nothing. To delete the copies, use <b>Delete</b> in the tab or <code>arbor undo forget --all</code>.</p>
 
   <h3 id="network">See what can use the network</h3>
   <ul>
