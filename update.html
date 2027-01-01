@@ -8,11 +8,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ArborDisk updates</title>
-<meta name="description" content="Check if there is a new version of ArborDisk." />
-<meta property="og:title" content="ArborDisk: stay ahead of a full disk" />
-<meta property="og:description" content="A desktop app and a terminal UI for computers that run coding agents. See what fills your disk, and stop agents from filling it. Works offline. No account." />
+<title>ArborDisk updates: check your version</title>
+<meta name="description" content="Check if there is a new version of ArborDisk, and download it." />
+<link rel="canonical" href="https://arbordisk.com/update.html" />
+<meta property="og:url" content="https://arbordisk.com/update.html" />
+<meta property="og:title" content="ArborDisk updates" />
+<meta property="og:description" content="Check if there is a new version of ArborDisk, and download it." />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="ArborDisk" />
 <meta property="og:image" content="https://arbordisk.com/assets/img/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="favicon.png" />
@@ -2593,6 +2596,13 @@ html:not(.px-on) .mm-mark { display: none; }
   background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.75); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
   cursor: default; transform: none;
 }
+.cmds { max-width: 620px; margin: 30px auto 0; text-align: left; }
+.final-cta-card .cmds-title { margin: 0 0 12px; text-align: center; font-size: 15px; }
+.cmd { margin-top: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,0.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.14); }
+.cmd span { display: block; font-size: 13px; color: rgba(255,255,255,0.72); }
+.cmd pre { margin: 6px 0 0; overflow-x: auto; }
+@media (max-width: 760px) { .cmd pre { white-space: pre-wrap; overflow-wrap: anywhere; } }
+.cmd code { font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.6; color: #fff; user-select: all; }
 .plan-cta[aria-disabled="true"] { opacity: 0.55; cursor: default; pointer-events: none; }
 .final-cta-card .cta-note { margin-top: 18px; }
 @media (max-width: 760px) {
