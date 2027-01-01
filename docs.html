@@ -3253,7 +3253,7 @@ body { overflow-x: clip; }
   </table>
 
   <h3 id="install">Install ArborDisk</h3>
-  <p>Pick your system. The newest version is 1.0.0. All files, with their checksums, are on the <a href="https://github.com/ArborDisk/releases/releases/latest">releases page</a>.</p>
+  <p>Pick your system. The newest version is 1.0.1. All files, with their checksums, are on the <a href="https://github.com/ArborDisk/releases/releases/latest">releases page</a>.</p>
 
   <h4 id="install-mac">macOS</h4>
   <p>For your terminal, use one command with <a href="https://brew.sh">Homebrew</a>:</p>
@@ -3261,14 +3261,14 @@ body { overflow-x: clip; }
   <p>Then run <code>arbor --tui</code>. To upgrade, run <code>brew upgrade arbor</code>. To uninstall, run <code>brew uninstall arbor</code>. You do not see a macOS message about the signature this way.</p>
   <p>For the desktop app, download it:</p>
   <ol>
-    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.0/ArborDisk-v1.0.0-macos.dmg">Download ArborDisk for macOS</a>. Use the same file on Apple silicon and Intel.</li>
+    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.1/ArborDisk-v1.0.1-macos.dmg">Download ArborDisk for macOS</a>. Use the same file on Apple silicon and Intel.</li>
     <li>Open the file and drag <b>ArborDisk</b> to your Applications folder.</li>
     <li>Open ArborDisk. The first time, macOS says it could not check the app, because we have not signed it with Apple yet. Click <b>Done</b>.</li>
     <li>Open System Settings, Privacy &amp; Security, and scroll down. Next to the message about ArborDisk, click <b>Open Anyway</b>.</li>
   </ol>
   <p>For the terminal without Homebrew, run these commands. You do not see the macOS message this way either.</p>
-  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.0/arbor-v1.0.0-macos-universal.tar.gz
-tar -xzf arbor-v1.0.0-macos-universal.tar.gz
+  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.1/arbor-v1.0.1-macos-universal.tar.gz
+tar -xzf arbor-v1.0.1-macos-universal.tar.gz
 sudo mkdir -p /usr/local/bin
 sudo install arbor /usr/local/bin/arbor
 arbor --tui</code></pre>
@@ -3279,7 +3279,7 @@ arbor --tui</code></pre>
   <p>Then open ArborDisk from the Start menu, or run <code>arbor --tui</code>. To upgrade, run <code>scoop update arbor</code>. To uninstall, run <code>scoop uninstall arbor</code>.</p>
   <p>To install it by hand, download it:</p>
   <ol>
-    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.0/arbor-v1.0.0-windows-x86_64.zip">Download ArborDisk for Windows</a> (64-bit Intel and AMD).</li>
+    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.1/arbor-v1.0.1-windows-x86_64.zip">Download ArborDisk for Windows</a> (64-bit Intel and AMD).</li>
     <li>Right-click the file and choose <b>Extract All</b>.</li>
     <li>Open <code>arbor.exe</code>. If Windows shows a blue message, click <b>More info</b>, then <b>Run anyway</b>. You see it because we have not signed the file yet.</li>
   </ol>
@@ -3292,8 +3292,8 @@ arbor --tui</code></pre>
   <p>With <a href="https://brew.sh">Homebrew</a>:</p>
   <pre class="doc-code"><code>brew install arbordisk/tap/arbor</code></pre>
   <p>To install it by hand:</p>
-  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.0/arbor-v1.0.0-linux-$(uname -m).tar.gz
-tar -xzf arbor-v1.0.0-linux-$(uname -m).tar.gz
+  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.1/arbor-v1.0.1-linux-$(uname -m).tar.gz
+tar -xzf arbor-v1.0.1-linux-$(uname -m).tar.gz
 sudo install arbor /usr/local/bin/arbor
 arbor --tui</code></pre>
 
@@ -4145,6 +4145,7 @@ arbor ci status                    # the latest result as JSON</code></pre>
   <ul>
     <li>Free space is checked every 60 seconds (<code>--free-interval</code>). Folder sizes are checked every 15 minutes (<code>--interval</code>). You see the size of Docker, CI runner, Cargo, Gradle and Xcode folders, and other caches.</li>
     <li>You get a warning below 25 GB or 10% free, and a critical level below 10 GB or 5% free. Change them with <code>--warn-free</code>, <code>--warn-free-pct</code>, <code>--min-free</code> and <code>--min-free-pct</code>.</li>
+    <li>Work folders of GitHub, Forgejo and Gitea runners are found for you. To see the size of your own folders too, run <code>arbor ci folders add DIR</code>. They are measured and never cleaned.</li>
     <li>Run <code>arbor ci watch</code> as a service, so that it starts again after a restart.</li>
     <li>Results are saved in <code>~/.local/state/arbordisk/ci-watch</code>, or in <code>C:\ProgramData\ArborDisk\ci-watch</code> on Windows. Use <code>--state</code> to choose another folder.</li>
   </ul>
@@ -4327,6 +4328,7 @@ arbor mark show [NAME|ID|latest] [--json | --md]</code></pre>
   </ol>
   <ul>
     <li>These are measured: the paths of <code>--path</code> (default the current folder), temp folders, caches, AI caches and the Docker Desktop disk image.</li>
+    <li>Temp folder changes are shown on their own line and are not in the net change, because every program on the computer writes there.</li>
     <li>Use <code>--no-caches</code> to measure only the repository, temp and Docker. This is faster.</li>
     <li>Without <code>--name</code>, the newest open run is ended.</li>
     <li>Use <code>--hook</code> in agent hooks only. The session ID and folder are read from the hook input, and nothing is printed.</li>
