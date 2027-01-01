@@ -3753,7 +3753,7 @@ arbor undo restore 3f9a --replace     # bring back everything, over newer files<
   </ul>
   <p>In a point, open <b>Not saved</b> to see the files that were left out.</p>
   <h4>Choose how much to keep</h4>
-  <p>Points are kept for 7 days, in up to 5 GB. The oldest go first. Change this in the settings of the tab, or with <code>arbor undo settings --days 14 --size 10GB</code>. When your disk is low on space, saving pauses. If your project is larger than the limit, its largest files are left out and listed. Raise the limit to save them too.</p>
+  <p>Points are kept for 7 days, in up to 5 GB. The oldest go first. Change this in the settings of the tab, or with <code>arbor undo settings --days 14 --size 10GB</code>. When your disk is low on space, saving pauses. One project can fill about 60% of the limit. After that, its largest files are left out first, and they are listed. Raise the limit to save them too.</p>
   <p class="note">Undo is not a backup. It is on the same disk, and a program that runs as you can delete it. Connected agents are refused when a command touches the saved points, but a script can still do it. Keep your backups.</p>
   <p>If your license ends or is refunded, no new points are saved. You can still bring back everything that was saved before.</p>
 </section>
