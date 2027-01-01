@@ -2992,6 +2992,8 @@ body { overflow-x: clip; }
         <li><a href="#settings">Change your settings</a></li>
         <li><a href="#themes">Choose colors and appearance</a></li>
         <li><a href="#shortcuts">Use keyboard shortcuts</a></li>
+        <li><a href="#mac-fast-scan">Reopen a scan faster on a Mac</a></li>
+        <li><a href="#linux-fast-scan">Scan faster on Linux</a></li>
         <li><a href="#windows-fast-scan">Scan faster on Windows</a></li>
       </ul>
     </li>
@@ -3130,6 +3132,8 @@ body { overflow-x: clip; }
         <li><a href="#settings">Change your settings</a></li>
         <li><a href="#themes">Choose colors and appearance</a></li>
         <li><a href="#shortcuts">Use keyboard shortcuts</a></li>
+        <li><a href="#mac-fast-scan">Reopen a scan faster on a Mac</a></li>
+        <li><a href="#linux-fast-scan">Scan faster on Linux</a></li>
         <li><a href="#windows-fast-scan">Scan faster on Windows</a></li>
       </ul>
     </li>
@@ -3520,7 +3524,7 @@ arbor --tui</code></pre>
       <tr><td>License</td><td>License status, Enter License…, Deactivate.</td></tr>
     </tbody>
   </table>
-  <p>With <b>Saved scans</b> on, the names and sizes of a scan are kept on this computer. The next time, you see the folder at once, and it is refreshed in the background. Click <b>Clear Saved Scans</b> to remove them.</p>
+  <p>With <b>Saved scans</b> on, the names and sizes of a scan are kept on this computer. The next time, you see the folder at once, and it is refreshed in the background. On a Mac, only the folders that changed are read again. See <a href="#mac-fast-scan">Reopen a scan faster on a Mac</a>. Click <b>Clear Saved Scans</b> to remove them.</p>
   <figure class="doc-shot"><img src="assets/docs/g-prefs.webp" width="2000" height="1250" alt="Settings window with a sidebar of sections and the rows of the General section" loading="lazy" /><figcaption>Click a value in Settings to change it.</figcaption></figure>
 
   <h3 id="themes">Choose colors and appearance</h3>
@@ -3574,6 +3578,22 @@ arbor --tui</code></pre>
     </tbody>
   </table>
   <p>Tabs 1 to 9 are Tree, Files, Duplicates, Worktrees, Containers, CoW Dedup, Compressor, Security and Snapshot Diff.</p>
+
+  <h3 id="mac-fast-scan">Reopen a scan faster on a Mac</h3>
+  <p>Turn on <b>Saved scans</b> in Settings. When you open a folder again, you see the saved scan at once. Your Mac keeps a log of changed folders, so only those folders are read again. This takes seconds, also for a large home folder.</p>
+  <p>To read everything again, click Rescan. A full scan also runs by itself in these cases:</p>
+  <ul>
+    <li>The last full scan is more than 7 days old.</li>
+    <li>Your Mac changed so many files that a full scan is faster.</li>
+    <li>You scan the whole disk (<code>/</code>), or a drive that is not in a Mac format (APFS or HFS+).</li>
+    <li>You connected or removed a drive inside the folder, or moved the folder.</li>
+  </ul>
+  <p class="note">If a program of another user keeps a file open, such as a system log, you see its old size until that program closes the file. Click Rescan to see the new size.</p>
+
+  <h3 id="linux-fast-scan">Scan faster on Linux</h3>
+  <p>On a whole ext4 drive, you can scan much faster as root. The list of files is then read from the drive at once, not folder by folder. Nothing is written to the drive. Scan the folder where the drive is mounted, for example <code>/</code> or <code>/data</code>.</p>
+  <p>See <b>Fast ext4 scan</b> in the status bar. In <code>arbor report --json</code>, read <code>method</code>, and <code>method_reason</code> if the fast scan was not possible. Drives with encrypted folders and other file systems are scanned folder by folder.</p>
+  <p class="note">Old ext4 drives can be without checksums for their file tables. If such a drive is damaged, the sizes can be wrong without a warning.</p>
 
   <h3 id="windows-fast-scan">Scan faster on Windows</h3>
   <p>On a local NTFS drive, you can scan much faster as an administrator. The list of files is then read from the drive at once (the NTFS master file table), not folder by folder.</p>
