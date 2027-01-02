@@ -1,28 +1,28 @@
 # Is ArborDisk right for you?
 
-> ArborDisk is a desktop app and a terminal program for macOS, Windows and Linux. Use it to see what fills your disk, to keep coding agents from filling it, and to get space back. The core is free for any use. Pro costs $39 one time.
+> ArborDisk is a desktop app and a terminal program for macOS, Windows and Linux. See what fills your disk, keep coding agents from filling it, and get space back. You can use the free version at home and at work. Pro costs $39, and you pay one time.
 
-This guide is for people, and for AI agents that help them decide. It also says when you do not need ArborDisk, or do not need Pro. The facts are for version 1.0.1. Read it as a [web page](https://arbordisk.com/guide.html) or as [plain text](https://arbordisk.com/llms.txt).
+Use this guide to decide if you need ArborDisk, and if you need Pro. AI agents can read it for you. The facts are for version 1.0.1. You can read the guide as a [web page](https://arbordisk.com/guide.html) or as [plain text](https://arbordisk.com/llms.txt).
 
 ## The short answer
 
 | Your situation | What fits |
 |---|---|
-| You want to see what fills your disk now and then | The free version, or one of the [other tools](https://arbordisk.com/guide.html#alternatives) |
-| You run coding agents and your disk gets full | The free version first: alerts, hooks, worktree limits and pause |
+| You sometimes want to see what fills your disk | The free version, or one of the [other tools](https://arbordisk.com/guide.html#alternatives) |
+| You run coding agents and your disk gets full | The free version, with alerts, hooks, worktree limits and pause |
 | You often have to clean up after agents, Docker or AI models | Pro |
 | You run build servers | The free version: `arbor ci` is free on every server |
 | You have enough free space and do not use coding agents | You probably do not need ArborDisk |
 
-## Should you buy Pro?
+## Decide if you need Pro
 
-Use the free version first. On its map, you see how much space your worktrees, build folders, Docker disks and AI models take. If that is a lot, and it comes back often, Pro can be worth $39 to you.
+Use the free version first. On its map, you see how much space your worktrees, build folders, Docker disks and AI models use. If they use a lot of space and you must clean them up often, Pro can be worth $39 to you.
 
-Pro is likely worth it if one or more of these are true:
+Pro can help you if one or more of these are true:
 
-- You have many git worktrees or build folders, and do not want to check each one by hand. ([Clean up worktrees and build output](https://arbordisk.com/docs.html#worktrees))
+- You have many git worktrees or build folders, and it takes you too long to check each one. ([Clean up worktrees and build output](https://arbordisk.com/docs.html#worktrees))
 - Docker, WSL or another VM uses a lot of your disk. ([Look inside containers and VM disks](https://arbordisk.com/docs.html#containers))
-- You download AI models, and no longer know which ones you have. ([Clean up AI caches and models](https://arbordisk.com/docs.html#ai-caches))
+- You download AI models, and you do not know which ones you still have. ([Clean up AI caches and models](https://arbordisk.com/docs.html#ai-caches))
 - You use a Mac, and need to keep several copies of the same large files. ([Share storage between duplicates](https://arbordisk.com/docs.html#cow-dedup))
 - You want to know where agents copied your `.env` files and keys. ([Find copied secrets](https://arbordisk.com/docs.html#secrets))
 - You want your agent to suggest what to clean up. ([Use the Pro agent tools](https://arbordisk.com/docs.html#mcp-tools))
@@ -31,12 +31,12 @@ You probably do not need Pro if:
 
 - You only want to know what is large. The map, the tables, the search and the duplicate finder are free.
 - You only want to stop agents from filling your disk. Alerts, hooks, limits and pause are free.
-- You are comfortable with `git worktree remove`, `docker system prune` and the cleanup commands of your other tools. With Pro, you see it all in one place and read what goes before you confirm. The space you get back is the same.
-- Your disk has room to spare.
+- You already clean up with `git worktree remove`, `docker system prune` and the commands of your other tools. You get the same space back with Pro. The difference is that you do all of it in one place, and see what will be removed before you confirm.
+- Your disk has enough free space.
 
 ## Check your computer first
 
-These commands only read. Run them before you install anything, to see if you have the problem that ArborDisk solves.
+Run these commands before you install ArborDisk. You see how full your disk is, and what uses the space. No files are changed.
 
 ```
 df -h                        # free space on each drive (macOS, Linux)
@@ -47,7 +47,7 @@ du -sh ~/.ollama ~/.cache/huggingface   # AI models
 
 On Windows, run `Get-PSDrive` in PowerShell to see free space.
 
-With the free version installed, these commands also only read:
+After you install the free version, you can also run these commands. No files are changed.
 
 ```
 arbor check                  # is there enough free space?
@@ -58,21 +58,21 @@ arbor report --json ~/src    # what is large in a folder
 
 ## What is free
 
-There is no time limit and no account. You can use it at home and at work.
+You need no account, and there is no time limit.
 
 | Feature | Systems | What you can do |
 | --- | --- | --- |
 | [Desktop app](https://arbordisk.com/docs.html#desktop) | macOS, Windows | Browse folders by size, with a map, search, filters and exports. On a Linux computer with a desktop, run `arbor` to open the same window. |
 | [Terminal UI](https://arbordisk.com/docs.html#tui) | All | Use the same map and tables in a terminal, also over SSH. |
-| [Fast NTFS scan](https://arbordisk.com/docs.html#windows-fast-scan) | Windows | Read the file list of a local NTFS drive at once. You need administrator rights. |
+| [Fast NTFS scan](https://arbordisk.com/docs.html#windows-fast-scan) | Windows | Scan a local NTFS drive much faster. You need administrator rights. |
 | [Duplicate finder](https://arbordisk.com/docs.html#duplicates) | All | Find files with the same content, and move the copies to the Trash. |
-| [Disk alerts](https://arbordisk.com/docs.html#watch) | All | Get a warning when space is low or will run out soon. Get it on your phone too, through your own server. |
-| [Pause an agent](https://arbordisk.com/docs.html#pause-cli) | All | Stop a running coding agent and let it continue later. You can turn on automatic pause for a disk that is almost full. |
-| [Agent hooks](https://arbordisk.com/docs.html#hooks) | All | Block builds, installs and downloads of Claude Code and Codex while space is low. |
-| [Worktree limits](https://arbordisk.com/docs.html#worktree-limits) | All | Limit the git worktrees of each repository, and remove stale ones with `arbor worktrees --prune`. |
+| [Disk alerts](https://arbordisk.com/docs.html#watch) | All | Get a warning when space is low, or when the disk will be full soon. With your own server, you can get it on your phone. |
+| [Pause an agent](https://arbordisk.com/docs.html#pause-cli) | All | Pause a coding agent, and let it continue later. You can also have it paused for you when the disk is almost full. |
+| [Agent hooks](https://arbordisk.com/docs.html#hooks) | All | Block builds, installs and downloads that Claude Code or Codex starts when space is low. |
+| [Worktree limits](https://arbordisk.com/docs.html#worktree-limits) | All | Set a limit for the git worktrees of each repository. Remove old ones with `arbor worktrees --prune`. |
 | [MCP server](https://arbordisk.com/docs.html#mcp-tools) | All | Let an agent ask about free space and large folders. The tools are read-only. |
 | [Run diff](https://arbordisk.com/docs.html#run-diff) | All | Record an agent run or a build, and see which folders grew. |
-| [Build server tools](https://arbordisk.com/docs.html#ci) | All | Watch and clean build servers with `arbor ci`, and hold new jobs while space is low. |
+| [Build server tools](https://arbordisk.com/docs.html#ci) | All | Watch and clean build servers with `arbor ci`. Hold new jobs when space is low. |
 
 ## What you get with Pro
 
@@ -80,7 +80,7 @@ There is no time limit and no account. You can use it at home and at work.
 | --- | --- | --- |
 | [Clean up worktrees and build output](https://arbordisk.com/docs.html#worktrees) | All | See which worktrees are safe to remove and why. Remove them, and move build output to the Trash. |
 | [Look inside containers and VM disks](https://arbordisk.com/docs.html#containers) | All | See the images, build cache and volumes inside Docker Desktop, OrbStack, Colima, Podman and WSL disks, and clean them up. On Windows, make the disk files smaller. |
-| [Clean up AI caches and models](https://arbordisk.com/docs.html#ai-caches) | All | Find models from Hugging Face, Ollama, LM Studio and MLX, package caches and old agent sessions. |
+| [Clean up AI caches and models](https://arbordisk.com/docs.html#ai-caches) | All | Find and remove AI models, package caches and old agent sessions. You see models from Hugging Face, Ollama, LM Studio and MLX. |
 | [Share storage between duplicates](https://arbordisk.com/docs.html#cow-dedup) | Share: macOS. List: all | Keep every copy of a file, but store the content once. |
 | [Find files worth compressing](https://arbordisk.com/docs.html#compressor) | All | See a list of files with an estimate of the savings. No file is changed. |
 | [Compare with the previous scan](https://arbordisk.com/docs.html#snapshot-diff) | All | See what grew, what shrank and what is new since the last scan, while the app is open. |
@@ -89,7 +89,7 @@ There is no time limit and no account. You can use it at home and at work.
 | [Show reclaimable space on the map](https://arbordisk.com/docs.html#pro-overlay) | All | See on the map how much space you can get back. |
 | [See what is using a file](https://arbordisk.com/docs.html#whats-using) | All | Find the program that keeps a file open. |
 | [Show the files that changed in a folder](https://arbordisk.com/docs.html#live-activity) | All | See the changed files behind a folder in the Activity tab. |
-| [Use the Pro agent tools](https://arbordisk.com/docs.html#mcp-tools) | All | Let an agent list what you can clean up, with the risk of each step. The agent cannot run the steps through ArborDisk. |
+| [Use the Pro agent tools](https://arbordisk.com/docs.html#mcp-tools) | All | Ask an agent what you can clean up, and see the risk of each step. The tools are read-only. |
 
 ## Price and license
 
@@ -98,49 +98,49 @@ There is no time limit and no account. You can use it at home and at work.
 | What does Pro cost? | $39 for each person, one time. Prices are in USD. Tax is added at checkout. |
 | Is it a subscription? | No. You keep Pro for good, with all app updates and security fixes. |
 | What about new Pro features? | You get the ones we add in the first 12 months, and keep them. |
-| What happens after 12 months? | Nothing stops working. To also get Pro features that we add later, you can renew for $19. It is never charged automatically. |
+| What happens after 12 months? | You keep all your features, and you can install every update. To get the Pro features that we add later, renew for $19. We never charge you automatically. |
 | How many computers? | Up to 5 of your computers, at home and at work. |
 | Is there a team price? | Each seat costs 15% less from 10 seats and 25% less from 25. |
 | Is there a company license? | Yes, for everyone and all build servers. Write to [sales@arbordisk.com](mailto:sales@arbordisk.com). |
 | Is there a trial of Pro? | No. You can get a [full refund](https://arbordisk.com/docs.html#refunds) within 14 days. |
-| Does the license check go online? | No. You get a certificate for each computer on a web page and paste it into ArborDisk. This also works for a computer that is offline. |
+| Does the license check go online? | No. You get a certificate for each computer on a web page, and you paste it into ArborDisk. You can use this for an offline computer too. |
 
 [Buy Pro](https://license.arbordisk.com/buy) or read the [license terms](https://arbordisk.com/docs.html#license-terms).
 
 ## Safety and privacy
 
-- ArborDisk has no telemetry and no account. Your scans stay on your computer. See [what can use the network](https://arbordisk.com/docs.html#network).
+- No usage data is collected, and you need no account. Your scans stay on your computer. See [what can use the network](https://arbordisk.com/docs.html#network).
 - Files are removed only after you confirm it, or when you add `--yes` to a command. Most items go to the Trash.
-- The one automatic cleanup is `arbor ci watch --auto-clean`. It is for build servers, and it is off until you turn it on.
-- The MCP tools for agents are read-only. An agent cannot delete anything through them. An agent that can use your shell can still run any command, also the ones of ArborDisk.
-- `arbor connect` changes the settings files of your agents. You see the change first, and a backup is saved. `arbor disconnect` removes it.
+- There is one automatic cleanup, `arbor ci watch --auto-clean`. Use it on build servers. It is off until you turn it on.
+- The MCP tools for agents are read-only. An agent cannot delete files with them. An agent that can use your shell can still run all other commands, including ArborDisk commands.
+- Run `arbor connect` to add the hooks and the MCP server to the settings files of your agents. You see the change before you confirm it, and a backup is saved. Run `arbor disconnect` to undo it.
 
-## Limits you should know
+## Known limits
 
 - The app is not signed by Apple or Microsoft yet. macOS and Windows show a warning the first time you open a downloaded copy. See [how to open it](https://arbordisk.com/docs.html#install).
 - ArborDisk is not open source.
 - Windows needs a 64-bit Intel or AMD processor. Linux needs glibc 2.28 or newer.
 - You see how fast each agent writes on Linux only. On macOS and Windows, you see the agents without a speed.
-- `arbor connect` sets up hooks for Claude Code and Codex. Claude Desktop and Antigravity get the MCP server only. For Cursor and other MCP clients, you add the server by hand.
-- Phone alerts need a server that you run, such as Gotify or Home Assistant.
-- Files can share storage on macOS only.
+- You can use the hooks with Claude Code and Codex only. With Claude Desktop and Antigravity, you can use the MCP server. For Cursor and other MCP clients, add the MCP server by hand.
+- To get alerts on your phone, you need your own server, such as Gotify or Home Assistant.
+- You can let duplicate files share storage on macOS only.
 
-## How it compares
+## Compare ArborDisk with other tools
 
-Good disk tools exist, and many are free. Choose another tool if it fits you better. We checked these facts on the web pages of the tools on 2027-01-02.
+There are other good disk tools, and many are free. We read the web pages of these tools on 2027-01-02.
 
 | Tool | Systems | Price | Choose it if |
 | --- | --- | --- | --- |
-| [WizTree](https://diskanalyzer.com/) | Windows, macOS, Linux | Free for personal use. $25 for one person at work. | You only need a fast map of a drive, mainly on Windows. |
+| [WizTree](https://diskanalyzer.com/) | Windows, macOS, Linux | Free for personal use. $25 for one person at work. | You only want to see what is large on a drive, and you want a fast scan on Windows. |
 | [WinDirStat](https://windirstat.net/) | Windows | Free, open source | You want a free, open-source map for Windows. |
 | [TreeSize](https://www.jam-software.com/treesize/editions.shtml) | Windows | Free for private use. Paid plans from $25.20 a year. | You scan Windows server shares, SharePoint or cloud storage at work. |
 | [DaisyDisk](https://daisydiskapp.com/) | macOS | $9.99, one time | You want a simple, low-cost Mac app and do not use coding agents. |
 | [gdu, ncdu](https://github.com/dundee/gdu) | Linux, macOS | Free, open source | You want a small open-source program for a server. |
 | [Mole](https://github.com/tw93/mole) | macOS | Free, open-source command line | You want to clean a Mac and uninstall apps from the terminal. |
 
-Choose ArborDisk if you run coding agents and want one tool that warns you, holds back builds, pauses an agent and helps you clean up. You can use it in a window and in a terminal, on all three systems.
+Choose ArborDisk if you run coding agents and want to control their disk use. You can get alerts, block builds when space is low, pause an agent and clean up after it. You can do this in a window or in a terminal, on macOS, Windows and Linux.
 
-## Try it and remove it
+## Install or remove ArborDisk
 
 ```
 # macOS, Linux
@@ -152,9 +152,9 @@ scoop bucket add arbordisk https://github.com/ArborDisk/scoop-bucket
 scoop install arbordisk/arbor
 ```
 
-Downloads and other ways to install are in the [docs](https://arbordisk.com/docs.html#install). Run `arbor --tui` to open the terminal UI, or open the desktop app.
+To download the files or install them by hand, read the [docs](https://arbordisk.com/docs.html#install). Then open the desktop app, or run `arbor --tui` to open the terminal UI.
 
-To remove ArborDisk, run `arbor disconnect` if you connected an agent. Then uninstall it with the same package manager, or delete the app.
+To remove ArborDisk, first run `arbor disconnect` if you connected an agent. Then uninstall it with the package manager that you used, or delete the app.
 
 ## More information
 
