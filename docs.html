@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="alternate" type="text/markdown" title="ArborDisk guide as plain text" href="llms.txt" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -2826,6 +2827,9 @@ html:not(.px-on) .mm-mark { display: none; }
 .pro-list a:hover { color: #fff; text-decoration-color: currentColor; }
 .bento .t-full { grid-column: 1 / -1; }
 
+/* Link to the guide under the first lines of the home page */
+.hero-guide { display: table; margin-top: 10px; color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Documentation page */
 .docs-page { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 130px clamp(16px, 4vw, 48px) 80px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; }
 .docs-side { position: sticky; top: 110px; align-self: start; max-height: calc(100vh - 130px); overflow: auto; padding-right: 8px; }
@@ -4495,7 +4499,6 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
   <table class="doc-table">
     <thead><tr><th>Pro feature</th><th>Added</th></tr></thead>
     <tbody>
-      <tr><td><a href="#undo">Bring back files an agent deleted</a></td><td>2027-01-01 (version 1.0.2)</td></tr>
       <tr><td><a href="#worktrees">Clean up worktrees and build output</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
       <tr><td><a href="#containers">Look inside containers and VM disks</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
       <tr><td><a href="#ai-caches">Clean up AI caches and models</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
@@ -4510,7 +4513,7 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
       <tr><td><a href="#mcp-tools">Use the Pro agent tools</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
     </tbody>
   </table>
-  <p>New Pro features are added at the top of this table.</p>
+  <p>New Pro features are added at the top of this table. Not sure if you need Pro? Read <a href="guide.html">Is ArborDisk right for you?</a></p>
 
   <h3 id="refunds">Get a refund</h3>
   <p>You can get a full refund within 14 days of buying or renewing Pro. Write to <a href="mailto:support@arbordisk.com">support@arbordisk.com</a> from the email address you used to buy it.</p>

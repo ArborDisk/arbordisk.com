@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="favicon.png" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="alternate" type="text/markdown" title="ArborDisk guide as plain text" href="llms.txt" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -2825,6 +2826,9 @@ html:not(.px-on) .mm-mark { display: none; }
 .pro-list a { color: inherit; text-decoration: underline; text-decoration-color: rgba(157, 188, 255, 0.5); text-underline-offset: 3px; }
 .pro-list a:hover { color: #fff; text-decoration-color: currentColor; }
 .bento .t-full { grid-column: 1 / -1; }
+
+/* Link to the guide under the first lines of the home page */
+.hero-guide { display: table; margin-top: 10px; color: var(--brand-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -2896,7 +2900,7 @@ html:not(.px-on) .mm-mark { display: none; }
       <span class="title-line"><span class="title-inner">Stay ahead of</span></span>
       <span class="title-line accent-line"><span class="title-inner"><span class="title-hl"><span class="px-shadow"><span class="px">a full disk</span></span></span></span></span>
     </h1>
-    <p class="hero-desc">See what fills your disk, in a desktop app or in your terminal. Keep your coding agents from filling it up.</p>
+    <p class="hero-desc">See what fills your disk, in a desktop app or in your terminal. Keep your coding agents from filling it up. <a class="hero-guide" href="guide.html">Is ArborDisk right for you?</a></p>
 
     <div class="hero-ctas">
       <span class="btn-wrapper">
@@ -3330,7 +3334,7 @@ html:not(.px-on) .mm-mark { display: none; }
       <a class="plan-cta" href="mailto:sales@arbordisk.com?subject=ArborDisk%20site%20license">Contact sales</a>
     </article>
   </div>
-  <p class="pricing-foot">Teams: buy Pro seats in one order. 15% off from 10 seats, 25% off from 25. Prices in USD. Tax is added at checkout. You can get a <a href="docs.html#refunds">full refund within 14 days</a>. <a href="docs.html#pro-features">See all Pro features and their dates</a>.</p>
+  <p class="pricing-foot">Teams: buy Pro seats in one order. 15% off from 10 seats, 25% off from 25. Prices in USD. Tax is added at checkout. You can get a <a href="docs.html#refunds">full refund within 14 days</a>. <a href="docs.html#pro-features">See all Pro features and their dates</a>. Not sure? <a href="guide.html#pro">Read if Pro is worth it for you</a>.</p>
 </section>
 
 <section class="section faq" id="faq" data-section="faq">
@@ -3422,7 +3426,7 @@ scoop install arbordisk/arbor</code></pre></div>
         </div>
         <div class="footer-col">
           <h4><span class="px">help</span></h4>
-          <a href="docs.html">Docs</a><a href="#faq">FAQ</a><a href="docs.html#privacy">Privacy</a>
+          <a href="guide.html">Is it right for you?</a><a href="docs.html">Docs</a><a href="#faq">FAQ</a><a href="docs.html#privacy">Privacy</a>
           <a href="#contact" data-cfg-link="contact" data-cfg-need="contact">Contact</a>
         </div>
       </div>
