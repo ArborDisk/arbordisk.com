@@ -3263,7 +3263,7 @@ body { overflow-x: clip; }
   </table>
 
   <h3 id="install">Install ArborDisk</h3>
-  <p>Pick your system. The newest version is 1.0.1. All files, with their checksums, are on the <a href="https://github.com/ArborDisk/releases/releases/latest">releases page</a>.</p>
+  <p>Pick your system. The newest version is 1.0.2. All files, with their checksums, are on the <a href="https://github.com/ArborDisk/releases/releases/latest">releases page</a>.</p>
 
   <h4 id="install-mac">macOS</h4>
   <p>For your terminal, use one command with <a href="https://brew.sh">Homebrew</a>:</p>
@@ -3271,14 +3271,14 @@ body { overflow-x: clip; }
   <p>Then run <code>arbor --tui</code>. To upgrade, run <code>brew upgrade arbor</code>. To uninstall, run <code>brew uninstall arbor</code>. You do not see a macOS message about the signature this way.</p>
   <p>For the desktop app, download it:</p>
   <ol>
-    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.1/ArborDisk-v1.0.1-macos.dmg">Download ArborDisk for macOS</a>. Use the same file on Apple silicon and Intel.</li>
+    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.2/ArborDisk-v1.0.2-macos.dmg">Download ArborDisk for macOS</a>. Use the same file on Apple silicon and Intel.</li>
     <li>Open the file and drag <b>ArborDisk</b> to your Applications folder.</li>
     <li>Open ArborDisk. The first time, macOS says it could not check the app, because we have not signed it with Apple yet. Click <b>Done</b>.</li>
     <li>Open System Settings, Privacy &amp; Security, and scroll down. Next to the message about ArborDisk, click <b>Open Anyway</b>.</li>
   </ol>
   <p>For the terminal without Homebrew, run these commands. You do not see the macOS message this way either.</p>
-  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.1/arbor-v1.0.1-macos-universal.tar.gz
-tar -xzf arbor-v1.0.1-macos-universal.tar.gz
+  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.2/arbor-v1.0.2-macos-universal.tar.gz
+tar -xzf arbor-v1.0.2-macos-universal.tar.gz
 sudo mkdir -p /usr/local/bin
 sudo install arbor /usr/local/bin/arbor
 arbor --tui</code></pre>
@@ -3289,7 +3289,7 @@ arbor --tui</code></pre>
   <p>Then open ArborDisk from the Start menu, or run <code>arbor --tui</code>. To upgrade, run <code>scoop update arbor</code>. To uninstall, run <code>scoop uninstall arbor</code>.</p>
   <p>To install it by hand, download it:</p>
   <ol>
-    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.1/arbor-v1.0.1-windows-x86_64.zip">Download ArborDisk for Windows</a> (64-bit Intel and AMD).</li>
+    <li><a href="https://github.com/ArborDisk/releases/releases/download/v1.0.2/arbor-v1.0.2-windows-x86_64.zip">Download ArborDisk for Windows</a> (64-bit Intel and AMD).</li>
     <li>Right-click the file and choose <b>Extract All</b>.</li>
     <li>Open <code>arbor.exe</code>. If Windows shows a blue message, click <b>More info</b>, then <b>Run anyway</b>. You see it because we have not signed the file yet.</li>
   </ol>
@@ -3302,8 +3302,8 @@ arbor --tui</code></pre>
   <p>With <a href="https://brew.sh">Homebrew</a>:</p>
   <pre class="doc-code"><code>brew install arbordisk/tap/arbor</code></pre>
   <p>To install it by hand:</p>
-  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.1/arbor-v1.0.1-linux-$(uname -m).tar.gz
-tar -xzf arbor-v1.0.1-linux-$(uname -m).tar.gz
+  <pre class="doc-code"><code>curl -LO https://github.com/ArborDisk/releases/releases/download/v1.0.2/arbor-v1.0.2-linux-$(uname -m).tar.gz
+tar -xzf arbor-v1.0.2-linux-$(uname -m).tar.gz
 sudo install arbor /usr/local/bin/arbor
 arbor --tui</code></pre>
 
@@ -4499,6 +4499,7 @@ arbor --activate ARCERT-eyJ...       # the same</code></pre>
   <table class="doc-table">
     <thead><tr><th>Pro feature</th><th>Added</th></tr></thead>
     <tbody>
+      <tr><td><a href="#undo">Bring back files an agent deleted</a></td><td>2027-01-02 (version 1.0.2)</td></tr>
       <tr><td><a href="#worktrees">Clean up worktrees and build output</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
       <tr><td><a href="#containers">Look inside containers and VM disks</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
       <tr><td><a href="#ai-caches">Clean up AI caches and models</a></td><td>2027-01-01 (version 1.0.0)</td></tr>
